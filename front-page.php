@@ -38,7 +38,7 @@ get_header();
 ?>
 
 
-<main id="front-page">
+<main id="page-accueil">
   <section id="mission">
     <p>
       Le syndicat des professeures et professeurs du Collège de Maisonneuve (SPPCM) a pour objectifs l’étude,
@@ -85,7 +85,7 @@ get_header();
         <article role="button" class="btn-root actu-item">
           <a href="<?= (!empty($lien)) ? $lien : the_permalink(); ?>" target="_blank">
             <figure>
-              <?php if ($actuImgCouverture != ''): ?>
+              <?php if ($actuImgCouverture): ?>
                 <?= $actuImgCouverture; ?>
               <?php endif; ?>
               <figcaption>

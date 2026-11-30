@@ -24,29 +24,30 @@ get_header();
 <main id="page-actualites">
   <h1>Actualités</h1>
 
-  <form id="form-filtre-tri">
-    <fieldset class="filtre">
-      <legend>Filtre</legend>
-      <?php for ($i = 0; $i < count($terms); $i++): ?>
-        <label for="term-<?= $terms[$i]->slug; ?>" class="bouton">
-          <input
-            type="checkbox"
-            name="terms"
-            id="term-<?= $terms[$i]->slug; ?>"
-            value="<?= $terms[$i]->slug; ?>"
-            <?php if (in_array($terms[$i]->slug, $filtres)) echo ('checked'); ?>
-            hidden>
-          <h3 class="filtre-item"><?= $terms[$i]->name; ?></h3>
-        </label>
-      <?php endfor; ?>
-    </fieldset>
-
-    <div class="parametres-filtre"></div>
-
-    <div class="tri"></div>
-
-    <input type="submit" value="Filtrer et trier" class="bouton">
-  </form>
+  <section id="form">
+    <form id="form-filtre-tri">
+      <div class="filtre">
+        <fieldset>
+          <legend>Filtre</legend>
+          <?php for ($i = 0; $i < count($terms); $i++): ?>
+            <label for="term-<?= $terms[$i]->slug; ?>" class="bouton">
+              <input
+                type="checkbox"
+                name="terms"
+                id="term-<?= $terms[$i]->slug; ?>"
+                value="<?= $terms[$i]->slug; ?>"
+                <?php if (in_array($terms[$i]->slug, $filtres)) echo ('checked'); ?>
+                hidden>
+              <h3 class="filtre-item"><?= $terms[$i]->name; ?></h3>
+            </label>
+          <?php endfor; ?>
+        </fieldset>
+      </div>
+      <div class="tri"></div>
+      <div class="parametres"></div>
+      <input type="submit" value="Filtrer et trier" class="bouton">
+    </form>
+  </section>
 
   <section id="actualites">
     <?php
@@ -71,12 +72,36 @@ get_header();
     if ($queryInfo && $queryInfo->have_posts()):
       while ($queryInfo->have_posts()):
         $queryInfo->the_post();
+
+
+        $actuImgCouverture = get_the_post_thumbnail();
+        $contenu = get_the_content();
+        $lien = '';
+        $debut = 1;
+        $fin = 1;
+        $debut = strpos($contenu, 'href=') + 6;
+        if ($debut) {
+          $fin = strpos(substr($contenu, $debut), '"');
+          $lien = substr($contenu, $debut, $fin);
+        }
+
+        // var_dump($debut);
+        // var_dump($fin);
+        // var_dump($lien);
+        // var_dump($actuImgCouverture);
     ?>
         <article class="actu-item">
-          <a href="<?= the_permalink(); ?>" target="_blank">
-            <h3><?= the_title(); ?></h3>
+          <a href="<?= (!empty($lien)) ? $lien : the_permalink(); ?>" target="_blank">
+            <figure>
+              <?php if ($actuImgCouverture): ?>
+                <?= $actuImgCouverture; ?>
+              <?php endif; ?>
+              <figcaption>
+                <h2><?= the_title(); ?></h2>
+                <h4><?= get_the_date(); ?></h4>
+              </figcaption>
+            </figure>
           </a>
-          <p><?= the_content(); ?></p>
         </article>
     <?php
       endwhile;
