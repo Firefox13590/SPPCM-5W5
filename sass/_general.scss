@@ -61,7 +61,26 @@ main.site-main h1.entry-title{
   
 }
 
-//AVANTAGE SOCIAUX ET TEMPLATE CE TROUVE ICI
+//  AVANTAGE SOCIAUX ET TEMPLATE CE TROUVE ICI
+// ====================== HERO BANNER
+
+#page .entete-site.entete-accueil::before{
+  background-image:
+  linear-gradient(
+    rgba(255, 87, 51, 0.85),
+    rgba(255, 87, 51, 0.85)
+  ),
+  url("../images/hero_banner.png"); 
+  background-position: center;
+  background-size: 4000px 1660px;
+}
+
+main h1{
+  font-size: $policeH1TailleL;
+  // padding-bottom: $margeXXXS;
+  font-weight: $policeH1Weight;
+
+}
 
 main h2{
   font-size: $policeH2TailleL;
@@ -88,8 +107,6 @@ main{
   margin: auto;
   max-width: 85rem;
   margin-bottom: 10rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
 }
 
 @media (min-width: 768px) {
@@ -114,11 +131,10 @@ main{
     font-size: $policePTailleM;
   }
   main{
-    // margin: 0 10vw 0 10vw ;
+    // margin: 0 10vw 0 10vw ;got 
     margin: auto;
     max-width: 85rem;
-    padding-left: 2rem;
-    padding-right: 2rem;
+    
   }
 }
 
@@ -146,8 +162,7 @@ main{
   main{
     // margin: 0 10% 0 10% ;
     margin: auto;
-    max-width: 92rem;
-    padding-left: 3.5rem;
-    padding-right: 3.5rem;
+    max-width: 85rem;
+    
   }
 }
