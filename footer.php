@@ -44,7 +44,6 @@
 			$reseauxFooter = array();
 
 			if (function_exists('get_field')) {
-
 				$publicationsReseaux = get_posts(array(
 					'post_type' => 'sppcm_reseau_social',
 					'post_status' => 'publish',
