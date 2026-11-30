@@ -16,26 +16,11 @@
 
 	<div class="footer-content">
 
-		<!-- Ici ce trouve 67 (coordonnées)-->
-		<!--
-    <ul>
-        <li>
-            <a href="sppcm@cmaisonneuve.qc.ca">Icône de email</a>
-        </li>
-        <li>
-            <a href="(514) 254-7131">Icône de téléphone</a>
-        </li>
-        <li>
-            <a href="3800, rue Sherbrooke Est, Local : A-4452 Montréal (Québec) H1X 2A2">Icône de point</a>
-        </li>
-    </ul>
- -->
-
 		<div class="groupe-infos">
 
 			<div id="logo">
 				<a href="<?php echo home_url('/'); ?>">
-					<img src="http://localhost/Refonte_SPPCM/wordpress/wp-content/uploads/2018/02/cropped-sppcm_logo_rgb.png" alt="Logo SPPCM">
+					<img src="<?php echo home_url("/wp-content/uploads/2018/02/cropped-sppcm_logo_rgb.png"); ?>" alt="Logo SPPCM">
 				</a>
 			</div><!-- #logo -->
 
@@ -44,7 +29,6 @@
 			$reseauxFooter = array();
 
 			if (function_exists('get_field')) {
-
 				$publicationsReseaux = get_posts(array(
 					'post_type' => 'sppcm_reseau_social',
 					'post_status' => 'publish',
