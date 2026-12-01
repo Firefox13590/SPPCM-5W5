@@ -10,10 +10,16 @@
 import { Test } from './modules/Test.js';
 import Accordeon from './modules/Accordeon.js';
 import Carrousel from './modules/Carrousel.js';
+import { Partenaires } from './modules/Partenaires.js';
+import { ApparitionFooter } from './modules/ApparitionFooter.js';
+import Entete from './modules/Entete.js';
 
 new Test();
 new Accordeon();
 new Carrousel();
+new Partenaires();
+new ApparitionFooter();
+new Entete();
 
 //new Test();
 
@@ -69,4 +75,8 @@ import { classesMapping } from './classMapping.js';
 document.addEventListener("DOMContentLoaded", () => {
   console.log("main.js");
 });
+<<<<<<< HEAD
  */
+=======
+*/
+>>>>>>> origin/dev

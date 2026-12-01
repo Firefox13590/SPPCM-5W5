@@ -13,12 +13,13 @@
   $policeH2Weight: 720;
   /* H3 */
   $policeH3: "Syne", sans-serif;
+  $policeH3TailleXL: 2em;
   $policeH3TailleL: 1.5em;
   $policeH3TailleM: 1.25em;
   $policeH3TailleS: 1em;
   $policeH3Weight: 700;
   /* P */
-  $policeP: "Lexend", sans-serif;
+  $policeP: "Lexend", "Courier New", Courier, sans-serif, monospace;
   $policePTailleL: 1.5em;
   $policePTailleM: 1em;
   $policePTailleS: 0.75em;
@@ -26,6 +27,7 @@
   $policePWeight: 400;
   /* A */
   $policeA: "Lexend", sans-serif;
+  $PoliceATailleXL: 2em;
   $policeATailleL: 1.5em;
   $policeATailleM: 1em;
   $policeATailleS: 0.75em;

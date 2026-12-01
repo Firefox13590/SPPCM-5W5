@@ -16,25 +16,12 @@
 
 	<div class="footer-content">
 
-		<!-- Ici ce trouve 67 (coordonnées)-->
-		<!--
-    <ul>
-        <li>
-            <a href="sppcm@cmaisonneuve.qc.ca">Icône de email</a>
-        </li>
-        <li>
-            <a href="(514) 254-7131">Icône de téléphone</a>
-        </li>
-        <li>
-            <a href="3800, rue Sherbrooke Est, Local : A-4452 Montréal (Québec) H1X 2A2">Icône de point</a>
-        </li>
-    </ul>
- -->
-
 		<div class="groupe-infos">
 
 			<div id="logo">
-				<img src="http://localhost/Refonte_SPPCM/wordpress/wp-content/uploads/2018/02/cropped-sppcm_logo_rgb.png" alt="Logo SPPCM">
+				<a href="<?php echo home_url('/'); ?>">
+					<img src="<?php echo home_url("/wp-content/uploads/2018/02/cropped-sppcm_logo_rgb.png"); ?>" alt="Logo SPPCM">
+				</a>
 			</div><!-- #logo -->
 
 			<!-- Ici ce trouve 66 (réseaux sociaux)-->
@@ -42,7 +29,6 @@
 			$reseauxFooter = array();
 
 			if (function_exists('get_field')) {
-
 				$publicationsReseaux = get_posts(array(
 					'post_type' => 'sppcm_reseau_social',
 					'post_status' => 'publish',
@@ -53,7 +39,7 @@
 				foreach ($publicationsReseaux as $publicationReseau) {
 					$nomReseau = get_the_title($publicationReseau->ID);
 					$imageReseau = absint(get_field('imageReseau', $publicationReseau->ID));
-					$lienReseau = esc_url(get_field('lienReseau', $publicationReseau->ID) ?: '', array('http', 'https'));
+					$lienReseau = esc_url(get_field('lienReseau', $publicationReseau->ID) ?: '', array('http', 'https', 'mailto'));
 					$balisageImageReseau = '';
 
 					if ($imageReseau) {
@@ -154,10 +140,14 @@
 	</div><!-- .footer-content -->
 
 	<div class="site-info">
-		<a href="<?php echo esc_url( home_url( '/credits/' ) ); ?>">
-			Copyright © <?= date('Y'); ?> SPPCM - Le Syndicat des professeures et professeurs du Collège Maisonneuve. Tous droits réservés.
-		</a>
+		Copyright © <?= date('Y'); ?> SPPCM - Le Syndicat des professeures et professeurs du Collège Maisonneuve. Tous droits réservés.
 	</div><!-- .site-info -->
+
+	<div class="site-credits">
+		Ce site a été fait avec 🖤 par <a href="<?php echo home_url('/credits/'); ?>" rel="noopener noreferrer"><i>l'équipe des Travailleurs, Travailleuses, Travaillant-e-s</i></a> du Collège Maisonneuve.</a>
+
+	</div><!-- .site-credits -->
+
 </footer><!-- #colophon -->
 </div><!-- #page -->
 

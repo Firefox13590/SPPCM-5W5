@@ -1,0 +1,154 @@
+@use "../settings/couleurs" as *;
+@use "../settings/polices" as *;
+@use "../settings/boutons" as *;
+@use "../settings/marges" as *;
+@use "../settings/navigation" as *;
+@use "../settings/boxshadow" as *;
+
+main#regie-interne {
+    background-color: $couleurSecondaireBeige;
+    margin: $margeXXS;
+    display: flex;
+    flex-direction: column;
+    h2#titre-regie {
+        color: $couleurTertiaire;
+        font-family: $policeH2;
+        font-size: $policeH2TailleS;
+        font-weight: $policeH2Weight;
+        margin-bottom: $margeXXXS;
+    }
+
+    div.documents-regie {
+        animation: apparitionGlobaleDocuments 0.5s ease-out;
+        display: grid;
+        align-self: center;
+        //1 par ligne sur mobile, 2 sur tablette, 2 sur desktop
+        grid-template-columns: repeat(1, 1fr);
+        gap: $margeS;
+        background-color: $couleurSecondaireBlanc;
+        padding: $margeXS;
+        @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
+        width:90%;
+
+        article.document-regie {
+            background-color: $couleurTertiaire;
+            display: grid;
+            grid-template-rows: 1fr 1fr auto;
+            padding: $margeM;
+            @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
+            transition: transform 0.3s ease-in-out;
+
+            &:hover {
+                @include boxShadowGris($x: $margeHalf, $y: $margeHalf);
+                transform:scale(1.02);
+                transition: transform 0.3s ease-in-out;
+            }
+
+            #document-regie-header {
+                display: flex;
+                align-items: center;
+                gap: $margeXS;
+                
+                .icone-document {
+                    width: $margeL;
+                    height: $margeL;
+                }
+
+                h3.titre-document {
+                    color: $couleurSecondaireBlanc;
+                    font-family: $policeH3;
+                    font-size: $policeH3TailleM;
+                    font-weight: $policeH3Weight;
+                    width: 100%;
+                }
+            }
+
+            div.description {
+                color: $couleurSecondaireBlanc;
+                font-family: $policeP;
+                font-size: $policePTailleM;
+                font-weight: $policePWeight;
+                padding-top: $margeXS;
+                padding-bottom: $margeXS;
+                height: 100%;
+            }
+
+            a.lien-document-container {
+                text-align: center;
+                height: $margeM;
+                $font-size: $policePTailleM;
+                padding-top: $margeHalf;
+                background-color: $couleurTertiaire;
+                border: $margeHalf solid $couleurSecondaireBlanc;
+                width: 100%;
+                font-family: $policeA;
+                font-weight: $policeAWeight;
+                font-size: $policeATailleM;
+                color: $couleurSecondaireBlanc;
+                transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
+                &:hover {
+                    background-color: $couleurPrincipale;
+                    border: $margeHalf solid $couleurPrincipale;
+                    transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
+                }
+            }
+        }
+    }
+
+    // TABLETTE
+    @media (min-width: 768px) {
+        margin: $margeS;
+        padding: $margeM;
+
+        h2#titre-regie {
+            font-size: $policeH2TailleM;
+        }
+        div.documents-regie {
+            grid-template-columns: repeat(2, 1fr);
+            gap: $margeS;
+            width:100%;
+            article.document-regie {
+                #document-regie-header {
+                    h3.titre-document {
+                        font-size: $policeH3TailleL;
+                    }
+                }
+            }
+        }
+    }
+
+    // DESKTOP
+    @media (min-width: 992px) {
+        margin: $margeXXXL;
+        padding: $margeXXXL;
+
+        h2#titre-regie {
+            font-size: $policeH2TailleXL;
+        }
+
+        div.documents-regie {
+            grid-template-columns: repeat(2, 1fr);
+            gap: $margeS;
+            width:100%;
+            article.document-regie {
+                #document-regie-header {
+                    h3.titre-document {
+                        font-size: $policeH3TailleL;
+                    }
+                }
+            }
+        }
+    }
+
+}
+
+@keyframes apparitionGlobaleDocuments {
+    0% {
+        opacity: 0;
+        transform: translateY($margeHalf);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
