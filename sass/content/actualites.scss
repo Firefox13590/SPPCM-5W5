@@ -22,8 +22,6 @@ main#page-actualites {
         // flex: 0 0 15%;
         flex: 0 0 auto;
 
-        transition-duration: .5s;
-
         &:hover,
         &:has(input[type="checkbox"]:checked) {
           & .filtre-item {
@@ -38,6 +36,7 @@ main#page-actualites {
           color: couleurs.$couleurTertiaire;
           background-color: couleurs.$couleurSectionDisabledPrimaire;
           @include boxShadow.boxShadowGris;
+          transition-duration: .25s;
         }
       }
     }
@@ -76,6 +75,7 @@ main#page-actualites {
 
         &:has(img) {
           height: 30vh;
+          max-height: 30vh;
         }
       }
 
@@ -90,8 +90,6 @@ main#page-actualites {
           height: 100%;
           margin: 0;
 
-          transition-duration: .5s;
-
           &:hover {
             & img {
               @include boxShadow.boxShadowNoire($x: -4px, $y: -4px);
@@ -102,6 +100,11 @@ main#page-actualites {
               color: couleurs.$couleurSecondaireBlanc;
               @include boxShadow.boxShadowRouge();
             }
+          }
+
+          & img,
+          & figcaption {
+            transition-duration: .25s;
           }
 
           & img {
@@ -127,10 +130,6 @@ main#page-actualites {
             & h2 {
               font-size: clamp(1rem, 1.2vw, 1.25rem);
               line-height: 1.35;
-              display: -webkit-box;
-              -webkit-box-orient: vertical;
-              line-clamp: 3;
-              -webkit-line-clamp: 3;
               overflow: hidden;
             }
 
@@ -154,8 +153,6 @@ main#page-actualites {
 
               & h2 {
                 font-size: 1rem;
-                line-clamp: 2;
-                -webkit-line-clamp: 2;
               }
             }
           }
