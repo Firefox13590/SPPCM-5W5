@@ -13,30 +13,73 @@ main#page-actualites {
   }
 
   & section#form {
-    & div.filtre fieldset {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5vw;
+    & form {
+      &>* {
+        margin: 2vh 0;
+      }
 
-      & label {
-        // flex: 0 0 15%;
-        flex: 0 0 auto;
+      & div.filtre fieldset {
+        &#fieldset-category {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 5vw;
 
-        &:hover,
-        &:has(input[type="checkbox"]:checked) {
-          & .filtre-item {
-            color: couleurs.$couleurSecondaireBlanc;
-            background-color: couleurs.$couleurPrincipale;
-            @include boxShadow.boxShadowNoire;
+          & label {
+            // flex: 0 0 15%;
+            flex: 0 0 auto;
+
+            &:hover,
+            &:has(input[type="checkbox"]:checked) {
+              & .filtre-item {
+                color: couleurs.$couleurSecondaireBlanc;
+                background-color: couleurs.$couleurPrincipale;
+                @include boxShadow.boxShadowNoire;
+              }
+            }
+
+            & .filtre-item {
+              padding: 1em;
+              color: couleurs.$couleurTertiaire;
+              background-color: couleurs.$couleurSectionDisabledPrimaire;
+              @include boxShadow.boxShadowGris;
+              transition-duration: .25s;
+            }
           }
         }
 
-        & .filtre-item {
+        &#fieldset-annee {
+          select {
+            background-color: couleurs.$couleurPrincipale;
+            color: couleurs.$couleurSecondaireBlanc;
+            font-family: polices.$policeH3;
+            font-size: polices.$policeH3TailleM;
+            font-weight: polices.$policeH3Weight;
+            padding: marges.$margeXXS;
+            border: none;
+            border-radius: 0;
+            @include boxShadow.boxShadowNoire();
+            transition: transform 0.3s ease-in-out;
+
+            &:hover {
+              transform: scale(1.02);
+            }
+          }
+        }
+      }
+
+      & div.filtre {
+        & label[for^="orderby"] {
           padding: 1em;
           color: couleurs.$couleurTertiaire;
           background-color: couleurs.$couleurSectionDisabledPrimaire;
           @include boxShadow.boxShadowGris;
           transition-duration: .25s;
+
+          &:hover {
+            color: couleurs.$couleurSecondaireBlanc;
+            background-color: couleurs.$couleurPrincipale;
+            @include boxShadow.boxShadowNoire;
+          }
         }
       }
     }

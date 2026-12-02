@@ -5,27 +5,37 @@
 $queryStrings = $_SERVER['QUERY_STRING'];
 
 $filtres = explode('&', $queryStrings) ?? array('');
-$filtresFormates = array(
+$paramsRequete = array(
   'terms' => array(),
   'annee' => 'tous',
+  'nbPosts' => 25,
+  'order' => 'DESC',
+  'orderby' => 'date',
 );
 
 if (!empty($filtres[0])) {
   foreach ($filtres as $key => $value) {
     $filtre = explode('=', $value);
-    if (isset($filtresFormates[$filtre[0]])) {
-      if (is_array($filtresFormates[$filtre[0]]))
-        $filtresFormates[$filtre[0]][] = $filtre[1];
-      else
-        $filtresFormates[$filtre[0]] = $filtre[1];
+    // var_dump($filtre);
+    if (isset($paramsRequete[$filtre[0]])) {
+      if (is_array($paramsRequete[$filtre[0]]))
+        $paramsRequete[$filtre[0]][] = $filtre[1];
+      else {
+        if ($filtre[0] == 'nbPosts') {
+          $valeurInt = (int)$filtre[1];
+          $paramsRequete[$filtre[0]] = ($valeurInt > 0) ? $valeurInt : -1;
+        } else if ($filtre[0] == 'order') {
+          $paramsRequete['order'] = 'ASC';
+        } else {
+          $paramsRequete[$filtre[0]] = $filtre[1];
+        }
+      }
     }
   }
 }
 // var_dump(!empty($filtres[0]));
 // var_dump($filtres);
-// var_dump($filtresFormates);
-
-$tris = array('');
+// var_dump($paramsRequete);
 
 $terms = get_terms(array(
   'taxonomy' => 'category',
@@ -53,28 +63,55 @@ get_header();
                 name="terms"
                 id="term-<?= $terms[$i]->slug; ?>"
                 value="<?= $terms[$i]->slug; ?>"
-                <?php if (in_array($terms[$i]->slug, $filtresFormates['terms'])) echo ('checked'); ?>
+                <?php if (in_array($terms[$i]->slug, $paramsRequete['terms'])) echo ('checked'); ?>
                 hidden>
               <h3 class="filtre-item"><?= $terms[$i]->name; ?></h3>
             </label>
           <?php endfor; ?>
         </fieldset>
+
         <fieldset id="fieldset-annee">
           <legend>Année</legend>
           <select name="annee" id="annee">
-            <option value="tous" <?php if ($filtresFormates['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
+            <option value="tous" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
             <?php
             for ($i = 2017; $i <= (int)date('Y'); $i++):
             ?>
-              <option value="<?= $i; ?>" <?php if ($filtresFormates['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
+              <option value="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
             <?php
             endfor;
             ?>
           </select>
         </fieldset>
       </div>
-      <div class="tri"></div>
-      <div class="parametres"></div>
+
+      <div class="tri">
+        <label for="cc-order">
+          <input type="checkbox" name="order" id="cc-order" <?php if ($paramsRequete['order'] == 'ASC') echo ('checked'); ?>>
+          <span>Décroissant</span>
+          <span>Croissant</span>
+        </label>
+
+        <label for="orderby-date">
+          <input type="radio" name="orderby" id="orderby-date" value="date" <?php if ($paramsRequete['orderby'] == 'date') echo ('checked'); ?>>
+          <span>Date</span>
+        </label>
+
+        <label for="orderby-title">
+          <input type="radio" name="orderby" id="orderby-title" value="title" <?php if ($paramsRequete['orderby'] == 'title') echo ('checked'); ?>>
+          <span>Titre</span>
+        </label>
+
+        <label for="orderby-relevance">
+          <input type="radio" name="orderby" id="orderby-relevance" value="relevance" <?php if ($paramsRequete['orderby'] == 'relevance') echo ('checked'); ?>>
+          <span>Pertinence</span>
+        </label>
+      </div>
+
+      <div class="parametres">
+        <input type="number" name="nbPosts" id="nbPosts" min="-1" value="<?= $paramsRequete['nbPosts']; ?>">
+      </div>
+
       <input type="submit" value="Filtrer et trier" class="bouton">
     </form>
   </section>
@@ -83,19 +120,21 @@ get_header();
     <?php
     $argsInfo = array(
       'post_type' => 'post',
-      'posts_per_page' => 25,
+      'posts_per_page' => $paramsRequete['nbPosts'],
+      'terms' => $paramsRequete['terms'],
+      'order' => $paramsRequete['order'],
+      'orderby' => $paramsRequete['orderby'],
     );
-    if (!empty($filtresFormates['terms'][0])) {
+    if (!empty($paramsRequete['terms'][0])) {
       $argsInfo['tax_query'] = array(
         array(
           'taxonomy' => 'category',
           'field' => 'slug',
-          'terms' => $filtresFormates['terms'],
         ),
       );
     }
-    if ($filtresFormates['annee'] != 'tous')
-      $argsInfo['year'] = $filtresFormates['annee'];
+    if ($paramsRequete['annee'] != 'tous')
+      $argsInfo['year'] = $paramsRequete['annee'];
     $queryInfo = new WP_Query($argsInfo);
 
     if ($queryInfo && $queryInfo->have_posts()):
@@ -126,7 +165,7 @@ get_header();
                 <?= $actuImgCouverture; ?>
               <?php endif; ?>
               <figcaption>
-                <h2><?= wp_trim_words(the_title(display: false), 10); ?></h2>
+                <h2><?= wp_trim_words(the_title(display: false), 15); ?></h2>
                 <h4><?= get_the_date(); ?></h4>
               </figcaption>
             </figure>
