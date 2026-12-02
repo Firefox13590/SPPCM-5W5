@@ -1,17 +1,105 @@
-@use "../settings/couleurs" as *;
-@use "../settings/polices" as *;
-@use "../settings/boutons" as *;
-@use "../settings/marges" as *;
-@use "../settings/navigation" as *;
+@use "../settings/couleurs";
+@use "../settings/polices";
+@use "../settings/boxshadow" as boxShadow;
 
-main.credits{
-    background-color: $couleurSecondaireBeige;
-    display: flex;
-}
+main.credits {
+  margin: 10vh 5vw;
 
-.personne-credits{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+  &>* {
+    margin: 5vh 0;
+  }
+
+  section#personnes-credits {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 25vh;
+    margin-bottom: 20vh;
+
+    @media only screen and (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 9vw;
+      row-gap: max(9vw, 7em);
+    }
+
+    @media only screen and (min-width: 992px) {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 4.5vw;
+      row-gap: max(4.5vw, 7em);
+    }
+
+    article.personne-credits {
+      div.credits-front {
+        position: relative;
+
+        & img {
+          width: 90%;
+          margin: auto;
+          @include boxShadow.boxShadowRouge();
+        }
+
+        & div.credits-front-info {
+          width: 90%;
+          position: absolute;
+          bottom: -5em;
+          right: 0;
+          z-index: 1;
+
+          background-color: couleurs.$couleurTertiaire;
+          color: couleurs.$couleurSecondaireBeige;
+          text-align: right;
+          @include boxShadow.boxShadowRouge();
+
+          & h3 {
+            font-size: polices.$policeH2TailleS;
+          }
+
+          & h4 {
+            font-size: polices.$policeH3TailleM;
+          }
+
+          & div.icones-reseaux-credits {
+            display: flex;
+            flex-flow: row wrap;
+            justify-content: flex-end;
+            gap: .75em;
+            padding: .5em;
+
+            & a.icone-reseau-credits {
+              display: block;
+              width: 1.75em;
+
+              & img {
+                width: 100%;
+                box-shadow: none;
+                filter: contrast(1) brightness(1);
+                transition: filter .5s;
+              }
+
+
+              &:hover img,
+              &:focus-visible img {
+                filter: contrast(0) brightness(2);
+              }
+
+              &:focus-visible {
+                outline: 2px solid couleurs.$couleurSecondaireBeige;
+                outline-offset: 3px;
+              }
+            }
+          }
+        }
+
+        // &:hover {
+        //   & img {
+        //     @include boxShadow.boxShadowNoire();
+        //   }
+
+        //   & div.credits-front-info {
+        //     background-color: couleurs.$couleurPrincipale;
+        //     @include boxShadow.boxShadowNoire();
+        //   }
+        // }
+      }
+    }
+  }
 }
