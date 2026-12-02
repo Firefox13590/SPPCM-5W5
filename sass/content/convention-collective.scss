@@ -27,7 +27,6 @@ main#convention-collective {
         align-self: center;
         //1 par ligne sur mobile, 2 sur tablette, 2 sur desktop
         grid-template-columns: repeat(1, 1fr);
-        //.latest prends la place de 2 colonnes sur tablette et desktop
         gap: $margeS;
         background-color: $couleurSecondaireBlanc;
         padding: $margeXS;
@@ -37,7 +36,6 @@ main#convention-collective {
         article.document-convention {
             background-color: $couleurTertiaire;
             display: grid;
-            grid-template-rows: 1fr 1fr;
             padding: $margeM;
             @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
             transition: transform 0.3s ease-in-out;
@@ -49,11 +47,28 @@ main#convention-collective {
             }
 
             &.latest {
+
                 @media (min-width: 768px) {
                     grid-column: span 2;
                 }
-            }
 
+
+
+                #document-convention-header::after {
+                    content: "Dernière";
+                    top: $margeHalf;
+                    left: $margeHalf;
+                    background-color: $couleurPrincipale;
+                    color: $couleurSecondaireBlanc;
+                    font-family: $policeH3;
+                    font-size: $policeH3TailleM;
+                    font-weight: $policeH3Weight;
+                    padding: $margeHalf;
+                    width: fit-content;
+                    height: fit-content;
+                }
+            }
+            
             &.last-even {
                 @media (min-width: 768px) {
                     grid-column: span 2;
@@ -64,18 +79,14 @@ main#convention-collective {
                 display: flex;
                 align-items: center;
                 gap: $margeXS;
-
-                .icone-document {
-                    width: $margeL;
-                    height: $margeL;
-                }
+                width:fit-content;
 
                 h3.titre-document {
                     color: $couleurSecondaireBlanc;
                     font-family: $policeH3;
-                    font-size: $policeH3TailleM;
+                    font-size: $policeH3TailleL;
                     font-weight: $policeH3Weight;
-                    width: 100%;
+                    width:fit-content;
                     align-self: center;
                 }
             }

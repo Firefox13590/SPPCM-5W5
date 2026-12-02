@@ -9,7 +9,7 @@ get_header();
 ?>
 
 <main id="convention-collective">
-    <h2 id="titre-convention">Convention collective</h2>
+    <h2 id="titre-convention">Convention collective et outils</h2>
     <?php
     $argConvention = array(
         'post_type' => 'convention',
