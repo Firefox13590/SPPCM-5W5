@@ -1,0 +1,160 @@
+@use "../settings/couleurs" as *;
+@use "../settings/polices" as *;
+@use "../settings/boutons" as *;
+@use "../settings/marges" as *;
+@use "../settings/navigation" as *;
+@use "../settings/boxshadow" as *;
+
+
+
+main#convention-collective {
+    background-color: $couleurSecondaireBeige;
+    margin: $margeXXS;
+    display: flex;
+    flex-direction: column;
+
+    h2#titre-convention {
+        color: $couleurTertiaire;
+        font-family: $policeH2;
+        font-size: $policeH2TailleS;
+        font-weight: $policeH2Weight;
+        margin-bottom: $margeXXXS;
+    }
+
+    div.documents-convention {
+        animation: apparitionGlobaleDocuments 0.5s ease-out;
+        display: grid;
+        align-self: center;
+        //1 par ligne sur mobile, 2 sur tablette, 2 sur desktop
+        grid-template-columns: repeat(1, 1fr);
+        //.latest prends la place de 2 colonnes sur tablette et desktop
+        gap: $margeS;
+        background-color: $couleurSecondaireBlanc;
+        padding: $margeXS;
+        @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
+        width: 90%;
+
+        article.document-convention {
+            background-color: $couleurTertiaire;
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            padding: $margeM;
+            @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
+            transition: transform 0.3s ease-in-out;
+
+            &:hover {
+                @include boxShadowGris($x: $margeHalf, $y: $margeHalf);
+                transform: scale(1.02);
+                transition: transform 0.3s ease-in-out;
+            }
+
+            &.latest {
+                @media (min-width: 768px) {
+                    grid-column: span 2;
+                }
+            }
+
+            &.last-even {
+                @media (min-width: 768px) {
+                    grid-column: span 2;
+                }
+            }
+
+            #document-convention-header {
+                display: flex;
+                align-items: center;
+                gap: $margeXS;
+
+                .icone-document {
+                    width: $margeL;
+                    height: $margeL;
+                }
+
+                h3.titre-document {
+                    color: $couleurSecondaireBlanc;
+                    font-family: $policeH3;
+                    font-size: $policeH3TailleM;
+                    font-weight: $policeH3Weight;
+                    width: 100%;
+                    align-self: center;
+                }
+            }
+
+            a.lien-document-container {
+                text-align: center;
+                align-self: center;
+                height: $margeM;
+                $font-size: $policePTailleM;
+                padding-top: $margeHalf;
+                margin-top: $margeS;
+                background-color: $couleurTertiaire;
+                border: $margeHalf solid $couleurSecondaireBlanc;
+                width: 100%;
+                font-family: $policeA;
+                font-weight: $policeAWeight;
+                font-size: $policeATailleM;
+                color: $couleurSecondaireBlanc;
+                transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
+
+                &:hover {
+                    background-color: $couleurPrincipale;
+                    border: $margeHalf solid $couleurPrincipale;
+                    transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
+                }
+            }
+        }
+    }
+
+    // TABLETTE
+    @media (min-width: 768px) {
+        margin: $margeS;
+        padding: $margeM;
+
+        h2#titre-convention {
+            font-size: $policeH2TailleM;
+        }
+
+        h3#titre-section-documents {
+            font-size: $policeH3TailleL;
+        }
+
+        div.documents-convention {
+            grid-template-columns: repeat(2, 1fr);
+            gap: $margeS;
+            width: 100%;
+        }
+    }
+
+    // DESKTOP
+    @media (min-width: 992px) {
+        margin: $margeXXXL;
+        padding: $margeXXXL;
+
+        h2#titre-convention {
+            font-size: $policeH2TailleL;
+        }
+
+        h3#titre-section-documents {
+            font-size: $policeH3TailleL;
+        }
+
+        div.documents-convention {
+            grid-template-columns: repeat(2, 1fr);
+            gap: $margeM;
+            width: 100%;
+        }
+    }
+
+}
+
+@keyframes apparitionGlobaleDocuments {
+    0% {
+        opacity: 0;
+        transform: translateY($margeHalf);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
