@@ -1,6 +1,5 @@
 <?php
 
-const SCRIPT_EXECUTED = true;
 $formatteurLisible = datefmt_create(
   'fr_CA',
   IntlDateFormatter::NONE,
@@ -27,8 +26,6 @@ $formatteurLogique = datefmt_create(
  */
 function DebugPostContent(): void
 {
-  if (SCRIPT_EXECUTED) return;
-
   global $formatteurLisible;
   $argsDebug = array(
     'post_type' => 'page',
@@ -108,7 +105,6 @@ function DebugPostContent(): void
 
 function MassCreatePosts(int|float|false $timestamp, string|false $lien, string|false $content): void
 {
-  if (SCRIPT_EXECUTED) return;
   if ($timestamp === false) return;
 
   global $formatteurLisible;

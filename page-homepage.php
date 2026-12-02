@@ -1,4 +1,5 @@
 <?php
+
 // var_dump($_GET);
 // var_dump($_SERVER['QUERY_STRING']);
 $queryStrings = $_SERVER['QUERY_STRING'];
