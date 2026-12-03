@@ -67,15 +67,86 @@ main#page-actualites {
         }
       }
 
-      & div.filtre {
-        & label[for^="orderby"] {
+      & div.tri {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5vw;
+
+        & label {
+          flex: 0 0 auto;
           padding: 1em;
+          cursor: pointer;
+          transition-duration: .25s;
+
+          & span {
+            font-family: polices.$policeH3;
+            font-size: polices.$policeH3TailleM;
+            // font-size: clamp(1em, polices.$policeH3TailleM, 50%);
+            font-weight: polices.$policeH3Weight;
+          }
+        }
+
+        & label[for="cc-order"] {
+          width: calc(20rem);
+          color: couleurs.$couleurTertiaire;
+          background-color: couleurs.$couleurSecondaireBlanc;
+          @include boxShadow.boxShadowNoire;
+
+          display: flex;
+          justify-content: space-between;
+          gap: 1em;
+
+          position: relative;
+
+          &>* {
+            z-index: 1;
+            transition: .25s;
+          }
+
+          &::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 50%;
+            height: 100%;
+            background-color: couleurs.$couleurPrincipale;
+
+            z-index: 0;
+            transition: .25s;
+          }
+
+          &:not(:has(input:checked)) {
+            &>span:nth-of-type(1) {
+              color: couleurs.$couleurSecondaireBlanc;
+            }
+          }
+
+          &:has(input:checked) {
+            &::before {
+              // left: unset;
+              // right: 0;
+              left: 50%;
+            }
+
+            &>span:nth-of-type(1) {
+              color: couleurs.$couleurTertiaire;
+            }
+
+            &>span:nth-of-type(2) {
+              color: couleurs.$couleurSecondaireBlanc;
+            }
+          }
+        }
+
+        & label[for^="orderby"] {
           color: couleurs.$couleurTertiaire;
           background-color: couleurs.$couleurSectionDisabledPrimaire;
           @include boxShadow.boxShadowGris;
-          transition-duration: .25s;
 
-          &:hover {
+          &:hover,
+          &:has(input:checked) {
             color: couleurs.$couleurSecondaireBlanc;
             background-color: couleurs.$couleurPrincipale;
             @include boxShadow.boxShadowNoire;

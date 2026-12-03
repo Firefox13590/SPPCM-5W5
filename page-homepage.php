@@ -87,23 +87,23 @@ get_header();
 
       <div class="tri">
         <label for="cc-order">
-          <input type="checkbox" name="order" id="cc-order" <?php if ($paramsRequete['order'] == 'ASC') echo ('checked'); ?>>
+          <input hidden type="checkbox" name="order" id="cc-order" <?php if ($paramsRequete['order'] == 'ASC') echo ('checked'); ?>>
           <span>Décroissant</span>
           <span>Croissant</span>
         </label>
 
         <label for="orderby-date">
-          <input type="radio" name="orderby" id="orderby-date" value="date" <?php if ($paramsRequete['orderby'] == 'date') echo ('checked'); ?>>
+          <input hidden type="radio" name="orderby" id="orderby-date" value="date" <?php if ($paramsRequete['orderby'] == 'date') echo ('checked'); ?>>
           <span>Date</span>
         </label>
 
         <label for="orderby-title">
-          <input type="radio" name="orderby" id="orderby-title" value="title" <?php if ($paramsRequete['orderby'] == 'title') echo ('checked'); ?>>
+          <input hidden type="radio" name="orderby" id="orderby-title" value="title" <?php if ($paramsRequete['orderby'] == 'title') echo ('checked'); ?>>
           <span>Titre</span>
         </label>
 
         <label for="orderby-relevance">
-          <input type="radio" name="orderby" id="orderby-relevance" value="relevance" <?php if ($paramsRequete['orderby'] == 'relevance') echo ('checked'); ?>>
+          <input hidden type="radio" name="orderby" id="orderby-relevance" value="relevance" <?php if ($paramsRequete['orderby'] == 'relevance') echo ('checked'); ?>>
           <span>Pertinence</span>
         </label>
       </div>
