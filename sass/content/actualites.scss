@@ -12,146 +12,214 @@ main#page-actualites {
     margin: 2.5vh 0;
   }
 
-  & section#form {
-    & form {
-      &>* {
-        margin: 2vh 0;
+  & section#form form {
+    &>* {
+      margin: 2vh 0;
+    }
+
+    // & div.filtre fieldset {
+    //   &#fieldset-category {
+    & div.filtre {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5vw;
+
+      &>span {
+        flex-basis: 100%;
       }
 
-      & div.filtre fieldset {
-        &#fieldset-category {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 5vw;
+      & label {
+        // flex: 0 0 15%;
+        flex: 0 0 auto;
 
-          & label {
-            // flex: 0 0 15%;
-            flex: 0 0 auto;
-
-            &:hover,
-            &:has(input[type="checkbox"]:checked) {
-              & .filtre-item {
-                color: couleurs.$couleurSecondaireBlanc;
-                background-color: couleurs.$couleurPrincipale;
-                @include boxShadow.boxShadowNoire;
-              }
-            }
-
-            & .filtre-item {
-              padding: 1em;
-              color: couleurs.$couleurTertiaire;
-              background-color: couleurs.$couleurSectionDisabledPrimaire;
-              @include boxShadow.boxShadowGris;
-              transition-duration: .25s;
-            }
-          }
-        }
-
-        &#fieldset-annee {
-          select {
-            background-color: couleurs.$couleurPrincipale;
-            color: couleurs.$couleurSecondaireBlanc;
-            font-family: polices.$policeH3;
-            font-size: polices.$policeH3TailleM;
-            font-weight: polices.$policeH3Weight;
-            padding: marges.$margeXXS;
-            border: none;
-            border-radius: 0;
-            @include boxShadow.boxShadowNoire();
-            transition: transform 0.3s ease-in-out;
-
-            &:hover {
-              transform: scale(1.02);
-            }
-          }
-        }
-      }
-
-      & div.tri {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 5vw;
-
-        & label {
-          flex: 0 0 auto;
-          padding: 1em;
-          cursor: pointer;
-          transition-duration: .25s;
-
-          & span {
-            font-family: polices.$policeH3;
-            font-size: polices.$policeH3TailleM;
-            // font-size: clamp(1em, polices.$policeH3TailleM, 50%);
-            font-weight: polices.$policeH3Weight;
-          }
-        }
-
-        & label[for="cc-order"] {
-          width: calc(20rem);
-          color: couleurs.$couleurTertiaire;
-          background-color: couleurs.$couleurSecondaireBlanc;
-          @include boxShadow.boxShadowNoire;
-
-          display: flex;
-          justify-content: space-between;
-          gap: 1em;
-
-          position: relative;
-
-          &>* {
-            z-index: 1;
-            transition: .25s;
-          }
-
-          &::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-
-            width: 50%;
-            height: 100%;
-            background-color: couleurs.$couleurPrincipale;
-
-            z-index: 0;
-            transition: .25s;
-          }
-
-          &:not(:has(input:checked)) {
-            &>span:nth-of-type(1) {
-              color: couleurs.$couleurSecondaireBlanc;
-            }
-          }
-
-          &:has(input:checked) {
-            &::before {
-              // left: unset;
-              // right: 0;
-              left: 50%;
-            }
-
-            &>span:nth-of-type(1) {
-              color: couleurs.$couleurTertiaire;
-            }
-
-            &>span:nth-of-type(2) {
-              color: couleurs.$couleurSecondaireBlanc;
-            }
-          }
-        }
-
-        & label[for^="orderby"] {
-          color: couleurs.$couleurTertiaire;
-          background-color: couleurs.$couleurSectionDisabledPrimaire;
-          @include boxShadow.boxShadowGris;
-
-          &:hover,
-          &:has(input:checked) {
+        &:hover,
+        &:has(input[type="checkbox"]:checked) {
+          & .filtre-item {
             color: couleurs.$couleurSecondaireBlanc;
             background-color: couleurs.$couleurPrincipale;
             @include boxShadow.boxShadowNoire;
           }
         }
+
+        & .filtre-item {
+          padding: 1em;
+          color: couleurs.$couleurTertiaire;
+          background-color: couleurs.$couleurSectionDisabledPrimaire;
+          @include boxShadow.boxShadowGris;
+          transition-duration: .25s;
+        }
+      }
+
+      // }
+
+      // &#fieldset-annee {
+      select {
+        background-color: couleurs.$couleurPrincipale;
+        color: couleurs.$couleurSecondaireBlanc;
+        font-family: polices.$policeH3;
+        font-size: polices.$policeH3TailleM;
+        font-weight: polices.$policeH3Weight;
+        padding: marges.$margeXXS;
+        border: none;
+        border-radius: 0;
+        @include boxShadow.boxShadowNoire();
+        transition: transform 0.3s ease-in-out;
+
+        &:hover {
+          transform: scale(1.02);
+        }
+      }
+
+      // }
+    }
+
+    & div.tri {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5vw;
+
+      &>span {
+        flex-basis: 100%;
+      }
+
+      & label {
+        flex: 0 0 auto;
+        padding: 1em;
+        cursor: pointer;
+        transition-duration: .25s;
+
+        & span {
+          font-family: polices.$policeH3;
+          font-size: polices.$policeH3TailleM;
+          // font-size: clamp(1em, polices.$policeH3TailleM, 50%);
+          font-weight: polices.$policeH3Weight;
+        }
+      }
+
+      & label[for="cc-order"] {
+        width: calc(20rem);
+        color: couleurs.$couleurTertiaire;
+        background-color: couleurs.$couleurSectionDisabledPrimaire;
+        @include boxShadow.boxShadowNoire;
+
+        display: flex;
+        justify-content: space-between;
+        gap: 1em;
+
+        position: relative;
+
+        &>* {
+          z-index: 1;
+          transition: .25s;
+        }
+
+        &::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+
+          width: 50%;
+          height: 100%;
+          background-color: couleurs.$couleurPrincipale;
+
+          z-index: 0;
+          transition: .25s;
+        }
+
+        &:not(:has(input:checked)) {
+          &>span:nth-of-type(1) {
+            color: couleurs.$couleurSecondaireBlanc;
+          }
+        }
+
+        &:has(input:checked) {
+          &::before {
+            // left: unset;
+            // right: 0;
+            left: 50%;
+          }
+
+          &>span:nth-of-type(1) {
+            color: couleurs.$couleurTertiaire;
+          }
+
+          &>span:nth-of-type(2) {
+            color: couleurs.$couleurSecondaireBlanc;
+          }
+        }
+      }
+
+      & label[for^='orderby'] {
+        color: couleurs.$couleurTertiaire;
+        background-color: couleurs.$couleurSectionDisabledPrimaire;
+        @include boxShadow.boxShadowGris;
+
+        &:hover,
+        &:has(input:checked) {
+          color: couleurs.$couleurSecondaireBlanc;
+          background-color: couleurs.$couleurPrincipale;
+          @include boxShadow.boxShadowNoire;
+        }
+      }
+    }
+
+    & div.parametres {
+      /*
+      Source - https://stackoverflow.com/a/40189766
+      Posted by saghar.fadaei, modified by community. See post 'Timeline' for change history
+      Retrieved 2026-12-03, License - CC BY-SA 4.0
+      */
+
+      // input[type=number] {
+      //   -moz-appearance: textfield;
+      //   appearance: textfield;
+      //   margin: 0;
+      // }
+
+      /*
+      Source - https://stackoverflow.com/a/40189766
+      Posted by saghar.fadaei, modified by community. See post 'Timeline' for change history
+      Retrieved 2026-12-03, License - CC BY-SA 4.0
+      */
+
+      // input[type=number]::-webkit-inner-spin-button,
+      // input[type=number]::-webkit-outer-spin-button {
+      //   -webkit-appearance: none;
+      //   margin: 0;
+      // }
+
+      & input {
+        font-family: polices.$policeP;
+        font-size: polices.$policePTailleM;
+        font-weight: polices.$policePWeight;
+
+        color: couleurs.$couleurTertiaire;
+        background-color: couleurs.$couleurSecondaireBlanc;
+        @include boxShadow.boxShadowNoire;
+        transition: .25s;
+
+        border: none;
+        border-radius: 0;
+      }
+    }
+
+    & input[type='submit'] {
+      font-family: polices.$policeP;
+      font-size: polices.$policePTailleM;
+      font-weight: polices.$policePWeight;
+
+      color: couleurs.$couleurTertiaire;
+      background-color: couleurs.$couleurSecondaireBlanc;
+      @include boxShadow.boxShadowNoire;
+      transition: .25s;
+
+      border: none;
+      border-radius: 0;
+
+      &:hover {
+        color: couleurs.$couleurSecondaireBlanc;
+        background-color: couleurs.$couleurPrincipale;
       }
     }
   }

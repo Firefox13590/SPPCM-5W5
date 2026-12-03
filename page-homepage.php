@@ -54,38 +54,40 @@ get_header();
   <section id="form">
     <form id="form-filtre-tri">
       <div class="filtre">
-        <fieldset id="fieldset-category">
-          <legend>Catégorie</legend>
-          <?php for ($i = 0; $i < count($terms); $i++): ?>
-            <label for="term-<?= $terms[$i]->slug; ?>" class="bouton">
-              <input
-                type="checkbox"
-                name="terms"
-                id="term-<?= $terms[$i]->slug; ?>"
-                value="<?= $terms[$i]->slug; ?>"
-                <?php if (in_array($terms[$i]->slug, $paramsRequete['terms'])) echo ('checked'); ?>
-                hidden>
-              <h3 class="filtre-item"><?= $terms[$i]->name; ?></h3>
-            </label>
-          <?php endfor; ?>
-        </fieldset>
+        <span>Filtre :</span>
+        <!-- <fieldset id="fieldset-category">
+          <legend>Catégorie</legend> -->
+        <?php for ($i = 0; $i < count($terms); $i++): ?>
+          <label for="term-<?= $terms[$i]->slug; ?>" class="bouton">
+            <input
+              type="checkbox"
+              name="terms"
+              id="term-<?= $terms[$i]->slug; ?>"
+              value="<?= $terms[$i]->slug; ?>"
+              <?php if (in_array($terms[$i]->slug, $paramsRequete['terms'])) echo ('checked'); ?>
+              hidden>
+            <h3 class="filtre-item"><?= $terms[$i]->name; ?></h3>
+          </label>
+        <?php endfor; ?>
+        <!-- </fieldset> -->
 
-        <fieldset id="fieldset-annee">
-          <legend>Année</legend>
-          <select name="annee" id="annee">
-            <option value="tous" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
-            <?php
-            for ($i = 2017; $i <= (int)date('Y'); $i++):
-            ?>
-              <option value="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
-            <?php
-            endfor;
-            ?>
-          </select>
-        </fieldset>
+        <!-- <fieldset id="fieldset-annee">
+          <legend>Année</legend> -->
+        <select name="annee" id="annee">
+          <option value="tous" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
+          <?php
+          for ($i = 2017; $i <= (int)date('Y'); $i++):
+          ?>
+            <option value="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
+          <?php
+          endfor;
+          ?>
+        </select>
+        <!-- </fieldset> -->
       </div>
 
       <div class="tri">
+        <span>Tri :</span>
         <label for="cc-order">
           <input hidden type="checkbox" name="order" id="cc-order" <?php if ($paramsRequete['order'] == 'ASC') echo ('checked'); ?>>
           <span>Décroissant</span>
@@ -109,7 +111,10 @@ get_header();
       </div>
 
       <div class="parametres">
-        <input type="number" name="nbPosts" id="nbPosts" min="-1" value="<?= $paramsRequete['nbPosts']; ?>">
+        <label for="nbPosts">
+          <p>Nombre de résultats :</p>
+          <input type="number" name="nbPosts" id="nbPosts" min="-1" value="<?= $paramsRequete['nbPosts']; ?>">
+        </label>
       </div>
 
       <input type="submit" value="Filtrer et trier" class="bouton">
