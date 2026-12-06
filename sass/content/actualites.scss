@@ -9,12 +9,66 @@ main#page-actualites {
   overflow: hidden;
 
   &>section {
-    margin: 2.5vh 0;
+    margin: 5vh 0;
+
+    @media only screen and (min-width: 768px) {
+      margin: 3.75vh 0;
+    }
+
+    @media only screen and (min-width: 992px) {
+      margin: 2.5vh 0;
+    }
+  }
+
+  & .actu-input {
+    padding: marges.$margeHalf;
+    color: couleurs.$couleurTertiaire;
+    background-color: couleurs.$couleurSectionDisabledPrimaire;
+    @include boxShadow.boxShadowGris;
+    transition-duration: .25s;
+
+    @media only screen and (min-width: 768px) {
+      padding: .5em;
+    }
+
+    @media only screen and (min-width: 992px) {
+      padding: 1em;
+    }
+
+    &:hover,
+    &:has(input:checked) {
+      color: couleurs.$couleurSecondaireBlanc;
+      background-color: couleurs.$couleurPrincipale;
+      @include boxShadow.boxShadowNoire;
+    }
+  }
+
+  & .label {
+    font-size: polices.$policeH3TailleS;
+
+    @media only screen and (min-width: 768px) {
+      font-size: polices.$policeH3TailleM;
+    }
+
+    @media only screen and (min-width: 992px) {
+      font-size: polices.$policeH3TailleL;
+    }
   }
 
   & section#form form {
-    &>* {
-      margin: 2vh 0;
+    &>div {
+      margin: marges.$margeXS 0;
+      gap: marges.$margeXS;
+
+      @media only screen and (min-width: 768px) {
+        margin: marges.$margeS 0;
+        gap: marges.$margeS;
+      }
+
+      @media only screen and (min-width: 992px) {
+        margin: marges.$margeL 0;
+        gap: marges.$margeL;
+      }
     }
 
     // & div.filtre fieldset {
@@ -22,10 +76,15 @@ main#page-actualites {
     & div.filtre {
       display: flex;
       flex-wrap: wrap;
-      gap: 5vw;
+      // gap: marges.$margeXS;
+
+      // @media only screen and (min-width: 992px) {
+      //   gap: marges.$margeL;
+      // }
 
       &>span {
         flex-basis: 100%;
+        gap: 0;
       }
 
       & label {
@@ -42,28 +101,49 @@ main#page-actualites {
         }
 
         & .filtre-item {
-          padding: 1em;
+          padding: marges.$margeHalf;
           color: couleurs.$couleurTertiaire;
           background-color: couleurs.$couleurSectionDisabledPrimaire;
           @include boxShadow.boxShadowGris;
           transition-duration: .25s;
+
+          @media only screen and (min-width: 768px) {
+            padding: marges.$margeXXXS;
+          }
+
+          @media only screen and (min-width: 992px) {
+            padding: marges.$margeXXS;
+          }
         }
       }
 
       // }
 
       // &#fieldset-annee {
-      select {
+      & select {
+        // margin-right: 100%;
+        margin-right: calc(90vw - 250px);
+        padding: marges.$margeHalf;
+
+        border: none;
+        border-radius: 0;
         background-color: couleurs.$couleurPrincipale;
         color: couleurs.$couleurSecondaireBlanc;
+        @include boxShadow.boxShadowNoire();
+
         font-family: polices.$policeH3;
         font-size: polices.$policeH3TailleM;
         font-weight: polices.$policeH3Weight;
-        padding: marges.$margeXXS;
-        border: none;
-        border-radius: 0;
-        @include boxShadow.boxShadowNoire();
+
         transition: transform 0.3s ease-in-out;
+
+        @media only screen and (min-width: 768px) {
+          padding: marges.$margeXXXS;
+        }
+
+        @media only screen and (min-width: 992px) {
+          padding: marges.$margeXXS;
+        }
 
         &:hover {
           transform: scale(1.02);
@@ -71,12 +151,43 @@ main#page-actualites {
       }
 
       // }
+
+      & input[type='search'] {
+        margin-right: calc(90vw - 300px);
+        padding: marges.$margeHalf;
+        max-width: calc(90vw - 4px);
+
+        border: none;
+        border-radius: 0;
+        outline: none;
+        background-color: couleurs.$couleurPrincipale;
+        color: couleurs.$couleurSecondaireBeige;
+        @include boxShadow.boxShadowNoire();
+
+        font-family: polices.$policeH3;
+        font-size: polices.$policeH3TailleM;
+        font-weight: polices.$policeH3Weight;
+
+        transition: transform 0.3s ease-in-out;
+
+        @media only screen and (min-width: 768px) {
+          padding: marges.$margeXXXS;
+        }
+
+        @media only screen and (min-width: 992px) {
+          padding: marges.$margeXXS;
+        }
+
+        &:hover {
+          transform: scale(1.02);
+        }
+      }
     }
 
     & div.tri {
       display: flex;
       flex-wrap: wrap;
-      gap: 5vw;
+      // gap: marges.$margeL;
 
       &>span {
         flex-basis: 100%;
@@ -84,9 +195,18 @@ main#page-actualites {
 
       & label {
         flex: 0 0 auto;
-        padding: 1em;
+        padding: marges.$margeHalf;
+
         cursor: pointer;
         transition-duration: .25s;
+
+        @media only screen and (min-width: 768px) {
+          padding: marges.$margeXXXS;
+        }
+
+        @media only screen and (min-width: 992px) {
+          padding: marges.$margeXXS;
+        }
 
         & span {
           font-family: polices.$policeH3;
@@ -97,7 +217,8 @@ main#page-actualites {
       }
 
       & label[for="cc-order"] {
-        width: calc(20rem);
+        // width: calc(20rem);
+        width: clamp(18rem, 20rem, calc(90vw - 4px));
         color: couleurs.$couleurTertiaire;
         background-color: couleurs.$couleurSectionDisabledPrimaire;
         @include boxShadow.boxShadowNoire;
@@ -150,21 +271,21 @@ main#page-actualites {
         }
       }
 
-      & label[for^='orderby'] {
-        color: couleurs.$couleurTertiaire;
-        background-color: couleurs.$couleurSectionDisabledPrimaire;
-        @include boxShadow.boxShadowGris;
+      // & label[for^='orderby'] {
+      //   color: couleurs.$couleurTertiaire;
+      //   background-color: couleurs.$couleurSectionDisabledPrimaire;
+      //   @include boxShadow.boxShadowGris;
 
-        &:hover,
-        &:has(input:checked) {
-          color: couleurs.$couleurSecondaireBlanc;
-          background-color: couleurs.$couleurPrincipale;
-          @include boxShadow.boxShadowNoire;
-        }
-      }
+      //   &:hover,
+      //   &:has(input:checked) {
+      //     color: couleurs.$couleurSecondaireBlanc;
+      //     background-color: couleurs.$couleurPrincipale;
+      //     @include boxShadow.boxShadowNoire;
+      //   }
+      // }
     }
 
-    & div.parametres {
+    & div.autres-parametres label {
       /*
       Source - https://stackoverflow.com/a/40189766
       Posted by saghar.fadaei, modified by community. See post 'Timeline' for change history
@@ -189,9 +310,14 @@ main#page-actualites {
       //   margin: 0;
       // }
 
+      & p {
+        margin-bottom: marges.$margeL;
+      }
+
       & input {
+        padding: .5em;
         font-family: polices.$policeP;
-        font-size: polices.$policePTailleM;
+        font-size: polices.$policeH3TailleS;
         font-weight: polices.$policePWeight;
 
         color: couleurs.$couleurTertiaire;
@@ -201,12 +327,21 @@ main#page-actualites {
 
         border: none;
         border-radius: 0;
+        outline: none;
+
+        @media only screen and (min-width: 768px) {
+          font-size: polices.$policeH3TailleM;
+        }
+
+        @media only screen and (min-width: 992px) {
+          font-size: polices.$policeH3TailleL;
+        }
       }
     }
 
-    & input[type='submit'] {
+    & div.submit input[type='submit'] {
       font-family: polices.$policeP;
-      font-size: polices.$policePTailleM;
+      font-size: polices.$policeH3TailleS;
       font-weight: polices.$policePWeight;
 
       color: couleurs.$couleurTertiaire;
@@ -216,6 +351,14 @@ main#page-actualites {
 
       border: none;
       border-radius: 0;
+
+      @media only screen and (min-width: 768px) {
+        font-size: polices.$policeH3TailleM;
+      }
+
+      @media only screen and (min-width: 992px) {
+        font-size: polices.$policeH3TailleL;
+      }
 
       &:hover {
         color: couleurs.$couleurSecondaireBlanc;
@@ -339,6 +482,56 @@ main#page-actualites {
             }
           }
         }
+      }
+    }
+  }
+
+  & div.pagination {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    @media only screen and (min-width: 992px) {
+      gap: 2em;
+    }
+
+    &>.page-numbers {
+      padding: .25em .5em;
+      margin: .25em 0;
+
+      color: couleurs.$couleurTertiaire;
+      font-family: polices.$policeP;
+      font-size: polices.$policePTailleM;
+      // text-align: center;
+
+      @media only screen and (min-width: 768px) {
+        font-size: polices.$policeH3TailleM;
+        margin: 0;
+      }
+
+      @media only screen and (min-width: 992px) {
+        font-size: polices.$policeH3TailleL;
+      }
+
+      &:hover:not(.dots),
+      &.current {
+        color: couleurs.$couleurSecondaireBlanc;
+        background-color: couleurs.$couleurPrincipale;
+      }
+
+      &.prev,
+      &.next {
+        flex-basis: 100%;
+
+        @media only screen and (min-width: 768px) {
+          flex-basis: auto;
+          text-align: left;
+        }
+      }
+
+      &.next {
+        text-align: right;
       }
     }
   }

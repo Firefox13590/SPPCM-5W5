@@ -28,8 +28,8 @@ function DeleteDuplicates(): void
           $nomsUniques[$indexRemplacement] = get_the_title();
         $indexRemplacement = ($indexRemplacement < $tailleMaxUnique) ? $indexRemplacement + 1 : 0;
       } else
-        // wp_trash_post();
-        wp_delete_post(get_the_ID());
+        wp_trash_post(get_the_ID());
+      // wp_delete_post(get_the_ID());
     }
   }
   wp_reset_postdata();

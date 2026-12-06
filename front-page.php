@@ -89,7 +89,7 @@ get_header();
                 <?= $actuImgCouverture; ?>
               <?php endif; ?>
               <figcaption>
-                <h2><?= wp_trim_words(the_title(display: false), 15); ?></h2>
+                <h2><?= wp_trim_words(the_title(display: false), 12); ?></h2>
                 <h4><?= get_the_date(); ?></h4>
               </figcaption>
             </figure>

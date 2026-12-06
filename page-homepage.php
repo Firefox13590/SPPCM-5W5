@@ -8,7 +8,11 @@ $filtres = explode('&', $queryStrings) ?? array('');
 $paramsRequete = array(
   'terms' => array(),
   'annee' => 'tous',
-  'nbPosts' => 25,
+  'recherche' => '',
+
+  'nbPosts' => 10,
+  'paged' => (get_query_var('paged')) ? get_query_var('paged') : 1,
+
   'order' => 'DESC',
   'orderby' => 'date',
 );
@@ -16,6 +20,7 @@ $paramsRequete = array(
 if (!empty($filtres[0])) {
   foreach ($filtres as $key => $value) {
     $filtre = explode('=', $value);
+    $filtre[1] = sanitize_text_field($filtre[1]);
     // var_dump($filtre);
     if (isset($paramsRequete[$filtre[0]])) {
       if (is_array($paramsRequete[$filtre[0]]))
@@ -54,9 +59,9 @@ get_header();
   <section id="form">
     <form id="form-filtre-tri">
       <div class="filtre">
-        <span>Filtre :</span>
-        <!-- <fieldset id="fieldset-category">
-          <legend>Catégorie</legend> -->
+        <!-- <span class="label">Filtre :</span> -->
+        <span class="label">Catégorie :</span>
+
         <?php for ($i = 0; $i < count($terms); $i++): ?>
           <label for="term-<?= $terms[$i]->slug; ?>" class="bouton">
             <input
@@ -69,55 +74,89 @@ get_header();
             <h3 class="filtre-item"><?= $terms[$i]->name; ?></h3>
           </label>
         <?php endfor; ?>
-        <!-- </fieldset> -->
 
-        <!-- <fieldset id="fieldset-annee">
-          <legend>Année</legend> -->
-        <select name="annee" id="annee">
-          <option value="tous" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
-          <?php
-          for ($i = 2017; $i <= (int)date('Y'); $i++):
-          ?>
-            <option value="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
-          <?php
-          endfor;
-          ?>
-        </select>
-        <!-- </fieldset> -->
+        <div>
+          <span class="label">Année :</span>
+          <select name="annee" id="annee">
+            <option value="tous" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
+            <?php
+            for ($i = 2017; $i <= (int)date('Y'); $i++):
+            ?>
+              <option value="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
+            <?php
+            endfor;
+            ?>
+          </select>
+        </div>
+
+        <div>
+          <span class="label">Recherche :</span>
+          <input
+            type="search"
+            name="recherche"
+            id="recherche"
+            placeholder="Rechercher..."
+            value="<?= esc_attr($paramsRequete['recherche']); ?>">
+        </div>
       </div>
 
       <div class="tri">
-        <span>Tri :</span>
+        <span class="label">Tri :</span>
         <label for="cc-order">
-          <input hidden type="checkbox" name="order" id="cc-order" <?php if ($paramsRequete['order'] == 'ASC') echo ('checked'); ?>>
+          <input class="actu-input"
+            hidden
+            type="checkbox"
+            name="order"
+            id="cc-order"
+            <?php if ($paramsRequete['order'] == 'ASC') echo ('checked'); ?>>
           <span>Décroissant</span>
           <span>Croissant</span>
         </label>
 
-        <label for="orderby-date">
-          <input hidden type="radio" name="orderby" id="orderby-date" value="date" <?php if ($paramsRequete['orderby'] == 'date') echo ('checked'); ?>>
+        <label class="actu-input" for="orderby-date">
+          <input
+            hidden
+            type="radio"
+            name="orderby"
+            id="orderby-date"
+            value="date"
+            <?php if ($paramsRequete['orderby'] == 'date') echo ('checked'); ?>>
           <span>Date</span>
         </label>
 
-        <label for="orderby-title">
-          <input hidden type="radio" name="orderby" id="orderby-title" value="title" <?php if ($paramsRequete['orderby'] == 'title') echo ('checked'); ?>>
+        <label class="actu-input" for="orderby-title">
+          <input
+            hidden
+            type="radio"
+            name="orderby"
+            id="orderby-title"
+            value="title"
+            <?php if ($paramsRequete['orderby'] == 'title') echo ('checked'); ?>>
           <span>Titre</span>
         </label>
 
-        <label for="orderby-relevance">
-          <input hidden type="radio" name="orderby" id="orderby-relevance" value="relevance" <?php if ($paramsRequete['orderby'] == 'relevance') echo ('checked'); ?>>
+        <label class="actu-input" for="orderby-relevance">
+          <input
+            hidden
+            type="radio"
+            name="orderby"
+            id="orderby-relevance"
+            value="relevance"
+            <?php if ($paramsRequete['orderby'] == 'relevance') echo ('checked'); ?>>
           <span>Pertinence</span>
         </label>
       </div>
 
-      <div class="parametres">
+      <div class="autres-parametres">
         <label for="nbPosts">
-          <p>Nombre de résultats :</p>
+          <span class="label">Nombre de résultats :</span>
           <input type="number" name="nbPosts" id="nbPosts" min="-1" value="<?= $paramsRequete['nbPosts']; ?>">
         </label>
       </div>
 
-      <input type="submit" value="Filtrer et trier" class="bouton">
+      <div class="submit">
+        <input type="submit" value="Filtrer et trier" class="bouton">
+      </div>
     </form>
   </section>
 
@@ -126,6 +165,7 @@ get_header();
     $argsInfo = array(
       'post_type' => 'post',
       'posts_per_page' => $paramsRequete['nbPosts'],
+      'paged' => $paramsRequete['paged'],
       'terms' => $paramsRequete['terms'],
       'order' => $paramsRequete['order'],
       'orderby' => $paramsRequete['orderby'],
@@ -135,11 +175,15 @@ get_header();
         array(
           'taxonomy' => 'category',
           'field' => 'slug',
+          'terms' => $paramsRequete['terms'],
         ),
       );
     }
     if ($paramsRequete['annee'] != 'tous')
       $argsInfo['year'] = $paramsRequete['annee'];
+    if (!empty($paramsRequete['recherche']))
+      $argsInfo['s'] = $paramsRequete['recherche'];
+
     $queryInfo = new WP_Query($argsInfo);
 
     if ($queryInfo && $queryInfo->have_posts()):
@@ -170,7 +214,7 @@ get_header();
                 <?= $actuImgCouverture; ?>
               <?php endif; ?>
               <figcaption>
-                <h2><?= wp_trim_words(the_title(display: false), 15); ?></h2>
+                <h2><?= wp_trim_words(the_title(display: false), 12); ?></h2>
                 <h4><?= get_the_date(); ?></h4>
               </figcaption>
             </figure>
@@ -182,6 +226,14 @@ get_header();
     wp_reset_postdata();
     ?>
   </section>
+  <div class="pagination">
+    <?= paginate_links(array(
+      'total' => $queryInfo->max_num_pages,
+      'mid_size' => 2,
+      'prev_text' => __('« Précédent', 'textdomain'),
+      'next_text' => __('Suivant »', 'textdomain'),
+    ));; ?>
+  </div>
 </main>
 
 <?php
