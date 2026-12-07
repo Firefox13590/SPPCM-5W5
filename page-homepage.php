@@ -75,28 +75,29 @@ get_header();
           </label>
         <?php endfor; ?>
 
-        <div>
-          <span class="label">Année :</span>
-          <select name="annee" id="annee">
-            <option value="tous" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
-            <?php
-            for ($i = 2017; $i <= (int)date('Y'); $i++):
-            ?>
-              <option value="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
-            <?php
-            endfor;
-            ?>
-          </select>
-        </div>
-
-        <div>
-          <span class="label">Recherche :</span>
-          <input
-            type="search"
-            name="recherche"
-            id="recherche"
-            placeholder="Rechercher..."
-            value="<?= esc_attr($paramsRequete['recherche']); ?>">
+        <div class="filtres-speciaux">
+          <div>
+            <span class="label">Année :</span>
+            <select name="annee" id="annee">
+              <option value="tous" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
+              <?php
+              for ($i = 2017; $i <= (int)date('Y'); $i++):
+              ?>
+                <option value="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
+              <?php
+              endfor;
+              ?>
+            </select>
+          </div>
+          <div>
+            <span class="label">Recherche :</span>
+            <input
+              type="search"
+              name="recherche"
+              id="recherche"
+              placeholder="Rechercher..."
+              value="<?= esc_attr($paramsRequete['recherche']); ?>">
+          </div>
         </div>
       </div>
 
