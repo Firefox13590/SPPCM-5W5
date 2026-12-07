@@ -422,7 +422,8 @@ main#page-accueil {
         &:checked {
           &~div.faq-item-content {
             max-height: 50vh;
-            overflow-y: auto;
+            overflow-y: none;
+            // position : absolute;
 
             @media only screen and (min-width: 768px) {
               max-height: 20vh;
