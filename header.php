@@ -35,7 +35,15 @@
                             </ul>
                         </details>
                     </li>
-                    <li><a href="<?php echo esc_url(home_url('/publications/vie-syndicale/')); ?>">Vie syndicale</a></li>
+                    <li>
+                        <details class="groupe-menu">
+                            <summary>Syndicat</summary>
+                            <ul class="sous-menu">
+                                <li><a href="<?php echo esc_url(home_url('/publications/vie-syndicale/')); ?>">Vie syndicale</a></li>
+                                <li><a href="<?php echo esc_url(home_url('/syndicat-vulgarise/')); ?>">C’est quoi un syndicat ?</a></li>
+                            </ul>
+                        </details>
+                    </li>
                     <li><a href="<?php echo esc_url(home_url('/infolettre-accueil/')); ?>">Infolettres</a></li>
                     <li>
                         <details class="groupe-menu">

@@ -19,7 +19,7 @@
     position: relative;
     isolation: isolate;
     padding: 1.25rem 1rem;
-    color: $couleurTertiaire;
+    color: $couleurSecondaireBeige;
     font-family: $policeA;
     a {
         text-decoration: none;
@@ -250,7 +250,7 @@
             border-radius: 0;
             background: transparent;
             color: inherit;
-            font-size: 0.875rem;
+            font-size: 1rem;
         }
 
         button {
@@ -274,8 +274,8 @@
         width: 1.5rem;
         height: 1.5rem;
         fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
+        stroke: $couleurSecondaireBeige;
+        stroke-width: 3;
     }
 
     .recherche-bureau {
@@ -309,7 +309,7 @@
 
 
     &.entete-accueil {
-        min-height: 22rem;
+        min-height: 26rem;
         padding-bottom: 5rem;
 
         &::before {
@@ -317,7 +317,10 @@
             position: absolute;
             inset: 0;
             z-index: -1;
-            background: #d0d0d0;
+            background: url("http://localhost/Refonte_SPPCM/wordpress/wp-content/uploads/2026/12/herobanner.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
             clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
         }
     }
@@ -389,15 +392,11 @@
         }
 
         &.entete-accueil {
-            min-height: 24rem;
+            min-height: 28rem;
             padding-bottom: 6rem;
             &::before {
-                content: "";
-                position: absolute;
-                inset: 0 1% 0 0;
-                z-index: -1;
-                background: #d0d0d0;
-                clip-path: polygon(0 0, 96% 0, 100% 85%, 20% 100%, 0 100%);
+                inset: 0;
+                clip-path: polygon(0 0, 100% 0, 100% 65%, 0 100%);
             }
         }
 
@@ -477,6 +476,34 @@
 
         .groupe-menu {
             position: relative;
+        
+            @media (hover: hover) and (pointer: fine) {
+                &::details-content {
+                    content-visibility: visible;
+                }
+        
+                > .sous-menu {
+                    display: block;
+                    opacity: 0;
+                    visibility: hidden;
+                    transform: translateY(-0.375rem);
+        
+                    transition: opacity 300ms ease-in-out,
+                                transform 300ms ease-in-out,
+                                visibility 300ms;
+                }
+        
+                &:hover > .sous-menu,
+                &:focus-within > .sous-menu {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+        
+                &:hover > summary::after {
+                    transform: rotate(225deg);
+                }
+            }
         }
 
         .groupe-menu > summary::after {
@@ -499,7 +526,7 @@
 
         .sous-menu {
             position: absolute;
-            top: calc(100% + 0.5rem);
+            top: 100%;
             left: -0.75rem;
             width: 18rem;
             border: 0.125rem solid $couleurTertiaire;
@@ -577,6 +604,11 @@
         }
     }
 }
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+    .entete-site .groupe-menu:hover::details-content {
+        content-visibility: visible;
+    }
+}
 
 // Transitions du header : couleurs et apparition des panneaux.
 @media (prefers-reduced-motion: no-preference) {
@@ -584,25 +616,33 @@
         a,
         button,
         summary {
-            transition: background-color 180ms ease, color 180ms ease,
-                border-color 180ms ease, box-shadow 180ms ease;
+            transition: background-color 300ms ease-in-out,
+                        color 300ms ease-in-out,
+                        border-color 300ms ease-in-out,
+                        box-shadow 300ms ease-in-out;
         }
 
         .icone-menu,
         .icone-menu::before,
         .icone-menu::after {
-            transition: transform 180ms ease, top 180ms ease,
-                background-color 180ms ease;
+            transition: transform 350ms ease-in-out,
+                        top 350ms ease-in-out,
+                        background-color 300ms ease-in-out;
         }
 
         .groupe-menu > summary::after {
-            transition: transform 180ms ease;
+            transition: transform 350ms ease-in-out;
         }
 
         &.menu-ouvert .navigation-principale,
-        .groupe-menu[open] > .sous-menu,
         .recherche-bureau[open] > .recherche-entete {
-            animation: apparition-menu 180ms ease-out;
+            animation: apparition-menu 350ms ease-out;
+        }
+
+        @media (max-width: 991px), (hover: none), (pointer: coarse) {
+            .entete-site .groupe-menu[open] > .sous-menu {
+                animation: apparition-menu 350ms ease-out;
+            }
         }
     }
 }
