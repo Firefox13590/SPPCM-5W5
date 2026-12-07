@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "GitHub.vscode-pull-request-github",
+    "zitup.classnametocss",
+    "firefox-devtools.vscode-firefox-debug",
+    "usernamehw.errorlens",
+    "dbaeumer.vscode-eslint",
+    "ecmel.vscode-html-css",
+    "Zignd.html-css-class-completion",
+    "bmewburn.vscode-intelephense-client",
+  ]
+}
