@@ -1,10 +1,10 @@
 {
     "key": "group_6b0d81e981ca8",
-    "title": "convention collective",
+    "title": "Convention Collective",
     "fields": [
         {
             "key": "field_6b0d81ea16a4f",
-            "label": "icone",
+            "label": "Icone",
             "name": "icone",
             "aria-label": "",
             "type": "image",
@@ -68,5 +68,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796048112
+    "modified": 1796232979
 }
