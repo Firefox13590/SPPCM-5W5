@@ -144,7 +144,7 @@
 	</div><!-- .site-info -->
 
 	<div class="site-credits">
-		Ce site a été fait avec 🖤 par <a href="<?php echo home_url('/credits/'); ?>" target="_blank" rel="noopener noreferrer"><i>l'équipe des Travailleurs, Travailleuses, Travaillant-e-s</i></a> du Collège Maisonneuve.</a>
+		Ce site a été fait avec 🖤 par <a href="<?php echo home_url('/credits/'); ?>" rel="noopener noreferrer"><i>l'équipe des Travailleurs, Travailleuses, Travaillant-e-s</i></a> du Collège Maisonneuve.</a>
 
 	</div><!-- .site-credits -->
 

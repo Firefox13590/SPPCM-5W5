@@ -75,4 +75,8 @@ import { classesMapping } from './classMapping.js';
 document.addEventListener("DOMContentLoaded", () => {
   console.log("main.js");
 });
+<<<<<<< HEAD
+ */
+=======
 */
+>>>>>>> origin/dev
