@@ -22,10 +22,8 @@ main#page-actualites {
 
   & .actu-input {
     padding: marges.$margeHalf;
-    // color: couleurs.$couleurTertiaire;
-    color: couleurs.$couleurSecondaireBlanc;
-    background-color: couleurs.$couleurSectionDisabledPrimaire;
-    @include boxShadow.boxShadowGris;
+    color: couleurs.$couleurTertiaire;
+    border: couleurs.$couleurPrincipale solid 4px;
     transition-duration: .25s;
 
     @media only screen and (min-width: 768px) {
@@ -40,7 +38,7 @@ main#page-actualites {
     &:has(input:checked) {
       color: couleurs.$couleurSecondaireBlanc;
       background-color: couleurs.$couleurPrincipale;
-      @include boxShadow.boxShadowNoire;
+      @include boxShadow.boxShadowNoire();
     }
   }
 
@@ -63,23 +61,18 @@ main#page-actualites {
 
       @media only screen and (min-width: 768px) {
         margin: marges.$margeS 0;
-        gap: marges.$margeS;
+        // gap: marges.$margeXS;
       }
 
       @media only screen and (min-width: 992px) {
         margin: marges.$margeL 0;
-        gap: marges.$margeL;
+        // gap: marges.$margeM;
       }
     }
 
     & div.filtre {
       display: flex;
       flex-wrap: wrap;
-      // gap: marges.$margeXS;
-
-      // @media only screen and (min-width: 992px) {
-      //   gap: marges.$margeL;
-      // }
 
       &>span {
         flex-basis: 100%;
@@ -95,16 +88,14 @@ main#page-actualites {
           & .filtre-item {
             color: couleurs.$couleurSecondaireBlanc;
             background-color: couleurs.$couleurPrincipale;
-            @include boxShadow.boxShadowNoire;
+            @include boxShadow.boxShadowNoire();
           }
         }
 
         & .filtre-item {
           padding: marges.$margeHalf;
-          // color: couleurs.$couleurTertiaire;
-          color: couleurs.$couleurSecondaireBlanc;
-          background-color: couleurs.$couleurSectionDisabledPrimaire;
-          @include boxShadow.boxShadowGris;
+          color: couleurs.$couleurTertiaire;
+          border: couleurs.$couleurPrincipale solid 4px;
           transition-duration: .25s;
 
           @media only screen and (min-width: 768px) {
@@ -118,16 +109,17 @@ main#page-actualites {
       }
 
       & .filtres-speciaux {
+        flex-basis: 100%;
         display: flex;
         flex-wrap: wrap;
         gap: marges.$margeXS;
 
         @media only screen and (min-width: 768px) {
-          gap: marges.$margeS;
+          // gap: marges.$margeXS;
         }
 
         @media only screen and (min-width: 992px) {
-          gap: marges.$margeL;
+          // gap: marges.$margeM;
         }
 
         &>div {
@@ -174,8 +166,8 @@ main#page-actualites {
           border: none;
           border-radius: 0;
           outline: none;
-          background-color: couleurs.$couleurPrincipale;
-          color: couleurs.$couleurSecondaireBeige;
+          color: couleurs.$couleurTertiaire;
+          background-color: couleurs.$couleurSecondaireBlanc;
           @include boxShadow.boxShadowNoire();
 
           font-family: polices.$policeH3;
@@ -234,10 +226,9 @@ main#page-actualites {
       & label[for="cc-order"] {
         // width: calc(20rem);
         width: clamp(18rem, 20rem, calc(90vw - 4px));
-        // color: couleurs.$couleurTertiaire;
-        color: couleurs.$couleurSecondaireBlanc;
-        background-color: couleurs.$couleurSectionDisabledPrimaire;
-        @include boxShadow.boxShadowNoire;
+        color: couleurs.$couleurTertiaire;
+        border: couleurs.$couleurPrincipale solid 4px;
+        @include boxShadow.boxShadowNoire();
 
         display: flex;
         justify-content: space-between;
@@ -278,8 +269,7 @@ main#page-actualites {
           }
 
           &>span:nth-of-type(1) {
-            // color: couleurs.$couleurTertiaire;
-            color: couleurs.$couleurSecondaireBlanc;
+            color: couleurs.$couleurTertiaire;
           }
 
           &>span:nth-of-type(2) {
@@ -287,46 +277,9 @@ main#page-actualites {
           }
         }
       }
-
-      // & label[for^='orderby'] {
-      //   color: couleurs.$couleurTertiaire;
-      //   background-color: couleurs.$couleurSectionDisabledPrimaire;
-      //   @include boxShadow.boxShadowGris;
-
-      //   &:hover,
-      //   &:has(input:checked) {
-      //     color: couleurs.$couleurSecondaireBlanc;
-      //     background-color: couleurs.$couleurPrincipale;
-      //     @include boxShadow.boxShadowNoire;
-      //   }
-      // }
     }
 
     & div.autres-parametres label {
-      /*
-      Source - https://stackoverflow.com/a/40189766
-      Posted by saghar.fadaei, modified by community. See post 'Timeline' for change history
-      Retrieved 2026-12-03, License - CC BY-SA 4.0
-      */
-
-      // input[type=number] {
-      //   -moz-appearance: textfield;
-      //   appearance: textfield;
-      //   margin: 0;
-      // }
-
-      /*
-      Source - https://stackoverflow.com/a/40189766
-      Posted by saghar.fadaei, modified by community. See post 'Timeline' for change history
-      Retrieved 2026-12-03, License - CC BY-SA 4.0
-      */
-
-      // input[type=number]::-webkit-inner-spin-button,
-      // input[type=number]::-webkit-outer-spin-button {
-      //   -webkit-appearance: none;
-      //   margin: 0;
-      // }
-
       & p {
         margin-bottom: marges.$margeL;
       }
@@ -339,7 +292,7 @@ main#page-actualites {
 
         color: couleurs.$couleurTertiaire;
         background-color: couleurs.$couleurSecondaireBlanc;
-        @include boxShadow.boxShadowNoire;
+        @include boxShadow.boxShadowNoire();
         transition: .25s;
 
         border: none;
@@ -363,7 +316,7 @@ main#page-actualites {
 
       color: couleurs.$couleurTertiaire;
       background-color: couleurs.$couleurSecondaireBlanc;
-      @include boxShadow.boxShadowNoire;
+      @include boxShadow.boxShadowNoire();
       transition: .25s;
 
       border: none;
@@ -468,7 +421,6 @@ main#page-actualites {
             padding: marges.$margeXXS;
             @include boxShadow.boxShadowNoire();
 
-            // https://developer.mozilla.org/fr/docs/Web/CSS/Reference/Properties/line-clamp im literally the best
             & h2 {
               font-size: clamp(1rem, 1.2vw, 1.25rem);
               line-height: 1.35;
