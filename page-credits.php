@@ -1,172 +1,145 @@
 <?php
-/**
- * The template for displaying la page de credits tabarnak
- */
 
-    get_header(); 
-    //Template Name: Credits;
+get_header();
 ?>
 
 <main class="credits">
-    <div class="personne-credits">
-        <div class="img-personne-credits">
-            <img src="typeshit.jpg" alt="image de Bazile Sit Down">      
-        </div>
-        
-        <div class="nom-personne-credits">                      
-            <h3>Bazile Sit Down</h3>
-        </div>
 
-        <div class="info-personne-credits">                     
-            <p>Directeur Gooning en chef</p>
-        </div>
-       
-        <div class="icones-reseaux-credits">                    
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="LinkedIn" >
-                </a>
-            </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="Behance" >
-                </a>
-            </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="GitHub" >
-                </a>
-            </div>
-        </div> 
+    <h2>Recontrez l'équipe Travailleurs Travailleuses Travaillants</h2>
 
-        <div class="personne-credits">
-        <div class="img-personne-credits">
-            <img src="typeshit.jpg" alt="Bazile Sit Down">      
-        </div>
-        
-        <div class="nom-personne-credits">                    
-            <h3>Bazile Sit Down</h3>
-        </div>
+    <section id="personnes-credits">
 
-        <div class="info-personne-credits">                    
-            <p>Directeur Gooning en chef</p>
-        </div>
-       
-        <div class="icones-reseaux-credits">                   
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="LinkedIn" >
-                </a>
-            </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="Behance" >
-                </a>
-            </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="GitHub" >
-                </a>
-            </div>
-        </div> 
+        <!-- Persona 1 -->
+        <article class="personne-credits">
+            <div class="credits-front">
+                <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/photos_credits/sara_credits.png')); ?>" alt="Photo de Sara Haimeur">
 
-        <div class="personne-credits">
-        <div class="img-personne-credits">
-            <img src="typeshit.jpg" alt="Bazile Sit Down">      
-        </div>
-        
-        <div class="nom-personne-credits">                    
-            <h3>Bazile Sit Down</h3>
-        </div>
+                <div class="credits-front-info">
+                    <h3>Sara Haimeur</h3>
+                    <h4>Chargée de Projet</h4>
 
-        <div class="info-personne-credits">                    
-            <p>Directeur Gooning en chef</p>
-        </div>
-       
-        <div class="icones-reseaux-credits">                   
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="LinkedIn" >
-                </a>
-            </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="Behance" >
-                </a>
-            </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="GitHub" >
-                </a>
-            </div>
-        </div> 
+                    <div class="icones-reseaux-credits">
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.linkedin.com/in/sara-haimeur-6415082a2/">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/LinkedIn.svg')); ?>" alt="LinkedIn de Sara Haimeur">
+                        </a>
 
-        <div class="personne-credits">
-        <div class="img-personne-credits">
-            <img src="typeshit.jpg" alt="Bazile Sit Down">      
-        </div>
-        
-        <div class="nom-personne-credits">                    
-            <h3>Bazile Sit Down</h3>
-        </div>
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.behance.net/sarahaimeur">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/Behance.svg')); ?>" alt="Behance de Sara Haimeur">
+                        </a>
 
-        <div class="info-personne-credits">                    
-            <p>Directeur Gooning en chef</p>
-        </div>
-       
-        <div class="icones-reseaux-credits">                   
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="LinkedIn" >
-                </a>
+                        <a class="icone-reseau-credits" target="_blank" href="https://github.com/haimeursara">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/Github.svg')); ?>" alt="GitHub de Sara Haimeur">
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="Behance" >
-                </a>
-            </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="GitHub" >
-                </a>
-            </div>
-        </div> 
+        </article>
 
-        <div class="personne-credits">
-        <div class="img-personne-credits">
-            <img src="typeshit.jpg" alt="Bazile Sit Down">      
-        </div>
-        
-        <div class="nom-personne-credits">                    
-            <h3>Bazile Sit Down</h3>
-        </div>
+        <!-- Persona 2 -->
+        <article class="personne-credits">
+            <div class="credits-front">
+                <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/photos_credits/pharly_credits.png')); ?>" alt="Photo de Pharly Bazile">
 
-        <div class="info-personne-credits">                    
-            <p>Directeur Gooning en chef</p>
-        </div>
-       
-        <div class="icones-reseaux-credits">                   
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="LinkedIn" >
-                </a>
+                <div class="credits-front-info">
+                    <h3>Pharly Bazile</h3>
+                    <h4>Directeur Technique</h4>
+
+                    <div class="icones-reseaux-credits">
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.linkedin.com/in/pharly-bazile-21481a328/">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/LinkedIn.svg')); ?>" alt="LinkedIn de Pharly Bazile">
+                        </a>
+
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.behance.net/pharlybazile">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/Behance.svg')); ?>" alt="Behance de Pharly Bazile">
+                        </a>
+
+                        <a class="icone-reseau-credits" target="_blank" href="https://github.com/Firefox13590">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/Github.svg')); ?>" alt="GitHub de Pharly Bazile">
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="Behance" >
-                </a>
+        </article>
+
+        <!-- Persona 3 -->
+        <article class="personne-credits">
+            <div class="credits-front">
+                <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/photos_credits/david_credits.png')); ?>" alt="Photo de Sara Haimeur">
+
+                <div class="credits-front-info">
+                    <h3>David Phung</h3>
+                    <h4>Directeur Artistique</h4>
+
+                    <div class="icones-reseaux-credits">
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.linkedin.com/in/duwud/">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/LinkedIn.svg')); ?>" alt="LinkedIn de David Phung">
+                        </a>
+
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.behance.net/duwud">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/Behance.svg')); ?>" alt="Behance de David Phung">
+                        </a>
+
+                    </div>
+                </div>
             </div>
-            <div class=icone-reseau-credits>
-                <a href="https://example.com">
-                <img src="icon.svg" alt="GitHub" >
-                </a>
+        </article>
+
+        <!-- Persona 4 -->
+        <article class="personne-credits">
+            <div class="credits-front">
+                <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/photos_credits/alexandre_credits.png')); ?>" alt="Photo de Alexandre Dion">
+
+                <div class="credits-front-info">
+                    <h3>Alexandre Dion</h3>
+                    <h4>Intégrateur</h4>
+
+                    <div class="icones-reseaux-credits">
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.linkedin.com/in/alexandre-dion-a16b12438/">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/LinkedIn.svg')); ?>" alt="LinkedIn de Alexandre Dion">
+                        </a>
+
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.behance.net/alexandredion1">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/Behance.svg')); ?>" alt="Behance de Alexandre Dion">
+                        </a>
+
+                        <a class="icone-reseau-credits" target="_blank" href="https://github.com/Aquaspl">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/Github.svg')); ?>" alt="GitHub de Alexandre Dion">
+                        </a>
+                    </div>
+                </div>
+            </div>>
+        </article>
+
+        <!-- Persona 5 -->
+        <article class="personne-credits">
+            <div class="credits-front">
+                <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/photos_credits/edric_credits.png')); ?>" alt="Photo de Edric Larouche">
+
+                <div class="credits-front-info">
+                    <h3>Edric Larouche</h3>
+                    <h4>Intégrateur</h4>
+
+                    <div class="icones-reseaux-credits">
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.linkedin.com/in/edric-larouche-631884361/">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/LinkedIn.svg')); ?>" alt="LinkedIn de Edric Larouche">
+                        </a>
+
+                        <a class="icone-reseau-credits" target="_blank" href="https://www.behance.net/edriclarouche1">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/Behance.svg')); ?>" alt="Behance de Edric Larouche">
+                        </a>
+
+                        <a class="icone-reseau-credits" target="_blank" href="https://github.com/EdricLarouche">
+                            <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/icones_pour_credits/Github.svg')); ?>" alt="GitHub de Edric Larouche">
+                        </a>
+                    </div>
+                </div>
             </div>
-        </div> 
-        
-    </div>
-</main>   
+        </article>
+
+
+    </section><!-- #personnes-credits -->
+
+</main>
 
 <?php
-    get_sidebar();
-    get_footer();
-?>
+get_footer();
