@@ -160,13 +160,11 @@ get_header();
 
   <section id="acces-rapide-faq">
     <h2>FAQ</h2>
-    <!-- 
-
-      note : < ? = $i; ?> fait des erreurs alors je vais le remplacer par =%$
+    <?php for ($i = 0; $i < 5; $i++): ?>
 
       <div role="button" class="faq-item js-accordeon">
-        <input type="checkbox" name="cc-faq-< ? = $i; ?>" id="cc-faq-=%$" class="none">
-        <label class="faq-item-title" for="cc-faq-=%$">
+        <input type="checkbox" name="cc-faq-<?= $i; ?>" id="cc-faq-<?= $i; ?>" class="none">
+        <label class="faq-item-title" for="cc-faq-<?= $i; ?>">
           <h3>Question</h3>
           <span>+</span>
         </label>
@@ -179,59 +177,12 @@ get_header();
             Enim, voluptatum fuga?
           </p>
         </div>
-      </div> -->
+      </div>
 
-      <?php
-      $FAQAccueil = array();
-
-      if (function_exists('get_field')) {
-        
-        $publicationsFAQ = get_posts(array(
-          'post_type' => 'sppcm_faq',
-          'post_status' => 'publish',
-          'numberposts' => 5,
-          'orderby' => array('menu_order' => 'ASC', 'title' => 'ASC', 'ID' => 'ASC'),
-        ));
-
-        foreach ($publicationsFAQ as $publicationFAQ) {
-          $questionFAQ = get_field('questionFAQ', $publicationFAQ->ID);
-          $reponseFAQ = get_field('reponseFAQ', $publicationFAQ->ID);
-
-          // if ('' !== trim($questionFAQ) && '' !== trim($reponseFAQ)) {
-            $FAQAccueil[] = array(
-              'question' => $questionFAQ,
-              'reponse' => $reponseFAQ,
-            );
-          // }
-        }
-      }
-      ?>
-
-      <?php if ($FAQAccueil) : ?>
-        <?php
-             $i = -1;
-              ?>
-        <?php foreach ($FAQAccueil as $faq) : ?>
-          <?php $i++; ?>
-        <div role="button" class="faq-item js-accordeon">
-          <input type="checkbox" name="cc-faq-<?php echo $i; ?>" id="cc-faq-<?php echo $i; ?>" class="none">
-          <label class="faq-item-title" for="cc-faq-<?php echo $i; ?>">
-            <h3><?php echo esc_html($faq['question']) ?></h3>
-            <span>+</span>
-          </label>
-          <div class="faq-item-content">
-            <p>
-              <?php echo esc_html($faq['reponse']) ?>
-            </p>
-          </div>
-        </div>
-    <?php endforeach; ?>
-    <?php endif; ?>
-          
+    <?php endfor; ?>
   </section>
 </main>
 
 <?php
-    get_sidebar();
-    get_footer();
-?>
+get_sidebar();
+get_footer();
