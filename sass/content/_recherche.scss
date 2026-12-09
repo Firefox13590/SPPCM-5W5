@@ -1,0 +1,52 @@
+@use "../settings/couleurs" as *;
+
+.page-recherche {
+  max-width: 52rem;
+  margin: 3rem auto;
+  padding: 0 1rem;
+  overflow-wrap: anywhere;
+
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+  }
+
+  .search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  input {
+    max-width: 100%;
+    padding: 0.65rem 1rem;
+  }
+
+  .search-submit {
+    background: $couleurTertiaire;
+    color: $couleurSecondaireBlanc;
+    cursor: pointer;
+  }
+
+  .page-numbers {
+    padding: 0.3rem;
+  }
+}
+
+.resultat-recherche {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  background: $couleurSecondaireBlanc;
+  border-left: 4px solid $couleurPrincipale;
+
+  h2 {
+    margin: 0 0 0.5rem;
+  }
+
+  a {
+    color: $couleurTertiaire;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+}

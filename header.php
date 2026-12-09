@@ -12,44 +12,29 @@
 <?php wp_body_open(); ?>
 <div id="page" class="site">
     <a class="lien-evitement" href="#contenu-site">Aller au contenu</a>
-    <header class="entete-site <?php echo is_front_page() ? 'entete-accueil' : ''; ?>">
+    <header class="entete-site">
         <div class="barre-entete">
             <a class="logo-entete" href="<?php echo esc_url(home_url('/')); ?>" rel="home" aria-label="SPPCM — Accueil">
                 <img src="<?php echo esc_url(get_stylesheet_directory_uri() . '/images/svg/sppcm_logo_nb.svg'); ?>" alt="SPPCM" width="342" height="90">
             </a>
 
-            <button class="bouton-menu" type="button" aria-label="Ouvrir le menu" aria-controls="navigation-principale" aria-expanded="false">
-                <span class="icone-menu" aria-hidden="true"></span>
-            </button>
-
-            <nav id="navigation-principale" class="navigation-principale" aria-label="Navigation principale">
-                <ul class="liste-menu">
-                    <li><a href="<?php echo esc_url(home_url('/homepage/')); ?>">Actualités</a></li>
-                    <li>
-                        <details class="groupe-menu">
-                            <summary>Conditions de travail</summary>
-                            <ul class="sous-menu">
-                                <li><a href="<?php echo esc_url(home_url('/publications/convention-collective/')); ?>">Convention collective et outils</a></li>
-                                <li><a href="<?php echo esc_url(home_url('/publications/')); ?>">Avantages sociaux</a></li>
-                                <li><a href="<?php echo esc_url(home_url('/publications/assurances/')); ?>">Assurances collectives</a></li>
-                            </ul>
-                        </details>
-                    </li>
-                    <li><a href="<?php echo esc_url(home_url('/publications/vie-syndicale/')); ?>">Vie syndicale</a></li>
-                    <li><a href="<?php echo esc_url(home_url('/infolettre-accueil/')); ?>">Infolettres</a></li>
-                    <li>
-                        <details class="groupe-menu">
-                            <summary>À propos du SPPCM</summary>
-                            <ul class="sous-menu">
-                                <li><a href="<?php echo esc_url(home_url('/instances-syndicales-et-representants-es-des-enseignants-es/a-propos/')); ?>">Comité exécutif</a></li>
-                                <li><a href="<?php echo esc_url(home_url('/publications/regie-interne/')); ?>">Régie interne</a></li>
-                                <li><a href="<?php echo esc_url(home_url('/contact/')); ?>">Contact</a></li>
-                            </ul>
-                        </details>
-                    </li>
-                </ul>
-            </nav>
-
+            <?php
+            $menu_principal = wp_nav_menu(array(
+                'theme_location' => 'menu-1',
+                'container'      => false,
+                'menu_class'     => 'liste-menu',
+                'depth'          => 2,
+                'fallback_cb'    => false,
+                'echo'           => false,
+            ));
+            if ($menu_principal) : ?>
+                <button class="bouton-menu" type="button" aria-label="Ouvrir le menu" aria-controls="navigation-principale" aria-expanded="false">
+                    <span class="icone-menu" aria-hidden="true"></span>
+                </button>
+                <nav id="navigation-principale" class="navigation-principale" aria-label="Navigation principale">
+                    <?php echo $menu_principal; ?>
+                </nav>
+            <?php endif; ?>
 
             <details class="recherche-bureau">
                 <summary aria-label="Ouvrir la recherche">
@@ -63,11 +48,17 @@
             </details>
         </div>
 
-        <?php if (is_front_page()) : ?>
-            <div class="presentation-entete">
-                <p class="sigle-entete">SPPCM</p>
-                <p>Le Syndicat des<br class="saut-tablette"> professeures et professeurs du Collège Maisonneuve</p>
-            </div>
-        <?php endif; ?>
     </header>
+    <?php if (is_front_page() || is_page() || is_home()) : ?>
+        <div class="hero-site">
+            <div class="presentation-entete">
+                <?php if (is_front_page()) : ?>
+                    <h1 class="sigle-entete">SPPCM</h1>
+                    <p>Le Syndicat des<br class="saut-tablette"> professeures et professeurs du Collège Maisonneuve</p>
+                <?php else : ?>
+                    <h1 class="sigle-entete"><?php echo esc_html(get_the_title(get_queried_object_id())); ?></h1>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endif; ?>
     <div id="contenu-site" tabindex="-1"></div>
