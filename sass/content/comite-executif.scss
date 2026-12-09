@@ -1,8 +1,9 @@
 @use "../settings/couleurs";
 @use "../settings/polices";
 @use "../settings/boxshadow" as boxShadow;
+@use "../settings/marges" as *;
 
-main#comite-executif {
+main#page-comite-executif {
   margin: 10vh 5vw;
 
   div.bg-noir {
@@ -31,23 +32,23 @@ main#comite-executif {
     gap: 20vh;
     margin-bottom: 20vh;
 
-    @media only screen and (min-width: 768px) {
+    @media only screen and (min-width: $breakpointTablette) {
       flex-flow: row wrap;
       justify-content: space-between;
       gap: calc(10vw * .9);
     }
 
-    @media only screen and (min-width: 992px) {
+    @media only screen and (min-width: $breakpointDesktop) {
       justify-content: start;
       gap: calc(5vw * .9);
     }
 
     & article {
-      @media only screen and (min-width: 768px) {
+      @media only screen and (min-width: $breakpointTablette) {
         flex: 1 0 45%;
       }
 
-      @media only screen and (min-width: 992px) {
+      @media only screen and (min-width: $breakpointDesktop) {
         flex-basis: 30%;
       }
 

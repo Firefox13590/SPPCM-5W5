@@ -46,7 +46,7 @@ main#infolettre-description{
     }
 
     // TABLETTE
-    @media (min-width: 768px) {
+    @media (min-width: $breakpointTablette) {
         margin: $margeS;
 
         h2#info-date {
@@ -59,7 +59,7 @@ main#infolettre-description{
     }
 
     // DESKTOP
-    @media (min-width: 992px) {
+    @media (min-width: $breakpointDesktop) {
         margin: $margeS;
 
         h2#info-date {

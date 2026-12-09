@@ -17,7 +17,7 @@ if ($moisCourant > 7) {
 get_header();
 ?>
 
-<main id="comite-executif">
+<main id="page-comite-executif">
   <div class="bg-noir"></div>
 
   <p>
