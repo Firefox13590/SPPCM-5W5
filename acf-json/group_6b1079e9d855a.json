@@ -4,7 +4,7 @@
     "fields": [
         {
             "key": "field_6b1079ea35e3e",
-            "label": "Video",
+            "label": "Video Syndicat Vulgarisé",
             "name": "video",
             "aria-label": "",
             "type": "oembed",
@@ -42,5 +42,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796242727
+    "modified": 1796656479
 }

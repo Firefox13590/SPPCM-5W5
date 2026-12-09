@@ -4,6 +4,12 @@
 @use "../settings/marges" as *;
 @use "../settings/navigation" as *;
 
+h2 {
+  font-family: $policeH2;
+  font-size: 1.5rem;
+  margin: $margeS;
+}
+
 .video-grid {
   display: flex;
   flex-direction: column;
@@ -29,6 +35,9 @@
 
 /* Tablet: grid */
 @media (min-width: 768px) {
+  h2 {
+    margin: $margeM;
+  }
   .video-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -39,6 +48,9 @@
 
 /* Desktop: */
 @media (min-width: 992px) {
+  h2 {
+    margin: $margeM;
+  }
   .video-grid {
     gap: $margeS;
     margin : $margeM;
