@@ -11,11 +11,11 @@ main#page-actualites {
   &>section {
     margin: 5vh 0;
 
-    @media only screen and (min-width: 768px) {
+    @media only screen and (min-width: $breakpointTablette) {
       margin: 3.75vh 0;
     }
 
-    @media only screen and (min-width: 992px) {
+    @media only screen and (min-width: $breakpointDesktop) {
       margin: 2.5vh 0;
     }
   }
@@ -26,11 +26,11 @@ main#page-actualites {
     border: couleurs.$couleurPrincipale solid 4px;
     transition-duration: .25s;
 
-    @media only screen and (min-width: 768px) {
+    @media only screen and (min-width: $breakpointTablette) {
       padding: .5em;
     }
 
-    @media only screen and (min-width: 992px) {
+    @media only screen and (min-width: $breakpointDesktop) {
       padding: 1em;
     }
 
@@ -45,11 +45,11 @@ main#page-actualites {
   & .label {
     font-size: polices.$policeH3TailleS;
 
-    @media only screen and (min-width: 768px) {
+    @media only screen and (min-width: $breakpointTablette) {
       font-size: polices.$policeH3TailleM;
     }
 
-    @media only screen and (min-width: 992px) {
+    @media only screen and (min-width: $breakpointDesktop) {
       font-size: polices.$policeH3TailleL;
     }
   }
@@ -59,12 +59,12 @@ main#page-actualites {
       margin: marges.$margeXS 0;
       gap: marges.$margeXS;
 
-      @media only screen and (min-width: 768px) {
+      @media only screen and (min-width: $breakpointTablette) {
         margin: marges.$margeS 0;
         // gap: marges.$margeXS;
       }
 
-      @media only screen and (min-width: 992px) {
+      @media only screen and (min-width: $breakpointDesktop) {
         margin: marges.$margeL 0;
         // gap: marges.$margeM;
       }
@@ -98,11 +98,11 @@ main#page-actualites {
           border: couleurs.$couleurPrincipale solid 4px;
           transition-duration: .25s;
 
-          @media only screen and (min-width: 768px) {
+          @media only screen and (min-width: $breakpointTablette) {
             padding: marges.$margeXXXS;
           }
 
-          @media only screen and (min-width: 992px) {
+          @media only screen and (min-width: $breakpointDesktop) {
             padding: marges.$margeXXS;
           }
         }
@@ -114,11 +114,11 @@ main#page-actualites {
         flex-wrap: wrap;
         gap: marges.$margeXS;
 
-        @media only screen and (min-width: 768px) {
+        @media only screen and (min-width: $breakpointTablette) {
           // gap: marges.$margeXS;
         }
 
-        @media only screen and (min-width: 992px) {
+        @media only screen and (min-width: $breakpointDesktop) {
           // gap: marges.$margeM;
         }
 
@@ -145,11 +145,11 @@ main#page-actualites {
 
           transition: transform 0.3s ease-in-out;
 
-          @media only screen and (min-width: 768px) {
+          @media only screen and (min-width: $breakpointTablette) {
             padding: marges.$margeXXXS;
           }
 
-          @media only screen and (min-width: 992px) {
+          @media only screen and (min-width: $breakpointDesktop) {
             padding: marges.$margeXXS;
           }
 
@@ -176,11 +176,11 @@ main#page-actualites {
 
           transition: transform 0.3s ease-in-out;
 
-          @media only screen and (min-width: 768px) {
+          @media only screen and (min-width: $breakpointTablette) {
             padding: marges.$margeXXXS;
           }
 
-          @media only screen and (min-width: 992px) {
+          @media only screen and (min-width: $breakpointDesktop) {
             padding: marges.$margeXXS;
           }
 
@@ -207,11 +207,11 @@ main#page-actualites {
         cursor: pointer;
         transition-duration: .25s;
 
-        @media only screen and (min-width: 768px) {
+        @media only screen and (min-width: $breakpointTablette) {
           padding: marges.$margeXXXS;
         }
 
-        @media only screen and (min-width: 992px) {
+        @media only screen and (min-width: $breakpointDesktop) {
           padding: marges.$margeXXS;
         }
 
@@ -299,11 +299,11 @@ main#page-actualites {
         border-radius: 0;
         outline: none;
 
-        @media only screen and (min-width: 768px) {
+        @media only screen and (min-width: $breakpointTablette) {
           font-size: polices.$policeH3TailleM;
         }
 
-        @media only screen and (min-width: 992px) {
+        @media only screen and (min-width: $breakpointDesktop) {
           font-size: polices.$policeH3TailleL;
         }
       }
@@ -322,11 +322,11 @@ main#page-actualites {
       border: none;
       border-radius: 0;
 
-      @media only screen and (min-width: 768px) {
+      @media only screen and (min-width: $breakpointTablette) {
         font-size: polices.$policeH3TailleM;
       }
 
-      @media only screen and (min-width: 992px) {
+      @media only screen and (min-width: $breakpointDesktop) {
         font-size: polices.$policeH3TailleL;
       }
 
@@ -343,14 +343,14 @@ main#page-actualites {
     flex-direction: column;
     gap: 3em;
 
-    @media only screen and (min-width: 768px) {
+    @media only screen and (min-width: $breakpointTablette) {
       flex-flow: row wrap;
       justify-content: space-between;
       // justify-content: center;
       gap: 2em;
     }
 
-    @media only screen and (min-width: 992px) {
+    @media only screen and (min-width: $breakpointDesktop) {
       gap: 1.5em;
     }
 
@@ -358,14 +358,14 @@ main#page-actualites {
       width: 100%;
       min-width: 0;
 
-      @media only screen and (min-width: 768px) {
+      @media only screen and (min-width: $breakpointTablette) {
         flex: 0 0 47.5%;
         // flex: 1 0 45%;
         // max-width: calc(50% - 2em);
         // height: 37.5vh;
       }
 
-      @media only screen and (min-width: 992px) {
+      @media only screen and (min-width: $breakpointDesktop) {
         flex: 0 0 30%;
 
         &:has(img) {
@@ -433,7 +433,7 @@ main#page-actualites {
               line-height: 1.4;
             }
 
-            @media only screen and (min-width: 992px) {
+            @media only screen and (min-width: $breakpointDesktop) {
               min-height: auto;
 
               & h2 {
@@ -441,7 +441,7 @@ main#page-actualites {
               }
             }
 
-            @media only screen and (min-width: 992px) and (max-width: 1199px) {
+            @media only screen and (min-width: $breakpointDesktop) and (max-width: 1199px) {
               padding: 0.75rem;
               gap: 0.375rem;
 
@@ -461,7 +461,7 @@ main#page-actualites {
     flex-wrap: wrap;
     justify-content: center;
 
-    @media only screen and (min-width: 992px) {
+    @media only screen and (min-width: $breakpointDesktop) {
       gap: 2em;
     }
 
@@ -474,12 +474,12 @@ main#page-actualites {
       font-size: polices.$policePTailleM;
       // text-align: center;
 
-      @media only screen and (min-width: 768px) {
+      @media only screen and (min-width: $breakpointTablette) {
         font-size: polices.$policeH3TailleM;
         margin: 0;
       }
 
-      @media only screen and (min-width: 992px) {
+      @media only screen and (min-width: $breakpointDesktop) {
         font-size: polices.$policeH3TailleL;
       }
 
@@ -493,7 +493,7 @@ main#page-actualites {
       &.next {
         flex-basis: 100%;
 
-        @media only screen and (min-width: 768px) {
+        @media only screen and (min-width: $breakpointTablette) {
           flex-basis: auto;
           text-align: left;
         }

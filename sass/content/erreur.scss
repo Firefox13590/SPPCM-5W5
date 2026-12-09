@@ -125,7 +125,7 @@
     /*
         IPAD
     */
-    @media (min-width: 48em) {
+    @media (min-width: $breakpointTablette) {
         padding: 3.5rem $margeM;
         gap: $margeL;
     }
@@ -133,7 +133,7 @@
     /*
         PC
     */
-    @media (min-width: 62em) {
+    @media (min-width: $breakpointDesktop) {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
         padding: $margeXL $margeL;

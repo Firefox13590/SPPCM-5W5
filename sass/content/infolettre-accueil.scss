@@ -102,7 +102,7 @@ main#infolettres{
     }
     
     // TABLETTE
-    @media (min-width: 768px) {
+    @media (min-width: $breakpointTablette) {
         margin: $margeS;
         padding: $margeM;
 
@@ -116,7 +116,7 @@ main#infolettres{
     }
 
     // DESKTOP
-    @media (min-width: 992px) {
+    @media (min-width: $breakpointDesktop) {
         margin: $margeXXXL;
         padding: $margeXXXL;
 

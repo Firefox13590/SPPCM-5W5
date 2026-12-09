@@ -14,13 +14,13 @@ main.vie-syndicale {
     left -2rem top 30%,
     right -2rem top 65%;
 
-    @media only screen and (min-width: 768px) {
+    @media only screen and (min-width: $breakpointTablette) {
         background-size: 5rem auto, 5rem auto;
         background-position:
         left -4rem top 25%,
         right -4rem top 55%;
     }
-        @media only screen and (min-width: 992px) {
+        @media only screen and (min-width: $breakpointDesktop) {
         background-size: 7rem auto, 7rem auto;
     }
 
@@ -104,7 +104,7 @@ main.vie-syndicale {
   }
 
   // Tablette 
-  @media only screen and (min-width: 768px) {
+  @media only screen and (min-width: $breakpointTablette) {
     .vie-syndicale-banniere {
       min-height: 16rem;
       padding: 3rem 3rem 5rem;
@@ -122,7 +122,7 @@ main.vie-syndicale {
   }
 
   // Ordinateur
-  @media only screen and (min-width: 992px) {
+  @media only screen and (min-width: $breakpointDesktop) {
     .vie-syndicale-banniere {
       min-height: 20rem;
       padding: 4rem 5vw 6rem;

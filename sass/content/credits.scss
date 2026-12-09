@@ -15,13 +15,13 @@ main.credits {
     row-gap: 25vh;
     margin-bottom: 20vh;
 
-    @media only screen and (min-width: 768px) {
+    @media only screen and (min-width: $breakpointTablette) {
       grid-template-columns: repeat(2, 1fr);
       column-gap: 9vw;
       row-gap: max(9vw, 7em);
     }
 
-    @media only screen and (min-width: 992px) {
+    @media only screen and (min-width: $breakpointDesktop) {
       grid-template-columns: repeat(3, 1fr);
       column-gap: 4.5vw;
       row-gap: max(4.5vw, 7em);

@@ -10,7 +10,7 @@ main#regie-interne {
     margin: $margeXXS;
     display: flex;
     flex-direction: column;
-    h2#titre-regie {
+    h1#titre-regie {
         color: $couleurTertiaire;
         font-family: $policeH2;
         font-size: $policeH2TailleS;
@@ -96,11 +96,11 @@ main#regie-interne {
     }
 
     // TABLETTE
-    @media (min-width: 768px) {
+    @media (min-width: $breakpointTablette) {
         margin: $margeS;
         padding: $margeM;
 
-        h2#titre-regie {
+        h1#titre-regie {
             font-size: $policeH2TailleM;
         }
         div.documents-regie {
@@ -118,11 +118,11 @@ main#regie-interne {
     }
 
     // DESKTOP
-    @media (min-width: 992px) {
+    @media (min-width: $breakpointDesktop) {
         margin: $margeXXXL;
         padding: $margeXXXL;
 
-        h2#titre-regie {
+        h1#titre-regie {
             font-size: $policeH2TailleXL;
         }
 
