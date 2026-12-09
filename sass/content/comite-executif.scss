@@ -6,7 +6,11 @@
 main#page-comite-executif {
   margin: 10vh 5vw;
 
-  div.bg-noir {
+  &>p {
+    font-size: polices.$policePTailleL;
+  }
+
+  & div.bg-noir {
     position: fixed;
     top: 0;
     left: 0;
