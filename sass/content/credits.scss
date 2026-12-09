@@ -1,6 +1,7 @@
 @use "../settings/couleurs";
 @use "../settings/polices";
 @use "../settings/boxshadow" as boxShadow;
+@use "../settings/marges" as *;
 
 main.credits {
   margin: 10vh 5vw;

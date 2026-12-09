@@ -1,6 +1,7 @@
 @use "../settings/couleurs";
 @use "../settings/polices";
 @use "../settings/boxshadow" as boxShadow;
+@use "../settings/marges" as *;
 
 main#page-comite-executif {
   margin: 10vh 5vw;
