@@ -16,8 +16,10 @@
 }
 
 .entete-site {
-    position: relative;
-    isolation: isolate;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    pointer-events: none;
     padding: 1.25rem 1rem;
     color: $couleurSecondaireBeige;
     font-family: $policeA;
@@ -40,6 +42,7 @@
 
     // Barre rouge et logo.
     .barre-entete {
+        pointer-events: auto;
         position: relative;
         z-index: 10;
         display: flex;
@@ -109,17 +112,9 @@
         }
     }
 
-    // Ouverture et fermeture du menu avec JavaScript.
-    &.menu-initialise .bouton-menu {
-        display: flex;
-    }
-
-    &.menu-initialise .navigation-principale {
-        display: none;
-    }
-
-    &.menu-ouvert .navigation-principale {
-        display: block;
+    @media (width < 992px) {
+        &.menu-initialise .bouton-menu { display: flex; }
+        &.menu-initialise:not(.menu-ouvert) .navigation-principale { display: none; }
     }
 
     &.menu-ouvert .icone-menu {
@@ -187,12 +182,13 @@
         font-size: 1.5rem;
     }
 
-    .groupe-menu[open] > summary {
+    .liste-menu > li > a:hover, .groupe-menu[open] > summary {
         background: $couleurSecondaireBlanc;
         color: $couleurTertiaire;
-        &::after {
-            content: "−";
-        }
+    }
+
+    .groupe-menu[open] > summary::after {
+        content: "−";
     }
 
     .sous-menu {
@@ -226,42 +222,44 @@
         }
     }
 
-    .liste-menu > li > a:hover {
-        background: $couleurSecondaireBlanc;
-        color: $couleurTertiaire;
-    }
-
-    // Champs et boutons de recherche.
-    .recherche-entete {
+    .recherche-bureau .recherche-entete {
         display: flex;
-        align-items: stretch;
         min-width: 0;
         margin: 0;
+        padding: 0.5rem;
+        border: 0.1875rem solid $couleurTertiaire;
         background: $couleurSecondaireBlanc;
         color: $couleurTertiaire;
-        border: 0.125rem solid $couleurTertiaire;
+        box-shadow: 0.375rem 0.375rem 0 $couleurTertiaire;
+
+        input, button {
+            min-height: 3rem;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
         input {
             flex: 1;
             min-width: 0;
             width: 100%;
-            min-height: 2.75rem;
+            margin: 0;
             padding: 0.625rem;
             border: 0;
-            border-radius: 0;
             background: transparent;
             color: inherit;
             font-size: 1rem;
+
+            &:focus-visible { outline: none; }
         }
 
         button {
             display: grid;
             place-items: center;
-            flex: 0 0 2.75rem;
-            border: 0;
-            border-left: 0.125rem solid $couleurTertiaire;
-            border-radius: 0;
-            color: inherit;
-            background: $couleurSecondaireBeige;
+            flex: 0 0 3rem;
+            border: 0.125rem solid $couleurTertiaire;
+            background: $couleurPrincipale;
+            color: $couleurTertiaire;
+
             &:hover {
                 background: $couleurTertiaire;
                 color: $couleurSecondaireBlanc;
@@ -294,7 +292,6 @@
             top: calc(100% + 0.75rem);
             left: 0;
             width: 100%;
-            box-shadow: 0.25rem 0.25rem $couleurTertiaire;
         }
     }
 
@@ -307,45 +304,6 @@
         white-space: nowrap;
     }
 
-
-    &.entete-accueil {
-        min-height: 26rem;
-        padding-bottom: 5rem;
-
-        &::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: url("http://localhost/Refonte_SPPCM/wordpress/wp-content/uploads/2026/12/herobanner.png");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
-        }
-    }
-
-    .presentation-entete {
-        display: block;
-        margin: 3rem auto 0;
-        text-align: right;
-        font-family: $policeH2;
-
-        p {
-            font-family: inherit;
-            font-size: 0.875rem;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-
-        .sigle-entete {
-            margin-bottom: 0.5rem;
-            font-size: clamp(2rem, 10vw, 3rem);
-            font-weight: 800;
-            line-height: 1.1;
-        }
-    }
-
     // Tablette : barre compacte en haut à gauche et menu déroulant.
     @media (min-width: 768px) {
         padding: 1.5rem 2rem;
@@ -356,70 +314,23 @@
             gap: 0.5rem;
         }
 
-
         .bouton-menu {
             margin-left: 0;
             color: $couleurSecondaireBlanc;
         }
 
         .recherche-bureau {
-            display: block;
-            > summary {
-                display: grid;
-                place-items: center;
-                width: 2.75rem;
-                height: 2.75rem;
-                color: $couleurSecondaireBlanc;
-            }
+            > summary { color: $couleurSecondaireBlanc; }
 
             .recherche-entete {
-                position: absolute;
-                top: calc(100% + 0.75rem);
-                left: 0;
                 width: min(22rem, calc(100vw - 4.5rem));
-                box-shadow: 0.25rem 0.25rem $couleurTertiaire;
             }
         }
 
         .navigation-principale {
-            position: absolute;
-            top: calc(100% + 0.75rem);
-            left: 0;
             width: min(24rem, calc(100vw - 4.5rem));
-            padding: 0.75rem;
-            background: $couleurPrincipale;
-            box-shadow: 0.25rem 0.25rem $couleurTertiaire;
         }
 
-        &.entete-accueil {
-            min-height: 28rem;
-            padding-bottom: 6rem;
-            &::before {
-                inset: 0;
-                clip-path: polygon(0 0, 100% 0, 100% 65%, 0 100%);
-            }
-        }
-
-        .presentation-entete {
-            display: block;
-            max-width: 85rem;
-            margin: 3rem auto 0;
-            text-align: right;
-            font-family: $policeH2;
-            p {
-                font-family: inherit;
-                font-weight: 600;
-                font-size: 1rem;
-                line-height: 1.4;
-            }
-
-            .sigle-entete {
-                font-size: 3rem;
-                font-weight: 800;
-                line-height: 1.1;
-                margin-bottom: 0.25rem;
-            }
-        }
     }
 
     // Ordinateur : navigation horizontale et sous-menus en superposition.
@@ -434,14 +345,8 @@
             padding: 1rem 1.25rem;
         }
 
-        &.menu-initialise .bouton-menu {
-            display: none;
-        }
-
-        .navigation-principale, &.menu-initialise .navigation-principale {
-            display: block;
+        .navigation-principale {
             position: static;
-            order: 0;
             flex: 1;
             width: auto;
             padding: 0;
@@ -459,7 +364,7 @@
             padding: 0.625rem 0;
             min-height: 2.75rem;
             font-family: $policeA;
-            font-size: clamp(0.9375rem, 1.1vw, 1.5rem);;
+            font-size: clamp(0.9375rem, 1.1vw, 1.5rem);
             font-weight: 500;
             background: transparent;
             color: $couleurSecondaireBlanc;
@@ -467,9 +372,12 @@
             gap: 0.5rem;
         }
 
-        .liste-menu > li > a:hover, .groupe-menu > summary:hover {
+        .liste-menu > li > a:hover, .groupe-menu > summary:hover, .groupe-menu[open] > summary {
             background: transparent;
             color: $couleurSecondaireBlanc;
+        }
+
+        .liste-menu > li > a:hover, .groupe-menu > summary:hover {
             text-decoration: underline;
             text-underline-offset: 0.25rem;
         }
@@ -515,13 +423,9 @@
             transform: rotate(45deg);
         }
 
-        .groupe-menu[open] > summary {
-            background: transparent;
-            color: $couleurSecondaireBlanc;
-            &::after {
-                content: "";
-                transform: rotate(225deg);
-            }
+        .groupe-menu[open] > summary::after {
+            content: "";
+            transform: rotate(225deg);
         }
 
         .sous-menu {
@@ -547,66 +451,62 @@
             }
         }
 
-        &.entete-accueil {
-            min-height: 32rem;
-            padding-bottom: 8rem;
-        }
-
-        .presentation-entete {
-            margin-top: 6rem;
-            p {
-                font-size: 1.125rem;
-            }
-
-            .sigle-entete {
-                font-size: 3.5rem;
-            }
-        }
-
-        .saut-tablette {
-            display: none;
-        }
     }
 }
 
-// Le même panneau encadré sur les trois formats.
-.entete-site .recherche-bureau .recherche-entete {
-    display: flex;
-    align-items: stretch;
-    margin: 0;
-    padding: 0.5rem;
-    border: 0.1875rem solid $couleurTertiaire;
-    background: $couleurSecondaireBlanc;
-    box-shadow: 0.375rem 0.375rem 0 $couleurTertiaire;
-
-    input {
-        min-height: 3rem;
-        margin: 0;
-        border: 0;
-        box-shadow: none;
-
-        &:focus-visible {
-            outline: none;
-        }
-    }
-
-    button {
-        flex: 0 0 3rem;
-        min-height: 3rem;
-        border: 0.125rem solid $couleurTertiaire;
-        background: $couleurPrincipale;
-        color: $couleurTertiaire;
-        box-shadow: none;
-
-        &:hover {
-            background: $couleurTertiaire;
-            color: $couleurSecondaireBlanc;
-        }
+@media (max-width: 991px) {
+    .entete-site .navigation-principale {
+        max-height: calc(100dvh - 8rem);
+        overflow-y: auto;
     }
 }
-@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
-    .entete-site .groupe-menu:hover::details-content {
-        content-visibility: visible;
+
+.hero-site {
+    position: relative;
+    isolation: isolate;
+    min-height: 20rem;
+    padding: 3rem 1rem 5rem;
+    color: $couleurSecondaireBeige;
+    text-align: right;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: -12rem 0 0;
+        z-index: -1;
+        background: url("../../../uploads/2026/12/herobanner.png") center / cover no-repeat;
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+    }
+
+    .presentation-entete {
+        max-width: 85rem;
+        margin-inline: auto;
+        overflow-wrap: anywhere;
+    }
+
+    p { font: 600 0.875rem/1.4 $policeH2; }
+
+    .sigle-entete {
+        margin: 0 0 0.5rem;
+        color: inherit;
+        font: 800 clamp(2rem, 10vw, 3rem)/1.1 $policeH2;
+    }
+
+    @media (min-width: 768px) {
+        min-height: 22rem;
+        padding: 3rem 2rem 7rem;
+        &::before {
+            clip-path: polygon(0 0, 100% 0, 100% 65%, 0 100%);
+        }
+        p { font-size: 1rem; }
+    }
+
+    @media (min-width: 992px) {
+        min-height: 24rem;
+        padding: 5rem 3.5rem 9rem;
+        .sigle-entete { font-size: 3.5rem; }
+        p { font-size: 1.125rem; }
+        .saut-tablette { display: none; }
     }
 }
 

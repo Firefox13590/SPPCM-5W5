@@ -9,7 +9,6 @@ get_header();
 ?>
 
 <main id="regie-interne">
-    <h2 id="titre-regie">Régie interne</h2>
     <?php
     $argRegie = array(
         'post_type' => 'regie_interne',

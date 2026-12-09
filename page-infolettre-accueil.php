@@ -38,7 +38,6 @@ get_header();
 ?>
 
 <main id="infolettres">
-    <h2 id="titre-infolettre">Infolettres</h2>
     <?php
     $annee_scolaire = isset($_GET['annee_scolaire']) ? sanitize_text_field($_GET['annee_scolaire']) : '';
     $recherche = isset($_GET['recherche']) ? sanitize_text_field($_GET['recherche']) : '';
