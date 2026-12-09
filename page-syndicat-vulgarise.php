@@ -2,7 +2,7 @@
     get_header(); 
 ?>
 
-<main>
+<main id="syndicat-vulgarise">
 
   <h2>Syndicat Vulgarisé</h2>
 
