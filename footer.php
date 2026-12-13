@@ -16,21 +16,6 @@
 
 	<div class="footer-content">
 
-		<!-- Ici ce trouve 67 (coordonnées)-->
-		<!--
-    <ul>
-        <li>
-            <a href="sppcm@cmaisonneuve.qc.ca">Icône de email</a>
-        </li>
-        <li>
-            <a href="(514) 254-7131">Icône de téléphone</a>
-        </li>
-        <li>
-            <a href="3800, rue Sherbrooke Est, Local : A-4452 Montréal (Québec) H1X 2A2">Icône de point</a>
-        </li>
-    </ul>
- -->
-
 		<div class="groupe-infos">
 
 			<div id="logo">
@@ -44,7 +29,6 @@
 			$reseauxFooter = array();
 
 			if (function_exists('get_field')) {
-
 				$publicationsReseaux = get_posts(array(
 					'post_type' => 'sppcm_reseau_social',
 					'post_status' => 'publish',
@@ -160,7 +144,7 @@
 	</div><!-- .site-info -->
 
 	<div class="site-credits">
-		Ce site a été fait avec 🖤 par <a href="<?php echo home_url('/credits/'); ?>" target="_blank" rel="noopener noreferrer"><i>l'équipe des Travailleurs, Travailleuses, Travaillant-e-s</i></a> du Collège Maisonneuve.</a>
+		Ce site a été fait avec 🖤 par <a href="<?php echo home_url('/credits/'); ?>" rel="noopener noreferrer"><i>l'équipe des Travailleurs, Travailleuses, Travaillant-e-s</i></a> du Collège Maisonneuve.</a>
 
 	</div><!-- .site-credits -->
 

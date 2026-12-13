@@ -15,14 +15,14 @@
 }
 
 body {
+  margin: 0 !important;
   color: $couleurTertiaire;
   background-color: $couleurSecondaireBeige;
-
-  // overflow: hidden;
 }
 
 main {
   margin: 10vh 0;
+  min-height: 50vh;
 }
 
 h1,
@@ -36,8 +36,13 @@ h6,
 }
 
 p,
+<<<<<<< HEAD
 .p,
 li {
+=======
+span,
+.p {
+>>>>>>> ca88c7496eed25f4255140dcf3e37efa4e3e97da
   font-family: $policeP;
   margin: 0;
 }
@@ -51,143 +56,32 @@ a {
   display: none;
 }
 
-.button {
+.button,
+.bouton {
   cursor: pointer;
 }
 
+.btn-root {
+  @extend .button;
 
-//  AVANTAGE SOCIAUX ET TEMPLATE CE TROUVE ICI
-
-// ====================== HERO BANNER
-
-#page .entete-site.entete-accueil::before {
-  background-image:
-    linear-gradient(rgba(255, 87, 51, 0.85),
-      rgba(255, 87, 51, 0.85)),
-    url("../images/hero_banner.png");
-  background-position: center;
-  background-size: 4000px 1660px;
-}
-
-main h1 {
-  font-size: $policeH1TailleS;
-  // padding-bottom: $margeXXXS;
-  font-weight: $policeH1Weight;
-
-}
-
-main h2 {
-  font-size: $policeH2TailleM;
-  padding-bottom: $margeXXXS;
-  font-weight: $policeH2Weight;
-}
-
-main h3 {
-  font-size: $policeH3TailleL;
-  // padding-bottom: $margeXXS;
-  font-weight: $policeH3Weight;
-  padding-top: $margeS;
-}
-
-// main h4{
-//   font-size: $policeH4TailleL;
-//   padding-bottom: $margeXXS;
-//   font-weight: $policeH4Weight;
-// }
-main p,
-li {
-  padding-top: $margeXXXS;
-  font-size: $policePTailleM;
-}
-
-main {
-  // margin: 0 10% 0 10% ;
-  margin: auto;
-  max-width: 85rem;
-  margin-bottom: 10rem;
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  main {
-
-    padding: 0 16px 0 16px;
-
+  &:hover {
+    & .indice-lien-interne::after {
+      max-width: 1em;
+      padding-left: .5em;
+    }
   }
 
-  main h1 {
-    font-size: $policeH1TailleL;
+  & .indice-lien-interne {
+    overflow: hidden;
 
+    &::after {
+      content: '>';
+      display: inline-block;
 
-  }
-
-  main h2 {
-    font-size: $policeH2TailleL;
-    padding-bottom: $margeXXXS;
-    font-weight: $policeH2Weight;
-  }
-
-  main h3 {
-    font-size: $policeH3TailleL;
-    // padding-bottom: $margeXXS;
-    font-weight: $policeH3Weight;
-    padding-top: $margeS;
-  }
-
-  // main h4{
-  //   font-size: $policeH4TailleL;
-  //   padding-bottom: $margeXXS;
-  //   font-weight: $policeH4Weight;
-  // }
-  main p,
-  li {
-    padding-top: $margeXXXS;
-    font-size: $policePTailleM;
-  }
-
-  main {
-    // margin: 0 10vw 0 10vw ;got 
-    margin: auto;
-    max-width: 85rem;
-
-  }
-}
-
-@media (min-width: 992px) {
-  main {
-
-    padding: 0 56px 0 56px;
-
-  }
-
-  main h2 {
-    font-size: $policeH2TailleXL;
-    padding-bottom: $margeXXS;
-    font-weight: $policeH2Weight;
-  }
-
-  main h3 {
-    font-size: $policeH3TailleXL;
-    // padding-bottom: $margeXXS;
-    font-weight: $policeH3Weight;
-    padding-top: $margeS;
-  }
-
-  // main h4{
-  //   font-size: $policeH4TailleL;
-  //   padding-bottom: $margeXXS;
-  //   font-weight: $policeH4Weight;
-  // }
-  main p,
-  li {
-    padding-top: $margeXXXS;
-    font-size: $policePTailleM;
-  }
-
-  main {
-    // margin: 0 10% 0 10% ;
-    margin: auto;
-    max-width: 85rem;
-
+      max-width: 0;
+      padding-left: 0;
+      transition-property: max-width, padding-left;
+      transition-duration: .25s;
+    }
   }
 }

@@ -9,7 +9,7 @@ get_header();
 ?>
 
 <main id="regie-interne">
-    <h2 id="titre-regie">Régie interne</h2>
+    <h1 id="titre-regie">Régie interne</h1>
     <?php
     $argRegie = array(
         'post_type' => 'regie_interne',

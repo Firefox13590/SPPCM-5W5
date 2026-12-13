@@ -10,7 +10,7 @@ main#regie-interne {
     margin: $margeXXS;
     display: flex;
     flex-direction: column;
-    h2#titre-regie {
+    h1#titre-regie {
         color: $couleurTertiaire;
         font-family: $policeH2;
         font-size: $policeH2TailleS;
@@ -77,61 +77,66 @@ main#regie-interne {
                 text-align: center;
                 height: $margeM;
                 $font-size: $policePTailleM;
-                padding: $margeXXXS;
-                background-color: $couleurPrincipale;
-                border: none;
+                padding-top: $margeHalf;
+                background-color: $couleurTertiaire;
+                border: $margeHalf solid $couleurSecondaireBlanc;
                 width: 100%;
                 font-family: $policeA;
                 font-weight: $policeAWeight;
                 font-size: $policeATailleM;
                 color: $couleurSecondaireBlanc;
-                vertical-align: middle;
-
+                transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
                 &:hover {
-                    background-color: $couleurSectionHoverBlanc;
-                    color: $couleurTertiaire;
+                    background-color: $couleurPrincipale;
+                    border: $margeHalf solid $couleurPrincipale;
+                    transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
                 }
             }
         }
     }
 
     // TABLETTE
-    @media (min-width: 768px) {
+    @media (min-width: $breakpointTablette) {
         margin: $margeS;
         padding: $margeM;
 
-        h2#titre-regie {
+        h1#titre-regie {
             font-size: $policeH2TailleM;
         }
+        div.documents-regie {
+            grid-template-columns: repeat(2, 1fr);
+            gap: $margeS;
+            width:100%;
+            article.document-regie {
+                #document-regie-header {
+                    h3.titre-document {
+                        font-size: $policeH3TailleL;
+                    }
+                }
+            }
+        }
+    }
 
-        h3#titre-section-documents {
-            font-size: $policeH3TailleL;
+    // DESKTOP
+    @media (min-width: $breakpointDesktop) {
+        margin: $margeXXXL;
+        padding: $margeXXXL;
+
+        h1#titre-regie {
+            font-size: $policeH2TailleXL;
         }
 
         div.documents-regie {
             grid-template-columns: repeat(2, 1fr);
             gap: $margeS;
             width:100%;
-        }
-    }
-
-    // DESKTOP
-    @media (min-width: 992px) {
-        margin: $margeXXXL;
-        padding: $margeXXXL;
-
-        h2#titre-regie {
-            font-size: $policeH2TailleL;
-        }
-
-        h3#titre-section-documents {
-            font-size: $policeH3TailleL;
-        }
-
-        div.documents-regie {
-            grid-template-columns: repeat(2, 1fr);
-            gap: $margeM;
-            width:100%;
+            article.document-regie {
+                #document-regie-header {
+                    h3.titre-document {
+                        font-size: $policeH3TailleL;
+                    }
+                }
+            }
         }
     }
 
