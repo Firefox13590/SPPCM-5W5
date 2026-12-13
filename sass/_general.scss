@@ -60,45 +60,47 @@ a {
 
 // ====================== HERO BANNER
 
-#page .entete-site.entete-accueil::before{
+#page .entete-site.entete-accueil::before {
   background-image:
-  linear-gradient(
-    rgba(255, 87, 51, 0.85),
-    rgba(255, 87, 51, 0.85)
-  ),
-  url("../images/hero_banner.png"); 
+    linear-gradient(rgba(255, 87, 51, 0.85),
+      rgba(255, 87, 51, 0.85)),
+    url("../images/hero_banner.png");
   background-position: center;
   background-size: 4000px 1660px;
 }
 
-main h1{
+main h1 {
   font-size: $policeH1TailleS;
   // padding-bottom: $margeXXXS;
   font-weight: $policeH1Weight;
 
 }
 
-main h2{
+main h2 {
   font-size: $policeH2TailleM;
   padding-bottom: $margeXXXS;
   font-weight: $policeH2Weight;
 }
-main h3{
+
+main h3 {
   font-size: $policeH3TailleL;
   // padding-bottom: $margeXXS;
   font-weight: $policeH3Weight;
-  padding-top:$margeS;
+  padding-top: $margeS;
 }
+
 // main h4{
 //   font-size: $policeH4TailleL;
 //   padding-bottom: $margeXXS;
 //   font-weight: $policeH4Weight;
 // }
-main p,li{
-  padding-top:$margeXXXS;
+main p,
+li {
+  padding-top: $margeXXXS;
   font-size: $policePTailleM;
 }
-main{
+
+main {
   // margin: 0 10% 0 10% ;
   margin: auto;
   max-width: 85rem;
@@ -107,74 +109,85 @@ main{
 }
 
 @media (min-width: 768px) {
-  main{
+  main {
 
     padding: 0 16px 0 16px;
 
   }
-  main h1{
+
+  main h1 {
     font-size: $policeH1TailleL;
 
-  
+
   }
-  main h2{
+
+  main h2 {
     font-size: $policeH2TailleL;
     padding-bottom: $margeXXXS;
     font-weight: $policeH2Weight;
   }
-  main h3{
+
+  main h3 {
     font-size: $policeH3TailleL;
     // padding-bottom: $margeXXS;
     font-weight: $policeH3Weight;
-    padding-top:$margeS;
+    padding-top: $margeS;
   }
+
   // main h4{
   //   font-size: $policeH4TailleL;
   //   padding-bottom: $margeXXS;
   //   font-weight: $policeH4Weight;
   // }
-  main p,li{
-    padding-top:$margeXXXS;
+  main p,
+  li {
+    padding-top: $margeXXXS;
     font-size: $policePTailleM;
   }
-  main{
+
+  main {
     // margin: 0 10vw 0 10vw ;got 
     margin: auto;
     max-width: 85rem;
-    
+
   }
 }
 
 @media (min-width: 992px) {
-  main{
+  main {
 
     padding: 0 56px 0 56px;
 
   }
-  main h2{
+
+  main h2 {
     font-size: $policeH2TailleXL;
     padding-bottom: $margeXXS;
     font-weight: $policeH2Weight;
   }
-  main h3{
+
+  main h3 {
     font-size: $policeH3TailleXL;
     // padding-bottom: $margeXXS;
     font-weight: $policeH3Weight;
-    padding-top:$margeS;
+    padding-top: $margeS;
   }
+
   // main h4{
   //   font-size: $policeH4TailleL;
   //   padding-bottom: $margeXXS;
   //   font-weight: $policeH4Weight;
   // }
-  main p,li{
-    padding-top:$margeXXXS;
+  main p,
+  li {
+    padding-top: $margeXXXS;
     font-size: $policePTailleM;
   }
-  main{
+
+  main {
     // margin: 0 10% 0 10% ;
     margin: auto;
     max-width: 85rem;
-    
+
   }
 }
