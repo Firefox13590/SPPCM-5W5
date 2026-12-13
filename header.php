@@ -29,7 +29,11 @@
             ));
             if ($menu_principal) : ?>
                 <button class="bouton-menu" type="button" aria-label="Ouvrir le menu" aria-controls="navigation-principale" aria-expanded="false">
-                    <span class="icone-menu" aria-hidden="true"></span>
+                    <svg class="icone-menu" viewBox="0 0 32 33.2" aria-hidden="true" focusable="false">
+                        <path d="M28,8H0v-4C0,1.79,1.79,0,4,0h28v4c0,2.21-1.79,4-4,4Z"/>
+                        <path d="M28,20H0v-4c0-2.21,1.79-4,4-4h28v4c0,2.21-1.79,4-4,4Z"/>
+                        <path d="M28,33.2H0v-4c0-2.21,1.79-4,4-4h28v4c0,2.21-1.79,4-4,4Z"/>
+                    </svg>
                 </button>
                 <nav id="navigation-principale" class="navigation-principale" aria-label="Navigation principale">
                     <?php echo $menu_principal; ?>
