@@ -72,14 +72,14 @@ a {
 }
 
 main h1{
-  font-size: $policeH1TailleL;
+  font-size: $policeH1TailleS;
   // padding-bottom: $margeXXXS;
   font-weight: $policeH1Weight;
 
 }
 
 main h2{
-  font-size: $policeH2TailleL;
+  font-size: $policeH2TailleM;
   padding-bottom: $margeXXXS;
   font-weight: $policeH2Weight;
 }
@@ -103,9 +103,20 @@ main{
   margin: auto;
   max-width: 85rem;
   margin-bottom: 10rem;
+  overflow: hidden;
 }
 
 @media (min-width: 768px) {
+  main{
+
+    padding: 0 16px 0 16px;
+
+  }
+  main h1{
+    font-size: $policeH1TailleL;
+
+  
+  }
   main h2{
     font-size: $policeH2TailleL;
     padding-bottom: $margeXXXS;
@@ -135,6 +146,11 @@ main{
 }
 
 @media (min-width: 992px) {
+  main{
+
+    padding: 0 56px 0 56px;
+
+  }
   main h2{
     font-size: $policeH2TailleXL;
     padding-bottom: $margeXXS;
