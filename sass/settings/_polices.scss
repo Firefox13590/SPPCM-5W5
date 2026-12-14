@@ -3,6 +3,13 @@
 --------------------------------------------------------------------*/
 /* Polices */
 @import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap");
+  /* H1 */
+  $policeH1: "Syne", sans-serif;
+  $policeH1TailleXL: 6em;
+  $policeH1TailleL: 5em;
+  $policeH1TailleM: 4em;
+  $policeH1TailleS: 3em;
+  $policeH1Weight: 720;
   /* H2 */
   $policeH2: "Syne", sans-serif;
   $policeH2TailleXL: 4em;
@@ -18,6 +25,13 @@
   $policeH3TailleM: 1.25em;
   $policeH3TailleS: 1em;
   $policeH3Weight: 700;
+  /* H4 */
+  $policeH4: "Syne", sans-serif;
+  $policeH4TailleXL: 2.5em;
+  $policeH4TailleL: 1.5em;
+  $policeH4TailleM: 1.25em;
+  $policeH4TailleS: 1em;
+  $policeH4Weight: 700;
   /* P */
   $policeP: "Lexend", "Courier New", Courier, sans-serif, monospace;
   $policePTailleL: 1.5em;
