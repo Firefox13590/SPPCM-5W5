@@ -36,9 +36,12 @@ h6,
 }
 
 p,
-span,
-.p {
+.p,
+li,
+span
+{
   font-family: $policeP;
+  margin: 0;
 }
 
 a {

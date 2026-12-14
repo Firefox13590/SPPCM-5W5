@@ -40,14 +40,6 @@ export default class Entete {
             this.ChangerMenu(!this.entete.classList.contains('menu-ouvert'));
         });
 
-        // Fermer le burger dès le clic sur la loupe, avant l'ouverture du champ.
-        this.entete.querySelector('.recherche-bureau > summary').addEventListener('click', () => {
-            this.ChangerMenu(false);
-            this.entete.querySelectorAll('.groupe-menu').forEach(groupe => {
-                groupe.open = false;
-            });
-        });
-
         this.groupes.forEach(groupe => {
             groupe.addEventListener('toggle', () => {
                 if (!groupe.open) return;
