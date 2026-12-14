@@ -63,7 +63,7 @@ get_header();
         <span class="label">Catégorie :</span>
 
         <?php for ($i = 0; $i < count($terms); $i++): ?>
-          <label for="term-<?= $terms[$i]->slug; ?>" class="bouton">
+          <label role="button" tabindex="0" for="term-<?= $terms[$i]->slug; ?>" class="bouton">
             <input
               type="checkbox"
               name="terms"
@@ -71,19 +71,19 @@ get_header();
               value="<?= $terms[$i]->slug; ?>"
               <?php if (in_array($terms[$i]->slug, $paramsRequete['terms'])) echo ('checked'); ?>
               hidden>
-            <h3 class="filtre-item"><?= $terms[$i]->name; ?></h3>
+            <p class="filtre-item"><?= $terms[$i]->name; ?></p>
           </label>
         <?php endfor; ?>
 
         <div class="filtres-speciaux">
           <div>
             <span class="label">Année :</span>
-            <select name="annee" id="annee">
-              <option value="tous" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
+            <select aria-label="Filtre par année" name="annee" id="annee">
+              <option value="tous" aria-label="Toutes les années" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
               <?php
               for ($i = 2017; $i <= (int)date('Y'); $i++):
               ?>
-                <option value="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
+                <option value="<?= $i; ?>" aria-labelledby="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
               <?php
               endfor;
               ?>
@@ -103,7 +103,7 @@ get_header();
 
       <div class="tri">
         <span class="label">Tri :</span>
-        <label for="cc-order">
+        <label role="button" tabindex="0" for="cc-order">
           <input class="actu-input"
             hidden
             type="checkbox"
@@ -114,7 +114,7 @@ get_header();
           <span>Croissant</span>
         </label>
 
-        <label class="actu-input" for="orderby-date">
+        <label role="button" tabindex="0" class="actu-input" for="orderby-date">
           <input
             hidden
             type="radio"
@@ -125,7 +125,7 @@ get_header();
           <span>Date</span>
         </label>
 
-        <label class="actu-input" for="orderby-title">
+        <label role="button" tabindex="0" class="actu-input" for="orderby-title">
           <input
             hidden
             type="radio"
@@ -136,7 +136,7 @@ get_header();
           <span>Titre</span>
         </label>
 
-        <label class="actu-input" for="orderby-relevance">
+        <label role="button" tabindex="0" class="actu-input" for="orderby-relevance">
           <input
             hidden
             type="radio"
@@ -149,7 +149,7 @@ get_header();
       </div>
 
       <div class="autres-parametres">
-        <label for="nbPosts">
+        <label role="button" tabindex="0" for="nbPosts">
           <span class="label">Nombre de résultats :</span>
           <input type="number" name="nbPosts" id="nbPosts" min="-1" value="<?= $paramsRequete['nbPosts']; ?>">
         </label>
@@ -209,14 +209,14 @@ get_header();
         // var_dump($actuImgCouverture);
     ?>
         <article class="actu-item">
-          <a href="<?= (!empty($lien)) ? $lien : the_permalink(); ?>" target="_blank">
+          <a href="<?= (!empty($lien)) ? $lien : esc_url(the_permalink()); ?>" target="_blank">
             <figure>
               <?php if ($actuImgCouverture): ?>
                 <?= $actuImgCouverture; ?>
               <?php endif; ?>
               <figcaption>
-                <h2><?= wp_trim_words(the_title(display: false), 12); ?></h2>
-                <h4><?= get_the_date(); ?></h4>
+                <h2><?= wp_trim_words(esc_html(the_title(display: false)), 12); ?></h2>
+                <h3><?= get_the_date(); ?></h3>
               </figcaption>
             </figure>
           </a>

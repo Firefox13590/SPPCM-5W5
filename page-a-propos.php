@@ -66,9 +66,9 @@ get_header();
 
         $targetCC = "cc-membre-" . $queryComite->current_post;
     ?>
-        <article class="membre" title="Cliquez sur les cartes pour dévoiler la descripton complète.">
+        <article class="membre" title="Cliquez sur la carte pour dévoiler la descripton complète.">
           <input type="checkbox" name="<?= $targetCC; ?>" id="<?= $targetCC; ?>" class="none">
-          <label for="<?= $targetCC; ?>" role="button" class="button" aria-label="Cliquer pour une descripton complète">
+          <label for="<?= $targetCC; ?>" role="button" tabindex="0" class="button" aria-label="Cliquer pour une descripton complète">
             <div class="membre-front">
               <img src="<?= $img; ?>" alt="Photo de <?= $nom; ?>">
               <div class="membre-front-info">
@@ -78,7 +78,7 @@ get_header();
             </div>
           </label>
           <div class="membre-desc">
-            <label for="<?= $targetCC; ?>" class="button" role="button" aria-label="Fermer">
+            <label for="<?= $targetCC; ?>" class="button" role="button" tabindex="0" aria-label="Fermer">
               <span class="p">X</span>
             </label>
             <h4><span>Nom:</span><br><?= $nom; ?></h4>
