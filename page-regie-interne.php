@@ -9,7 +9,6 @@ get_header();
 ?>
 
 <main id="regie-interne">
-    <h1 id="titre-regie">Régie interne</h1>
     <?php
     $argRegie = array(
         'post_type' => 'regie_interne',
@@ -32,7 +31,7 @@ get_header();
     ?>
             <article class="document-regie">
                 <!-- icone document -->
-                 <div id="document-regie-header">
+                 <div class="document-regie-header">
                 <?php if ($icone) : ?>
                     <div class="icone-document">
                         <img src="<?php echo esc_url($icone['url']); ?>" alt="<?php echo esc_attr($icone['alt']); ?>">

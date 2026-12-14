@@ -7,17 +7,17 @@
 
 main#regie-interne {
     background-color: $couleurSecondaireBeige;
-    margin: $margeXXS;
     display: flex;
     flex-direction: column;
-    h1#titre-regie {
-        color: $couleurTertiaire;
-        font-family: $policeH2;
-        font-size: $policeH2TailleS;
-        font-weight: $policeH2Weight;
-        margin-bottom: $margeXXXS;
-    }
-
+    background-image:
+    url("../images/svg/forme-neobrutalisme1.svg"),
+    url("../images/svg/forme-neobrutalisme2.svg");
+    background-repeat: no-repeat;
+    background-size: 3rem auto, 4rem auto;
+    background-position:
+    left 0 top 32%,
+    right 0 top 67%;
+    padding: $margeXXS;
     div.documents-regie {
         animation: apparitionGlobaleDocuments 0.5s ease-out;
         display: grid;
@@ -34,17 +34,14 @@ main#regie-interne {
             background-color: $couleurTertiaire;
             display: grid;
             grid-template-rows: 1fr 1fr auto;
-            padding: $margeM;
-            @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
-            transition: transform 0.3s ease-in-out;
+            padding: $margeXXS;
+            @include boxShadowGris($x: $margeHalf, $y: $margeHalf);
 
             &:hover {
-                @include boxShadowGris($x: $margeHalf, $y: $margeHalf);
-                transform:scale(1.02);
-                transition: transform 0.3s ease-in-out;
+                @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
             }
 
-            #document-regie-header {
+            .document-regie-header {
                 display: flex;
                 align-items: center;
                 gap: $margeXS;
@@ -57,9 +54,10 @@ main#regie-interne {
                 h3.titre-document {
                     color: $couleurSecondaireBlanc;
                     font-family: $policeH3;
-                    font-size: $policeH3TailleM;
+                    font-size: $policeH3TailleS;
                     font-weight: $policeH3Weight;
                     width: 100%;
+                    word-break: break-all;
                 }
             }
 
@@ -80,16 +78,20 @@ main#regie-interne {
                 padding-top: $margeHalf;
                 background-color: $couleurTertiaire;
                 border: $margeHalf solid $couleurSecondaireBlanc;
-                width: 100%;
+                width: fit-content;
+                padding-left: $margeS;
+                padding-right: $margeS;
+                justify-self: center;
                 font-family: $policeA;
                 font-weight: $policeAWeight;
                 font-size: $policeATailleM;
                 color: $couleurSecondaireBlanc;
-                transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
+                transition: background-color transform 0.15s ease-in-out, border 0.15s ease-in-out;
                 &:hover {
+                    scale: 1.02;
                     background-color: $couleurPrincipale;
                     border: $margeHalf solid $couleurPrincipale;
-                    transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
+                    transition: background-color transform 0.15s ease-in-out, border 0.15s ease-in-out;
                 }
             }
         }
@@ -97,7 +99,6 @@ main#regie-interne {
 
     // TABLETTE
     @media (min-width: $breakpointTablette) {
-        margin: $margeS;
         padding: $margeM;
 
         h1#titre-regie {
@@ -108,10 +109,15 @@ main#regie-interne {
             gap: $margeS;
             width:100%;
             article.document-regie {
-                #document-regie-header {
+                padding: $margeM;
+                .document-regie-header {
                     h3.titre-document {
                         font-size: $policeH3TailleL;
                     }
+                }
+                a.lien-document-container {
+                    width: 100%;
+                    text-align: center;
                 }
             }
         }
@@ -119,7 +125,6 @@ main#regie-interne {
 
     // DESKTOP
     @media (min-width: $breakpointDesktop) {
-        margin: $margeXXXL;
         padding: $margeXXXL;
 
         h1#titre-regie {
@@ -131,10 +136,14 @@ main#regie-interne {
             gap: $margeS;
             width:100%;
             article.document-regie {
-                #document-regie-header {
+                .document-regie-header {
                     h3.titre-document {
                         font-size: $policeH3TailleL;
                     }
+                }
+                a.lien-document-container {
+                    width: 100%;
+                    text-align: center;
                 }
             }
         }

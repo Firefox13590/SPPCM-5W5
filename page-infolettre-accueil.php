@@ -43,7 +43,8 @@ get_header();
     $recherche = isset($_GET['recherche']) ? sanitize_text_field($_GET['recherche']) : '';
     $args = array(
         'post_type' => 'infolettre',
-        'posts_per_page' => -1,
+        'posts_per_page' => 12,
+        'paged' => get_query_var('paged') ? get_query_var('paged') : 1,
         'meta_key' => 'info_date',
         'orderby' => 'meta_value',
         'order' => 'DESC',
@@ -141,6 +142,17 @@ get_header();
         wp_reset_postdata();
         ?>
     </section>
+    <div class="pagination-infolettre">
+        <?php
+        echo paginate_links(array(
+            'total' => $queryInfolettre->max_num_pages,
+            'current' => max(1, get_query_var('paged')),
+            'format' => '?paged=%#%',
+            'prev_text' => __('&laquo; Précédent'),
+            'next_text' => __('Suivant &raquo;'),
+        ));
+        ?>
+    </div>
 </main>
 
 <?php
