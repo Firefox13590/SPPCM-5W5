@@ -9,17 +9,17 @@
 
 main#convention-collective {
     background-color: $couleurSecondaireBeige;
-    margin: $margeXXS;
     display: flex;
     flex-direction: column;
-
-    h2#titre-convention {
-        color: $couleurTertiaire;
-        font-family: $policeH2;
-        font-size: $policeH2TailleS;
-        font-weight: $policeH2Weight;
-        margin-bottom: $margeXXXS;
-    }
+    background-image:
+    url("../images/svg/forme-neobrutalisme1.svg"),
+    url("../images/svg/forme-neobrutalisme2.svg");
+    background-repeat: no-repeat;
+    background-size: 3rem auto, 4rem auto;
+    background-position:
+    left 0 top 32%,
+    right 0 top 67%;
+    padding: $margeXXS;
 
     div.documents-convention {
         animation: apparitionGlobaleDocuments 0.5s ease-out;
@@ -36,14 +36,11 @@ main#convention-collective {
         article.document-convention {
             background-color: $couleurTertiaire;
             display: grid;
-            padding: $margeM;
-            @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
-            transition: transform 0.3s ease-in-out;
+            padding: $margeXXS;
+            @include boxShadowGris($x: $margeHalf, $y: $margeHalf);
 
             &:hover {
-                @include boxShadowGris($x: $margeHalf, $y: $margeHalf);
-                transform: scale(1.02);
-                transition: transform 0.3s ease-in-out;
+                @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
             }
 
             &.latest {
@@ -54,7 +51,7 @@ main#convention-collective {
 
 
 
-                #document-convention-header::after {
+                .document-convention-header::after {
                     content: "Plus récente";
                     top: $margeHalf;
                     left: $margeHalf;
@@ -66,6 +63,7 @@ main#convention-collective {
                     padding: $margeHalf;
                     width: fit-content;
                     height: fit-content;
+                    overflow-wrap: break-word;
                 }
             }
             
@@ -75,7 +73,7 @@ main#convention-collective {
                 }
             }
 
-            #document-convention-header {
+            .document-convention-header {
                 display: flex;
                 align-items: center;
                 gap: $margeXS;
@@ -87,30 +85,32 @@ main#convention-collective {
                     font-size: $policeH3TailleL;
                     font-weight: $policeH3Weight;
                     width:fit-content;
-                    align-self: center;
+                    word-break: break-all;
                 }
             }
 
             a.lien-document-container {
                 text-align: center;
-                align-self: center;
                 height: $margeM;
                 $font-size: $policePTailleM;
                 padding-top: $margeHalf;
-                margin-top: $margeS;
+                margin-top: $margeXS;
                 background-color: $couleurTertiaire;
                 border: $margeHalf solid $couleurSecondaireBlanc;
-                width: 100%;
+                width: fit-content;
+                padding-left: $margeS;
+                padding-right: $margeS;
+                justify-self: center;
                 font-family: $policeA;
                 font-weight: $policeAWeight;
                 font-size: $policeATailleM;
                 color: $couleurSecondaireBlanc;
-                transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
-
+                transition: background-color transform 0.15s ease-in-out, border 0.15s ease-in-out;
                 &:hover {
+                    scale: 1.02;
                     background-color: $couleurPrincipale;
                     border: $margeHalf solid $couleurPrincipale;
-                    transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
+                    transition: background-color transform 0.15s ease-in-out, border 0.15s ease-in-out;
                 }
             }
         }
@@ -118,7 +118,6 @@ main#convention-collective {
 
     // TABLETTE
     @media (min-width: $breakpointTablette) {
-        margin: $margeS;
         padding: $margeM;
 
         h2#titre-convention {
@@ -133,12 +132,23 @@ main#convention-collective {
             grid-template-columns: repeat(2, 1fr);
             gap: $margeS;
             width: 100%;
+
+            article.document-convention {
+                .document-convention-header {
+                    h3.titre-document {
+                        font-size: $policeH3TailleL;
+                    }
+                }
+                a.lien-document-container {
+                    width: 100%;
+                    text-align: center;
+                }
+            }
         }
     }
 
     // DESKTOP
     @media (min-width: $breakpointDesktop) {
-        margin: $margeXXXL;
         padding: $margeXXXL;
 
         h2#titre-convention {
@@ -153,6 +163,17 @@ main#convention-collective {
             grid-template-columns: repeat(2, 1fr);
             gap: $margeM;
             width: 100%;
+            article.document-convention {
+                .document-convention-header {
+                    h3.titre-document {
+                        font-size: $policeH3TailleL;
+                    }
+                }
+                a.lien-document-container {
+                    width: 100%;
+                    text-align: center;
+                }
+            }
         }
     }
 

@@ -16,11 +16,13 @@
 }
 
 .entete-site {
+    --espace-haut: 1.25rem;
     position: sticky;
-    top: 0;
-    z-index: 100;
+    top: var(--espace-haut);
+    margin-top: var(--espace-haut);
+    z-index: 99;
     pointer-events: none;
-    padding: 1.25rem 1rem;
+    padding: 0 1rem 1.25rem;
     color: $couleurSecondaireBeige;
     font-family: $policeA;
     a {
@@ -78,56 +80,35 @@
     // Bouton du menu mobile et icône.
     .bouton-menu {
         display: none;
-        align-items: center;
-        justify-content: center;
+        place-items: center;
         width: 2.75rem;
         height: 2.75rem;
         margin-left: auto;
+        padding: 0;
         border: 0;
-        border-radius: 0;
         background: transparent;
         color: inherit;
     }
 
     .icone-menu {
-        position: relative;
-        width: 1.35rem;
-        height: 0.1875rem;
-        background: currentColor;
-        &::before, &::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: currentColor;
-        }
+        width: 1.5rem;
+        fill: currentColor;
 
-        &::before {
-            top: -0.4375rem;
-        }
-
-        &::after {
-            top: 0.4375rem;
+        path {
+            transform-box: fill-box;
+            transform-origin: center;
         }
     }
 
     @media (width < 992px) {
-        &.menu-initialise .bouton-menu { display: flex; }
+        &.menu-initialise .bouton-menu { display: grid; }
         &.menu-initialise:not(.menu-ouvert) .navigation-principale { display: none; }
     }
 
     &.menu-ouvert .icone-menu {
-        background: transparent;
-        &::before {
-            top: 0;
-            transform: rotate(45deg);
-        }
-
-        &::after {
-            top: 0;
-            transform: rotate(-45deg);
-        }
+        path:first-child { transform: translateY(12.6px) rotate(45deg); }
+        path:nth-child(2) { opacity: 0; }
+        path:last-child { transform: translateY(-12.6px) rotate(-45deg); }
     }
 
     // Navigation et sous-menus.
@@ -267,7 +248,7 @@
         }
     }
 
-    svg {
+    .recherche-bureau svg {
         display: block;
         width: 1.5rem;
         height: 1.5rem;
@@ -306,7 +287,9 @@
 
     // Tablette : barre compacte en haut à gauche et menu déroulant.
     @media (min-width: 768px) {
-        padding: 1.5rem 2rem;
+        --espace-haut: 1.5rem;
+        top: calc(var(--espace-haut) + var(--wp-admin--admin-bar--height, 0px));
+        padding: 0 2rem 1.5rem;
         .barre-entete {
             width: fit-content;
             margin-left: 0;
@@ -331,11 +314,44 @@
             width: min(24rem, calc(100vw - 4.5rem));
         }
 
+        &.entete-accueil {
+            min-height: 24rem;
+            padding-bottom: 6rem;
+            &::before {
+                content: "";
+                position: absolute;
+                inset: 0 1% 0 0;
+                z-index: -1;
+                background: #d0d0d0;
+                // clip-path: polygon(0 0, 96% 0, 100% 85%, 20% 100%, 0 100%);
+            }
+        }
+
+        .presentation-entete {
+            display: block;
+            max-width: 85rem;
+            margin: 3rem auto 0;
+            text-align: right;
+            font-family: $policeH2;
+            p {
+                font-family: inherit;
+                font-weight: 600;
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+
+            .sigle-entete {
+                font-size: 3rem;
+                font-weight: 800;
+                line-height: 1.1;
+                margin-bottom: 0.25rem;
+            }
+        }
     }
 
     // Ordinateur : navigation horizontale et sous-menus en superposition.
     @media (min-width: 992px) {
-        padding: 1.5rem 3.5rem;
+        padding-inline: 3.5rem;
         .barre-entete {
             width: 100%;
             margin-inline: auto;
@@ -364,7 +380,7 @@
             padding: 0.625rem 0;
             min-height: 2.75rem;
             font-family: $policeA;
-            font-size: clamp(0.9375rem, 1.1vw, 1.5rem);
+            font-size: clamp(0.9375rem, 1.5vw, 1.5rem);
             font-weight: 500;
             background: transparent;
             color: $couleurSecondaireBlanc;
@@ -504,14 +520,17 @@
     @media (min-width: 992px) {
         min-height: 24rem;
         padding: 5rem 3.5rem 9rem;
-        .sigle-entete { font-size: 3.5rem; }
-        p { font-size: 1.125rem; }
+        .sigle-entete { font-size: 4rem; }
+        p { font-size: 1.5rem; }
         .saut-tablette { display: none; }
     }
 }
 
 // Transitions du header : couleurs et apparition des panneaux.
 @media (prefers-reduced-motion: no-preference) {
+    .barre-entete { animation: apparition-menu 220ms ease-out; }
+    .hero-site .presentation-entete { animation: apparition-menu 360ms ease-out 70ms backwards; }
+
     .entete-site {
         a,
         button,
@@ -522,12 +541,8 @@
                         box-shadow 300ms ease-in-out;
         }
 
-        .icone-menu,
-        .icone-menu::before,
-        .icone-menu::after {
-            transition: transform 350ms ease-in-out,
-                        top 350ms ease-in-out,
-                        background-color 300ms ease-in-out;
+        .icone-menu path {
+            transition: transform 200ms ease-out, opacity 150ms;
         }
 
         .groupe-menu > summary::after {
@@ -536,12 +551,12 @@
 
         &.menu-ouvert .navigation-principale,
         .recherche-bureau[open] > .recherche-entete {
-            animation: apparition-menu 350ms ease-out;
+            animation: apparition-menu 200ms ease-out;
         }
 
         @media (max-width: 991px), (hover: none), (pointer: coarse) {
-            .entete-site .groupe-menu[open] > .sous-menu {
-                animation: apparition-menu 350ms ease-out;
+            .groupe-menu[open] > .sous-menu {
+                animation: apparition-menu 200ms ease-out;
             }
         }
     }

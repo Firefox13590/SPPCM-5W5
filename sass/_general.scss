@@ -21,7 +21,7 @@ body {
 }
 
 main {
-  margin: 10vh 0;
+  margin: 5vh 5vw 10vh;
   min-height: 50vh;
 }
 
@@ -36,9 +36,11 @@ h6,
 }
 
 p,
-span,
-.p {
+.p,
+li,
+span {
   font-family: $policeP;
+  margin: 0;
 }
 
 a {

@@ -35,6 +35,10 @@ $formatteurLogique = datefmt_create(
 
             <h2 id="info-date"><?= esc_html($infoDateFormattee); ?></h2>
 
+            <a id="bouton-retour" href="<?= esc_url(get_permalink(get_page_by_path('infolettre-accueil'))); ?>">
+                < Retour
+            </a>
+
             <div class="info-resume">
                 <?= get_field('info_resume'); ?>
             </div>

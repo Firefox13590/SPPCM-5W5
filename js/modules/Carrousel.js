@@ -24,8 +24,9 @@ export default class Carrousel {
   }
 
   Init() {
-    console.log('classe Carrousel');
+    // console.log('classe Carrousel');
     this.container = document.querySelector('.carrousel-container');
+    if (this.container === null) return;
     this.itemsContainer = this.container.querySelector('.carrousel-items-container');
     this.items = this.container.querySelectorAll('.carrousel-item');
     this.pagination = this.container.querySelector('.carrousel-pagination');

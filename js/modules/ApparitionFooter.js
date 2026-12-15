@@ -7,11 +7,11 @@ export class ApparitionFooter {
    * Initialise les comportements
    */
   init() {
-    console.log("classe ApparitionFooter");
+    // console.log("classe ApparitionFooter");
     // source : https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver/observe
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.intersectionRatio > 0 ) {
+        if (entry.intersectionRatio > 0) {
           // Add 'active' class if observation target is inside viewport
           entry.target.classList.add("apparition");
         } else {
