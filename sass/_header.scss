@@ -20,7 +20,7 @@
     position: sticky;
     top: var(--espace-haut);
     margin-top: var(--espace-haut);
-    z-index: 100;
+    z-index: 99;
     pointer-events: none;
     padding: 0 1rem 1.25rem;
     color: $couleurSecondaireBeige;

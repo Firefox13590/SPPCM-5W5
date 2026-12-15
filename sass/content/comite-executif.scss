@@ -4,30 +4,14 @@
 @use "../settings/marges" as *;
 
 main#page-comite-executif {
-  margin: 10vh 5vw;
+  // margin: 10vh 5vw;
+
+  &>* {
+    margin: 2.5vh 0;
+  }
 
   &>p {
     font-size: polices.$policePTailleL;
-  }
-
-  & div.bg-noir {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 99;
-    width: 100vw;
-    height: 100vh;
-
-    opacity: 0;
-    transition: opacity .5s;
-
-    background-color: rgba($color: #000000, $alpha: .5);
-    pointer-events: none;
-
-    &:has(~section#membres-comite-executif article input[type='checkbox']:checked) {
-      opacity: 1;
-      pointer-events: all;
-    }
   }
 
   & section#membres-comite-executif {
@@ -60,6 +44,12 @@ main#page-comite-executif {
         &~div.membre-desc {
           opacity: 1;
           visibility: visible;
+
+        }
+
+        &~label.bg-noir {
+          opacity: 1;
+          pointer-events: all;
         }
       }
 
@@ -153,6 +143,22 @@ main#page-comite-executif {
         & p {
           margin-top: 3vh;
         }
+      }
+
+      & label.bg-noir {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 99;
+        // z-index: -10;
+        width: 100vw;
+        height: 100vh;
+
+        opacity: 0;
+        transition: opacity .5s;
+
+        background-color: rgba($color: #000000, $alpha: .5);
+        pointer-events: none;
       }
     }
   }
