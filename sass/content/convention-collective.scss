@@ -118,8 +118,8 @@ main#convention-collective {
 
     // TABLETTE
     @media (min-width: $breakpointTablette) {
-        margin: $margeS;
-        padding: $margeM;
+        margin: $margeXXS $margeS $margeS;
+        padding: 0 $margeM $margeM;
 
         h2#titre-convention {
             font-size: $policeH2TailleM;
@@ -138,8 +138,8 @@ main#convention-collective {
 
     // DESKTOP
     @media (min-width: $breakpointDesktop) {
-        margin: $margeXXXL;
-        padding: $margeXXXL;
+        margin: $margeXXS $margeXXXL $margeXXXL;
+        padding: 0 $margeXXXL $margeXXXL;
 
         h2#titre-convention {
             font-size: $policeH2TailleL;

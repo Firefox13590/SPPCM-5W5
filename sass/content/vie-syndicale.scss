@@ -1,47 +1,34 @@
-@use "../settings/couleurs" as *;
-@use "../settings/polices" as *;
 @use "../settings/boxshadow" as *;
 @use "../settings/marges" as *;
 
 main.vie-syndicale {
-    margin: 0;
-    background-color: $couleurSecondaireBeige;
-    background-image:
+  margin: 0;
+  background-image:
+    url("../images/svg/forme-neobrutalisme1.svg"),
+    url("../images/svg/forme-neobrutalisme2.svg"),
     url("../images/svg/forme-neobrutalisme1.svg"),
     url("../images/svg/forme-neobrutalisme2.svg");
-    background-repeat: no-repeat;
-    background-size: 3rem auto, 4rem auto;
-    background-position:
-    left -2rem top 30%,
-    right -2rem top 65%;
+  background-repeat: no-repeat;
+  background-size: 5rem;
+  --decalage-forme: -3.25rem;
+  background-position:
+    left var(--decalage-forme) top 30%,
+    right var(--decalage-forme) top 65%,
+    left var(--decalage-forme) top 90%,
+    right var(--decalage-forme) top 8%;
 
-    @media only screen and (min-width: $breakpointTablette) {
-        background-size: 5rem auto, 5rem auto;
-        background-position:
-        left -4rem top 25%,
-        right -4rem top 55%;
-    }
-        @media only screen and (min-width: $breakpointDesktop) {
-        background-size: 7rem auto, 7rem auto;
+  @media (prefers-reduced-motion: no-preference) {
+    .vie-syndicale-item > .apparition-membre {
+      animation: apparition-accueil 420ms ease-out backwards;
     }
 
-
-  .vie-syndicale-banniere {
-    padding: 2rem 1.5rem;
-    
-    h1 {
-      max-width: none;
-      margin: 0;
-      font-family: $policeH2;
-      font-size: 2rem;
-      line-height: 1.1;
-      text-align: right;
+    .vie-syndicale-item > img.apparition-membre {
+      animation-delay: 80ms;
     }
   }
 
   .vie-syndicale-contenu {
     display: grid;
-    grid-template-columns: 1fr;
     gap: 3rem;
     max-width: 110rem;
     margin: 0 auto;
@@ -52,25 +39,21 @@ main.vie-syndicale {
   .vie-syndicale-item {
     display: grid;
     min-width: 0;
-    align-content: start;
     grid-template-areas:
       "titre"
       "image"
       "responsable"
       "description";
     gap: 0.75rem;
-    
 
     h2 {
       grid-area: titre;
-      font-family: $policeH2;
       font-size: 1.5rem;
       line-height: 1.15;
     }
 
     img {
       grid-area: image;
-      display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
@@ -81,7 +64,6 @@ main.vie-syndicale {
     .vie-syndicale-responsable {
       grid-area: responsable;
       margin: 0;
-      font-family: $policeP;
       font-size: 1.5rem;
       line-height: 1.4;
     }
@@ -89,64 +71,59 @@ main.vie-syndicale {
     .vie-syndicale-description {
       grid-area: description;
       min-width: 0;
-      font-family: $policeP;
       font-size: 1rem;
       line-height: 1.6;
       overflow-wrap: break-word;
 
-      p {
-        margin: 0 0 1rem;
-      }
-
-      p:last-child {
-        margin-bottom: 0;
-      }
+      p { margin: 0; }
+      p + p { margin-top: 1rem; }
     }
   }
 
-  // Tablette 
+  // Une fiche par rangée, avec la photo du côté extérieur.
   @media only screen and (min-width: $breakpointTablette) {
-    .vie-syndicale-banniere {
-      min-height: 16rem;
-      padding: 3rem 3rem 5rem;
-
-      h1 {
-        font-size: 3rem;
-      }
-    }
+    background-size: clamp(6rem, 10vw, 15rem);
+    --decalage-forme: max(-7.5rem, -5vw);
 
     .vie-syndicale-contenu {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      padding: 3rem 2rem 5rem;
-      gap: 3rem 2rem;
-    }
-  }
-
-  // Ordinateur
-  @media only screen and (min-width: $breakpointDesktop) {
-    .vie-syndicale-banniere {
-      min-height: 20rem;
-      padding: 4rem 5vw 6rem;
-
-      h1 {
-        max-width: none;
-        font-size: 4rem;
-      }
-    }
-
-    .vie-syndicale-contenu {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      padding: 4rem 3rem 6rem;
-      gap: 4rem 2rem;
+      width: 90%;
+      padding: clamp(3rem, 6vh, 6rem) 0 clamp(5rem, 9vh, 9rem);
+      gap: clamp(4rem, 9vh, 9rem);
     }
 
     .vie-syndicale-item {
-      h2 {
-        font-size: 1.75rem;
+      width: clamp(78%, 58rem, 92%);
+      column-gap: clamp(2rem, 3vw, 4rem);
+      overflow-wrap: anywhere;
+
+      &:nth-child(even) {
+        justify-self: end;
+      }
+
+      &:has(img) {
+        grid-template:
+          "image titre" auto
+          "image responsable" auto
+          "image description" 1fr / 38% minmax(0, 1fr);
+
+        &:nth-child(even) {
+          grid-template:
+            "titre image" auto
+            "responsable image" auto
+            "description image" 1fr / minmax(0, 1fr) 38%;
+        }
+      }
+
+      img { align-self: center; }
+
+      h2 { font-size: clamp(1.75rem, 2.4vw, 3rem); }
+
+      .vie-syndicale-responsable {
+        font-size: clamp(1.25rem, 1.45vw, 1.75rem);
       }
 
       .vie-syndicale-description {
-        font-size: 1.125rem;
+        font-size: clamp(1rem, 1.1vw, 1.25rem);
       }
     }
   }
