@@ -88,13 +88,11 @@ main#regie-interne {
                 font-weight: $policeAWeight;
                 font-size: $policeATailleM;
                 color: $couleurSecondaireBlanc;
-                transition: background-color transform 0.15s ease-in-out, border 0.15s ease-in-out;
-
+                transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
                 &:hover {
-                    scale: 1.02;
                     background-color: $couleurPrincipale;
                     border: $margeHalf solid $couleurPrincipale;
-                    transition: background-color transform 0.15s ease-in-out, border 0.15s ease-in-out;
+                    transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
                 }
             }
         }
