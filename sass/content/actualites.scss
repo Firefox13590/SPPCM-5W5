@@ -25,6 +25,7 @@ main#page-actualites {
     color: couleurs.$couleurTertiaire;
     border: couleurs.$couleurPrincipale solid 4px;
     transition-duration: .25s;
+    cursor: pointer;
 
     @media only screen and (min-width: marges.$breakpointTablette) {
       padding: .5em;
@@ -52,10 +53,20 @@ main#page-actualites {
     @media only screen and (min-width: marges.$breakpointDesktop) {
       font-size: polices.$policeH3TailleL;
     }
+
+    &.categorie-filtre {
+      font-weight: polices.$policeH1Weight;
+    }
   }
 
   & section#form form {
+    &:has(div.autres-parametres input:checked)~div.submit {
+      max-width: 0;
+    }
+
     &>div {
+      display: flex;
+      flex-wrap: wrap;
       margin: marges.$margeXS 0;
       gap: marges.$margeXS;
 
@@ -68,17 +79,13 @@ main#page-actualites {
         margin: marges.$margeL 0;
         // gap: marges.$margeM;
       }
-    }
-
-    & div.filtre {
-      display: flex;
-      flex-wrap: wrap;
 
       &>span {
         flex-basis: 100%;
-        gap: 0;
       }
+    }
 
+    & div.filtre {
       & label {
         // flex: 0 0 15%;
         flex: 0 0 auto;
@@ -96,13 +103,14 @@ main#page-actualites {
           padding: marges.$margeHalf;
           color: couleurs.$couleurTertiaire;
           font-family: polices.$policeH3;
-          font-size: polices.$policeH3TailleM;
+          font-size: polices.$policeH3TailleS;
           font-weight: polices.$policeH3Weight;
           border: couleurs.$couleurPrincipale solid 4px;
           transition-duration: .25s;
 
           @media only screen and (min-width: marges.$breakpointTablette) {
             padding: marges.$margeXXXS;
+            font-size: polices.$policeH3TailleM;
           }
 
           @media only screen and (min-width: marges.$breakpointDesktop) {
@@ -188,14 +196,6 @@ main#page-actualites {
     }
 
     & div.tri {
-      display: flex;
-      flex-wrap: wrap;
-      // gap: marges.$margeL;
-
-      &>span {
-        flex-basis: 100%;
-      }
-
       & label {
         flex: 0 0 auto;
         padding: marges.$margeHalf;
@@ -275,37 +275,49 @@ main#page-actualites {
       }
     }
 
-    & div.autres-parametres label {
-      & p {
-        margin-bottom: marges.$margeL;
+    & div.autres-parametres {
+      & label {
+        margin-right: 2em;
+
+        & span {
+          font-family: polices.$policeH3;
+          font-size: polices.$policeH3TailleM;
+          font-weight: polices.$policeH3Weight;
+        }
       }
 
-      & input {
-        padding: .5em;
-        font-family: polices.$policeP;
-        font-size: polices.$policeH3TailleS;
-        font-weight: polices.$policePWeight;
-
-        color: couleurs.$couleurTertiaire;
-        background-color: couleurs.$couleurSecondaireBlanc;
-        @include boxShadow.boxShadowNoire();
-        transition: .25s;
-
-        border: none;
-        border-radius: 0;
-        outline: none;
-
-        @media only screen and (min-width: marges.$breakpointTablette) {
-          font-size: polices.$policeH3TailleM;
+      & label[for="nbPosts"] {
+        & p {
+          margin-bottom: marges.$margeL;
         }
 
-        @media only screen and (min-width: marges.$breakpointDesktop) {
-          font-size: polices.$policeH3TailleL;
-        }
+        & input {
+          padding: .5em;
+          font-family: polices.$policeP;
+          font-size: polices.$policeH3TailleS;
+          font-weight: polices.$policePWeight;
 
-        &:hover,
-        &:focus {
-          transform: scale(1.02);
+          color: couleurs.$couleurTertiaire;
+          background-color: couleurs.$couleurSecondaireBlanc;
+          @include boxShadow.boxShadowNoire();
+          transition: .25s;
+
+          border: none;
+          border-radius: 0;
+          outline: none;
+
+          @media only screen and (min-width: marges.$breakpointTablette) {
+            font-size: polices.$policeH3TailleM;
+          }
+
+          @media only screen and (min-width: marges.$breakpointDesktop) {
+            font-size: polices.$policeH3TailleL;
+          }
+
+          &:hover,
+          &:focus {
+            transform: scale(1.02);
+          }
         }
       }
     }

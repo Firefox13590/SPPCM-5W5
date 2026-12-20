@@ -107,14 +107,14 @@ main#page-comite-executif {
         background-color: couleurs.$couleurSecondaireBlanc;
         color: couleurs.$couleurTertiaire;
         @include boxShadow.boxShadowNoire();
-        width: 80vw;
+        width: 70vw;
         max-height: 80vh;
         padding: .5em;
         overflow-y: scroll;
 
         position: fixed;
         top: 10vh;
-        left: 10vw;
+        left: 15vw;
         z-index: 100;
 
         display: flex;

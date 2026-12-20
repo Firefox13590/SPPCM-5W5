@@ -6,6 +6,7 @@
 @use "../settings/boxshadow" as *;
 
 main#infolettres{
+    margin: 0;
     display: flex;
     flex-direction: column;
     background-image:
