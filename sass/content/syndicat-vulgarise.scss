@@ -34,6 +34,18 @@ main#syndicat-vulgarise {
     height: 100%;
   }
 
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $couleurSectionDisabledBlanc;
+    color: $couleurSectionDisabledPrimaire;
+    font-family: $policeP;
+    text-align: center;
+  }
+
   /* Tablet: grid */
   @media (min-width: 768px) {
     h2 {
@@ -48,15 +60,10 @@ main#syndicat-vulgarise {
     }
   }
 
-  /* Desktop: */
+  /* Desktop */
   @media (min-width: 992px) {
-    h2 {
-      margin: $margeM;
-    }
-
     .video-grid {
       gap: $margeS;
-      margin: $margeM;
     }
   }
 }

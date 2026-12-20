@@ -10,14 +10,16 @@ main#regie-interne {
     display: flex;
     flex-direction: column;
     background-image:
-    url("../images/svg/forme-neobrutalisme1.svg"),
-    url("../images/svg/forme-neobrutalisme2.svg");
+        url("../images/svg/forme-neobrutalisme1.svg"),
+        url("../images/svg/forme-neobrutalisme2.svg");
     background-repeat: no-repeat;
     background-size: 3rem auto, 4rem auto;
     background-position:
-    left 0 top 32%,
-    right 0 top 67%;
+        left 0 top 32%,
+        right 0 top 67%;
+    margin: 0;
     padding: $margeXXS;
+
     div.documents-regie {
         animation: apparitionGlobaleDocuments 0.5s ease-out;
         display: grid;
@@ -28,7 +30,7 @@ main#regie-interne {
         background-color: $couleurSecondaireBlanc;
         padding: $margeXS;
         @include boxShadowRouge($x: $margeHalf, $y: $margeHalf);
-        width:90%;
+        width: 90%;
 
         article.document-regie {
             background-color: $couleurTertiaire;
@@ -45,7 +47,7 @@ main#regie-interne {
                 display: flex;
                 align-items: center;
                 gap: $margeXS;
-                
+
                 .icone-document {
                     width: $margeL;
                     height: $margeL;
@@ -86,12 +88,11 @@ main#regie-interne {
                 font-weight: $policeAWeight;
                 font-size: $policeATailleM;
                 color: $couleurSecondaireBlanc;
-                transition: background-color transform 0.15s ease-in-out, border 0.15s ease-in-out;
+                transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
                 &:hover {
-                    scale: 1.02;
                     background-color: $couleurPrincipale;
                     border: $margeHalf solid $couleurPrincipale;
-                    transition: background-color transform 0.15s ease-in-out, border 0.15s ease-in-out;
+                    transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
                 }
             }
         }
@@ -104,17 +105,21 @@ main#regie-interne {
         h1#titre-regie {
             font-size: $policeH2TailleM;
         }
+
         div.documents-regie {
             grid-template-columns: repeat(2, 1fr);
             gap: $margeS;
-            width:100%;
+            width: 100%;
+
             article.document-regie {
                 padding: $margeM;
+
                 .document-regie-header {
                     h3.titre-document {
                         font-size: $policeH3TailleL;
                     }
                 }
+
                 a.lien-document-container {
                     width: 100%;
                     text-align: center;
@@ -134,13 +139,15 @@ main#regie-interne {
         div.documents-regie {
             grid-template-columns: repeat(2, 1fr);
             gap: $margeS;
-            width:100%;
+            width: 100%;
+
             article.document-regie {
                 .document-regie-header {
                     h3.titre-document {
                         font-size: $policeH3TailleL;
                     }
                 }
+
                 a.lien-document-container {
                     width: 100%;
                     text-align: center;
@@ -156,6 +163,7 @@ main#regie-interne {
         opacity: 0;
         transform: translateY($margeHalf);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0);
