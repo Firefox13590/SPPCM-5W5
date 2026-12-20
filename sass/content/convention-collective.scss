@@ -12,13 +12,14 @@ main#convention-collective {
     display: flex;
     flex-direction: column;
     background-image:
-    url("../images/svg/forme-neobrutalisme1.svg"),
-    url("../images/svg/forme-neobrutalisme2.svg");
+        url("../images/svg/forme-neobrutalisme1.svg"),
+        url("../images/svg/forme-neobrutalisme2.svg");
     background-repeat: no-repeat;
     background-size: 3rem auto, 4rem auto;
     background-position:
-    left 0 top 32%,
-    right 0 top 67%;
+        left 0 top 32%,
+        right 0 top 67%;
+    margin: 0;
     padding: $margeXXS;
 
     div.documents-convention {
@@ -66,7 +67,7 @@ main#convention-collective {
                     overflow-wrap: break-word;
                 }
             }
-            
+
             &.last-even {
                 @media (min-width: $breakpointTablette) {
                     grid-column: span 2;
@@ -77,14 +78,14 @@ main#convention-collective {
                 display: flex;
                 align-items: center;
                 gap: $margeXS;
-                width:fit-content;
+                width: fit-content;
 
                 h3.titre-document {
                     color: $couleurSecondaireBlanc;
                     font-family: $policeH3;
                     font-size: $policeH3TailleL;
                     font-weight: $policeH3Weight;
-                    width:fit-content;
+                    width: fit-content;
                     word-break: break-all;
                 }
             }
@@ -138,6 +139,7 @@ main#convention-collective {
                         font-size: $policeH3TailleL;
                     }
                 }
+
                 a.lien-document-container {
                     width: 100%;
                     text-align: center;
@@ -162,12 +164,14 @@ main#convention-collective {
             grid-template-columns: repeat(2, 1fr);
             gap: $margeM;
             width: 100%;
+
             article.document-convention {
                 .document-convention-header {
                     h3.titre-document {
                         font-size: $policeH3TailleL;
                     }
                 }
+
                 a.lien-document-container {
                     width: 100%;
                     text-align: center;

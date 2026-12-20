@@ -18,8 +18,6 @@ get_header();
 ?>
 
 <main id="page-comite-executif">
-  <div class="bg-noir"></div>
-
   <p>
     Jetez un coup d'oeil aux représentants du comité exécutif permettant au SPPCM d'accomplir leur mission.
     Cliquez sur les cartes pour dévoiler la descripton complète.
@@ -88,6 +86,7 @@ get_header();
             <?php endif; ?>
             <p><?= $desc; ?></p>
           </div>
+          <label for="<?= $targetCC; ?>" class="bg-noir" title aria-hidden="true"></label>
         </article>
     <?php
       endwhile;
