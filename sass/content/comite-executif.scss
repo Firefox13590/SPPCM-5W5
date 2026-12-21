@@ -1,60 +1,61 @@
 @use "../settings/couleurs";
 @use "../settings/polices";
 @use "../settings/boxshadow" as boxShadow;
+@use "../settings/marges" as *;
 
-main#comite-executif {
-  margin: 10vh 5vw;
+main#page-comite-executif {
+  // margin: 10vh 5vw;
 
-  div.bg-noir {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 99;
-    width: 100vw;
-    height: 100vh;
+  &>* {
+    margin: 2.5vh 0;
+  }
 
-    opacity: 0;
-    transition: opacity .5s;
-
-    background-color: rgba($color: #000000, $alpha: .5);
-    pointer-events: none;
-
-    &:has(~section#membres-comite-executif article input[type='checkbox']:checked) {
-      opacity: 1;
-      pointer-events: all;
-    }
+  &>p {
+    font-size: polices.$policePTailleL;
   }
 
   & section#membres-comite-executif {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 20vh;
     margin-bottom: 20vh;
+    
 
-    @media only screen and (min-width: 768px) {
+    @media only screen and (min-width: $breakpointTablette) {
       flex-flow: row wrap;
-      justify-content: space-between;
+      justify-content: center;
       gap: calc(10vw * .9);
     }
 
-    @media only screen and (min-width: 992px) {
-      justify-content: start;
-      gap: calc(5vw * .9);
+    @media only screen and (min-width: $breakpointDesktop) {
+      justify-content:center;
+      gap: 2vw;
     }
 
     & article {
-      @media only screen and (min-width: 768px) {
-        flex: 1 0 45%;
+      @media only screen and (min-width: $breakpointTablette) {
+        flex-basis:43%;
+        padding-bottom: 0;
       }
 
-      @media only screen and (min-width: 992px) {
-        flex-basis: 30%;
+      @media only screen and (min-width: $breakpointDesktop) {
+        flex-basis:30%;
+
+        padding-bottom: 5vh;
+
       }
 
       & input[type='checkbox']:checked {
         &~div.membre-desc {
           opacity: 1;
           visibility: visible;
+
+        }
+
+        &~label.bg-noir {
+          opacity: 1;
+          pointer-events: all;
         }
       }
 
@@ -62,12 +63,15 @@ main#comite-executif {
         position: relative;
 
         & img {
-          width: 90%;
-          margin: auto;
+          display: block;
+          width: 100% ;
+          aspect-ratio: 4 / 5 ;
+          object-fit: cover;
           @include boxShadow.boxShadowRouge();
         }
 
         & div.membre-front-info {
+          padding: .25em 1em;
           width: 90%;
           position: absolute;
           bottom: -3.25em;
@@ -112,14 +116,14 @@ main#comite-executif {
         background-color: couleurs.$couleurSecondaireBlanc;
         color: couleurs.$couleurTertiaire;
         @include boxShadow.boxShadowNoire();
-        width: 80vw;
+        width: 70vw;
         max-height: 80vh;
         padding: .5em;
         overflow-y: scroll;
 
         position: fixed;
         top: 10vh;
-        left: 10vw;
+        left: 15vw;
         z-index: 100;
 
         display: flex;
@@ -148,6 +152,22 @@ main#comite-executif {
         & p {
           margin-top: 3vh;
         }
+      }
+
+      & label.bg-noir {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 99;
+        // z-index: -10;
+        width: 100vw;
+        height: 100vh;
+
+        opacity: 0;
+        transition: opacity .5s;
+
+        background-color: rgba($color: #000000, $alpha: .5);
+        pointer-events: none;
       }
     }
   }

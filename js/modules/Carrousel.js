@@ -24,8 +24,9 @@ export default class Carrousel {
   }
 
   Init() {
-    console.log('classe Carrousel');
+    // console.log('classe Carrousel');
     this.container = document.querySelector('.carrousel-container');
+    if (this.container === null) return;
     this.itemsContainer = this.container.querySelector('.carrousel-items-container');
     this.items = this.container.querySelectorAll('.carrousel-item');
     this.pagination = this.container.querySelector('.carrousel-pagination');
@@ -37,6 +38,9 @@ export default class Carrousel {
     if (this.pagination && this.pagination.children.length === 0) {
       for (let i = 0; i < this.items.length; i++) {
         const element = document.createElement('div');
+        element.role = "button";
+        element.tabIndex = 0;
+        element.ariaLabel = "Pagination carrousel #" + i;
         element.addEventListener('click', () => this.SetPaginationIndex(element));
         if (i === 0) element.classList.add('active');
 

@@ -6,9 +6,17 @@
 @use "../settings/boxshadow" as *;
 
 main#infolettres{
-    margin: $margeXXS;
+    margin: 0;
     display: flex;
     flex-direction: column;
+    background-image:
+    url("../images/svg/forme-neobrutalisme1.svg"),
+    url("../images/svg/forme-neobrutalisme2.svg");
+    background-repeat: no-repeat;
+    background-size: 3rem auto, 4rem auto;
+    background-position:
+    left 0 top 32%,
+    right 0 top 67%;
 
     h2#titre-infolettre {
         color: $couleurTertiaire;
@@ -22,7 +30,8 @@ main#infolettres{
 
         form#infolettre-filtre-form{
             display: grid;
-            grid-template-columns: 3fr 1fr;
+            grid-template-columns: 3fr;
+            grid-template-rows: 1fr 1fr;
             gap: $margeXS;
 
             input#recherche-infolettre{
@@ -100,30 +109,89 @@ main#infolettres{
             }
         }
     }
+    & div.pagination-infolettre {
+        width: 100%;
+        margin-top: $margeM;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
     
+        @media only screen and (min-width: $breakpointDesktop) {
+          gap: 2em;
+        }
+    
+        &>.page-numbers {
+          padding: .25em .5em;
+          margin: .25em 0;
+    
+          color: $couleurTertiaire;
+          font-family: $policeP;
+          font-size: $policePTailleM;
+          // text-align: center;
+    
+          @media only screen and (min-width: $breakpointTablette) {
+            font-size: $policeH3TailleM;
+            margin: 0;
+          }
+    
+          @media only screen and (min-width: $breakpointDesktop) {
+            font-size: $policeH3TailleL;
+          }
+    
+          &:hover:not(.dots),
+          &.current {
+            color: $couleurSecondaireBlanc;
+            background-color: $couleurPrincipale;
+          }
+    
+          &.prev,
+          &.next {
+            flex-basis: 100%;
+    
+            @media only screen and (min-width: $breakpointTablette) {
+              flex-basis: auto;
+              text-align: left;
+            }
+          }
+    
+          &.next {
+            text-align: right;
+          }
+        }
+      }
     // TABLETTE
-    @media (min-width: 768px) {
-        margin: $margeS;
-        padding: $margeM;
+    @media (min-width: $breakpointTablette) {
+        margin: $margeXXS 0 $margeS;
+        padding: 0 $margeM $margeM;
 
         h2#titre-infolettre {
             font-size: $policeH2TailleM;
         }
-
+        section#infolettre-filtre{
+            form#infolettre-filtre-form{
+                grid-template-columns: 3fr 1fr;
+                grid-template-rows: 1fr;
+            }
+        }
         section#infolettre-grid{
             grid-template-columns: repeat(2, 1fr);
         }
     }
 
     // DESKTOP
-    @media (min-width: 992px) {
-        margin: $margeXXXL;
-        padding: $margeXXXL;
+    @media (min-width: $breakpointDesktop) {
+        margin: $margeXXS 0 $margeXXXL;
+        padding: 0 $margeXXXL $margeXXXL;
 
         h2#titre-infolettre {
             font-size: $policeH2TailleL;
         }
-
+        section#infolettre-filtre{
+            form#infolettre-filtre-form{
+                grid-template-columns: 3fr 1fr;
+                grid-template-rows: 1fr;
+            }
+        }
         section#infolettre-grid{
             grid-template-columns: repeat(3, 1fr);
             gap: $margeM;
@@ -138,5 +206,5 @@ main#infolettres{
 
         
     }
-
+    
 }

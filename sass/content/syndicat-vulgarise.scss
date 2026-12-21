@@ -1,0 +1,69 @@
+@use "../settings/couleurs" as *;
+@use "../settings/polices" as *;
+@use "../settings/boutons" as *;
+@use "../settings/marges" as *;
+@use "../settings/navigation" as *;
+
+main#syndicat-vulgarise {
+  h2 {
+    font-family: $policeH2;
+    font-size: 1.5rem;
+    margin: $margeS;
+  }
+
+  .video-grid {
+    display: flex;
+    flex-direction: column;
+    gap: $margeXXS;
+    margin: $margeS;
+  }
+
+  .video-item {
+    width: 100%;
+  }
+
+  .video-embed {
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $couleurSectionDisabledBlanc;
+    color: $couleurSectionDisabledPrimaire;
+    font-family: $policeP;
+    text-align: center;
+  }
+
+  /* Tablet: grid */
+  @media (min-width: 768px) {
+    h2 {
+      margin: $margeM;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: $margeXS;
+      margin: $margeM;
+    }
+  }
+
+  /* Desktop */
+  @media (min-width: 992px) {
+    .video-grid {
+      gap: $margeS;
+    }
+  }
+}

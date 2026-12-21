@@ -7,10 +7,6 @@ get_header();
 
 <main class="vie-syndicale">
 
-    <section class="vie-syndicale-banniere">
-        <h1>VIE SYNDICALE</h1>
-    </section>
-
     <div class="vie-syndicale-contenu">
         <?php
         // Récupérer les publications du type Vie syndicale.

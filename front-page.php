@@ -38,7 +38,7 @@ get_header();
 ?>
 
 
-<main id="front-page">
+<main id="page-accueil">
   <section id="mission">
     <p>
       Le syndicat des professeures et professeurs du Collège de Maisonneuve (SPPCM) a pour objectifs l’étude,
@@ -82,15 +82,15 @@ get_header();
         // var_dump($actuImgCouverture);
     ?>
 
-        <article role="button" class="btn-root actu-item">
-          <a href="<?= (!empty($lien)) ? $lien : the_permalink(); ?>" target="_blank">
+        <article class="btn-root actu-item">
+          <a href="<?= (!empty($lien)) ? $lien : esc_url(the_permalink()); ?>" target="_blank">
             <figure>
-              <?php if ($actuImgCouverture != ''): ?>
+              <?php if ($actuImgCouverture): ?>
                 <?= $actuImgCouverture; ?>
               <?php endif; ?>
               <figcaption>
-                <h2><?= the_title(); ?></h2>
-                <h4><?= get_the_date(); ?></h4>
+                <h2><?= wp_trim_words(esc_html(the_title(display: false)), 12); ?></h2>
+                <h3><?= get_the_date(); ?></h3>
               </figcaption>
             </figure>
           </a>
@@ -102,7 +102,8 @@ get_header();
     wp_reset_postdata();
     ?>
 
-    <a role="button" href="http://localhost/Refonte_SPPCM/wordpress/category/actualite/" class="btn-root voir-plus">
+    <!-- <a role="button" href="http://localhost/Refonte_SPPCM/wordpress/homepage/" class="btn-root voir-plus"> -->
+    <a role="button" href="<?= esc_url(home_url("/homepage/")); ?>" class="btn-root voir-plus">
       <h2 class="indice-lien-interne">Voir plus</h2>
     </a>
 
@@ -143,7 +144,7 @@ get_header();
     ?>
 
         <a role="button" class="btn-root info-item <?php if ($queryInfo->current_post === 0) echo ('latest'); ?>"
-          href="<?= get_field('info_lien'); ?>" target="_blank">
+          href="<?= esc_url(get_field('info_lien')); ?>" target="_blank">
           <h2 class="indice-lien-interne"><?= $infoDateFormattee; ?></h2>
         </a>
 
@@ -153,18 +154,21 @@ get_header();
     wp_reset_postdata();
     ?>
 
-    <a role="button" href="http://localhost/Refonte_SPPCM/wordpress/infolettre-accueil/" class="btn-root info-item voir-plus">
+    <!-- <a role="button" href="http://localhost/Refonte_SPPCM/wordpress/infolettre-accueil/" class="btn-root info-item voir-plus"> -->
+    <a role="button" href="<?= esc_url(home_url("/infolettre-accueil/")); ?>" class="btn-root info-item voir-plus">
       <h2 class="indice-lien-interne">Voir plus</h2>
     </a>
   </section>
 
   <section id="acces-rapide-faq">
     <h2>FAQ</h2>
-    <?php for ($i = 0; $i < 5; $i++): ?>
+    <!-- 
+
+      note : < ? = $i; ?> fait des erreurs alors je vais le remplacer par =%$
 
       <div role="button" class="faq-item js-accordeon">
-        <input type="checkbox" name="cc-faq-<?= $i; ?>" id="cc-faq-<?= $i; ?>" class="none">
-        <label class="faq-item-title" for="cc-faq-<?= $i; ?>">
+        <input type="checkbox" name="cc-faq-< ? = $i; ?>" id="cc-faq-=%$" class="none">
+        <label class="faq-item-title" for="cc-faq-=%$">
           <h3>Question</h3>
           <span>+</span>
         </label>
@@ -177,12 +181,59 @@ get_header();
             Enim, voluptatum fuga?
           </p>
         </div>
-      </div>
+      </div> -->
 
-    <?php endfor; ?>
+    <?php
+    $FAQAccueil = array();
+
+    if (function_exists('get_field')) {
+
+      $publicationsFAQ = get_posts(array(
+        'post_type' => 'sppcm_faq',
+        'post_status' => 'publish',
+        'numberposts' => 5,
+        'orderby' => array('menu_order' => 'ASC', 'title' => 'ASC', 'ID' => 'ASC'),
+      ));
+
+      foreach ($publicationsFAQ as $publicationFAQ) {
+        $questionFAQ = get_field('questionFAQ', $publicationFAQ->ID);
+        $reponseFAQ = get_field('reponseFAQ', $publicationFAQ->ID);
+
+        // if ('' !== trim($questionFAQ) && '' !== trim($reponseFAQ)) {
+        $FAQAccueil[] = array(
+          'question' => $questionFAQ,
+          'reponse' => $reponseFAQ,
+        );
+        // }
+      }
+    }
+    ?>
+
+    <?php if ($FAQAccueil) : ?>
+      <?php
+      $i = -1;
+      ?>
+      <?php foreach ($FAQAccueil as $faq) : ?>
+        <?php $i++; ?>
+        <div class="faq-item js-accordeon">
+          <input type="checkbox" name="cc-faq-<?php echo $i; ?>" id="cc-faq-<?php echo $i; ?>" class="none">
+          <label role="button" tabindex="0" class="faq-item-title" for="cc-faq-<?php echo $i; ?>">
+            <h3><?php echo esc_html($faq['question']) ?></h3>
+            <span>+</span>
+          </label>
+          <div class="faq-item-content">
+            <p>
+              <?php echo esc_html($faq['reponse']) ?>
+            </p>
+          </div>
+        </div>
+      <?php endforeach; ?>
+    <?php endif; ?>
+
   </section>
 </main>
 
 <?php
 get_sidebar();
 get_footer();
+?>
