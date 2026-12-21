@@ -19,16 +19,6 @@
 
   }
 
-  & .carrousel-pagination div {
-    transition: all 0.1s linear;
-  }
-
-  & .carrousel-pagination div:hover {
-    transition: all 0.2s linear;
-    scale: 1.2;
-
-  }
-
   & .reseaux img:hover {
     filter: brightness(0.8);
     scale: 1.2;
@@ -201,7 +191,9 @@
   }
 
   & div.carrousel-pagination {
-    $gapPagItem: 2em;
+    $gapPagItem: 1.5rem;
+    padding: calc($gapPagItem * .2);
+    padding-top: 0;
 
     display: flex;
     justify-content: center;
@@ -216,9 +208,14 @@
       height: $gapPagItem;
 
       background-color: $couleurSecondaireBlanc;
-      border: calc($gapPagItem / 4) solid $couleurSecondaireBlanc;
+      border-radius: 25% 0;
 
       cursor: pointer;
+      transition: all 0.2s linear;
+
+      &:hover {
+        scale: 1.2;
+      }
 
       &.active {
         background-color: $couleurPrincipale;

@@ -28,10 +28,12 @@
 @use "settings/normalize";
 @use "settings/couleurs";
 
+
+
 // styles
 @use "_general";
 @use "_header";
-
+// pages
 @use "content/front-page.scss";
 @use "content/erreur.scss";
 @use 'content/credits.scss';
@@ -44,5 +46,7 @@
 @use "content/vie-syndicale.scss";
 @use 'content/recherche';
 @use "content/syndicat-vulgarise.scss";
+// templates
+@use "templates/templates.scss";
 
 @use "_footer";
