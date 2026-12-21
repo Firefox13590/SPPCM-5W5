@@ -89,7 +89,6 @@ main#regie-interne {
                 font-size: $policeATailleM;
                 color: $couleurSecondaireBlanc;
                 transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
-
                 &:hover {
                     background-color: $couleurPrincipale;
                     border: $margeHalf solid $couleurPrincipale;
@@ -166,7 +165,6 @@ main#regie-interne {
         opacity: 0;
         transform: translateY($margeHalf);
     }
-
     100% {
         opacity: 1;
         transform: translateY(0);
