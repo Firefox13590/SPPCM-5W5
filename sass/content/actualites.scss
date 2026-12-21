@@ -8,6 +8,8 @@ main#page-actualites {
   // margin: 10vh auto;
   overflow: hidden;
 
+  > h1 { margin-top: 0; }
+
   &>section {
     margin: 5vh 0;
 

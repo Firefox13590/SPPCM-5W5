@@ -56,7 +56,7 @@ get_header();
 ?>
 
 <main id="page-actualites">
-  <h1>Actualités</h1>
+  <!-- <h1>Actualités</h1> -->
 
   <section id="form">
     <form id="form-filtre-tri">

@@ -107,6 +107,7 @@ main#convention-collective {
                 font-size: $policeATailleM;
                 color: $couleurSecondaireBlanc;
                 transition: background-color 0.15s ease-in-out, border 0.15s ease-in-out;
+
                 &:hover {
                     background-color: $couleurPrincipale;
                     border: $margeHalf solid $couleurPrincipale;
@@ -118,7 +119,8 @@ main#convention-collective {
 
     // TABLETTE
     @media (min-width: $breakpointTablette) {
-        padding: $margeM;
+        margin: $margeXXS 0 $margeS;
+        padding: 0 $margeM $margeM;
 
         h2#titre-convention {
             font-size: $policeH2TailleM;
@@ -150,7 +152,8 @@ main#convention-collective {
 
     // DESKTOP
     @media (min-width: $breakpointDesktop) {
-        padding: $margeXXXL;
+        margin: $margeXXS 0 $margeXXXL;
+        padding: 0 $margeXXXL $margeXXXL;
 
         h2#titre-convention {
             font-size: $policeH2TailleL;

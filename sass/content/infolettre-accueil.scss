@@ -161,7 +161,8 @@ main#infolettres{
       }
     // TABLETTE
     @media (min-width: $breakpointTablette) {
-        padding: $margeXXL;
+        margin: $margeXXS 0 $margeS;
+        padding: 0 $margeM $margeM;
 
         h2#titre-infolettre {
             font-size: $policeH2TailleM;
@@ -179,7 +180,8 @@ main#infolettres{
 
     // DESKTOP
     @media (min-width: $breakpointDesktop) {
-        padding: $margeXXXL;
+        margin: $margeXXS 0 $margeXXXL;
+        padding: 0 $margeXXXL $margeXXXL;
 
         h2#titre-infolettre {
             font-size: $policeH2TailleL;

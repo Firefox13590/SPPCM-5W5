@@ -33,7 +33,7 @@ export default class Entete {
         });
 
         this.groupes = this.entete.querySelectorAll('details');
-        this.formatBureau = window.matchMedia('(min-width: 992px)');
+        this.formatBureau = window.matchMedia('(min-width: 992px) and (not (pointer: coarse)), (min-width: 1400px)');
         this.entete.classList.add('menu-initialise');
 
         this.bouton?.addEventListener('click', () => {
