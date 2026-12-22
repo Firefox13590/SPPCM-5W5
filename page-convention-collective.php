@@ -28,7 +28,7 @@ get_header();
             $lien = get_field('lien');
     ?>
             <article class="document-convention <?php if ($queryConvention->current_post === 0) echo 'latest'; ?> <?php if ($queryConvention->current_post === $queryConvention->post_count - 1 && $queryConvention->post_count % 2 === 0) echo 'last-even'; ?>">
-                <div id="document-convention-header">
+                <div class="document-convention-header">
                     <?php if ($icone) : ?>
                         <div class="icone-document">
                             <img src="<?php echo esc_url($icone['url']); ?>" alt="<?php echo esc_attr($icone['alt']); ?>">

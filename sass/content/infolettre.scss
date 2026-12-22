@@ -6,48 +6,80 @@
 @use "../settings/boxshadow" as *;
 
 
-main#infolettre-description{
-    margin: $margeXXS;
+main#infolettre-description {
+    margin: 0;
+    padding: $margeXXS;
     display: flex;
     flex-direction: column;
+    background-image:
+        url("../images/svg/forme-neobrutalisme1.svg"),
+        url("../images/svg/forme-neobrutalisme2.svg");
+    background-repeat: no-repeat;
+    background-size: 3rem auto, 4rem auto;
+    background-position:
+        left 0 top 32%,
+        right 0 top 67%;
 
-    h2#info-date{
+    h2#info-date {
         color: $couleurTertiaire;
         font-family: $policeH2;
         font-size: $policeH2TailleS;
         font-weight: $policeH2Weight;
         margin-bottom: $margeXXXS;
     }
-    div.info-resume{
+
+    div.info-resume {
         font-family: $policeP;
         font-size: $policePTailleM;
         font-weight: $policePWeight;
         margin-bottom: $margeXXXS;
     }
 
-    a#infolettre-lien{
+    a#bouton-retour {
         background-color: $couleurPrincipale;
         color: $couleurSecondaireBeige;
         font-family: $policeH3;
         font-size: $policeH3TailleM;
         font-weight: $policeH3Weight;
         padding: $margeXXS;
-        border:none;
+        width: fit-content;
+        border: none;
         border-radius: 0;
         @include boxShadowNoire($x: $margeHalf, $y: $margeHalf);
         transition: transform 0.3s ease-in-out;
-        margin:$margeXS;
+        margin: $margeXS;
 
         &:hover {
             @include boxShadowGris($x: $margeHalf, $y: $margeHalf);
-            transform:scale(1.02);
+            transform: scale(1.02);
+            transition: transform 0.3s ease-in-out;
+        }
+    }
+
+    a#infolettre-lien {
+        background-color: $couleurPrincipale;
+        color: $couleurSecondaireBeige;
+        font-family: $policeH3;
+        font-size: $policeH3TailleM;
+        font-weight: $policeH3Weight;
+        padding: $margeXXS;
+        border: none;
+        width: fit-content;
+        border-radius: 0;
+        @include boxShadowNoire($x: $margeHalf, $y: $margeHalf);
+        transition: transform 0.3s ease-in-out;
+        margin: $margeXS;
+
+        &:hover {
+            @include boxShadowGris($x: $margeHalf, $y: $margeHalf);
+            transform: scale(1.02);
             transition: transform 0.3s ease-in-out;
         }
     }
 
     // TABLETTE
     @media (min-width: $breakpointTablette) {
-        margin: $margeS;
+        padding: $margeS;
 
         h2#info-date {
             font-size: $policeH2TailleM;
@@ -60,7 +92,7 @@ main#infolettre-description{
 
     // DESKTOP
     @media (min-width: $breakpointDesktop) {
-        margin: $margeS;
+        padding: $margeS;
 
         h2#info-date {
             font-size: $policeH2TailleL;

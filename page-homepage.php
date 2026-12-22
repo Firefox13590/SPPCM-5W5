@@ -15,6 +15,8 @@ $paramsRequete = array(
 
   'order' => 'DESC',
   'orderby' => 'date',
+
+  'onchange' => 'off',
 );
 
 if (!empty($filtres[0])) {
@@ -54,16 +56,16 @@ get_header();
 ?>
 
 <main id="page-actualites">
-  <h1>Actualités</h1>
+  <!-- <h1>Actualités</h1> -->
 
   <section id="form">
     <form id="form-filtre-tri">
       <div class="filtre">
-        <!-- <span class="label">Filtre :</span> -->
-        <span class="label">Catégorie :</span>
+        <span class="label categorie-filtre">Filtre :</span>
 
+        <span class="label">Catégorie :</span>
         <?php for ($i = 0; $i < count($terms); $i++): ?>
-          <label for="term-<?= $terms[$i]->slug; ?>" class="bouton">
+          <label role="button" tabindex="0" for="term-<?= $terms[$i]->slug; ?>" class="bouton">
             <input
               type="checkbox"
               name="terms"
@@ -71,19 +73,23 @@ get_header();
               value="<?= $terms[$i]->slug; ?>"
               <?php if (in_array($terms[$i]->slug, $paramsRequete['terms'])) echo ('checked'); ?>
               hidden>
-            <h3 class="filtre-item"><?= $terms[$i]->name; ?></h3>
+            <p class="filtre-item"><?= $terms[$i]->name; ?></p>
           </label>
         <?php endfor; ?>
 
         <div class="filtres-speciaux">
           <div>
             <span class="label">Année :</span>
-            <select name="annee" id="annee">
-              <option value="tous" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
+            <select
+              aria-label="Filtre par année"
+              name="annee"
+              id="annee"
+              <?php if ($paramsRequete['onchange'] == 'on') echo ('onchange="this.form.submit()"'); ?>>
+              <option value="tous" aria-label="Toutes les années" <?php if ($paramsRequete['annee'] == 'tous') echo ('selected'); ?>>Toutes les années</option>
               <?php
               for ($i = 2017; $i <= (int)date('Y'); $i++):
               ?>
-                <option value="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
+                <option value="<?= $i; ?>" aria-labelledby="<?= $i; ?>" <?php if ($paramsRequete['annee'] == $i) echo ('selected'); ?>><?= $i; ?></option>
               <?php
               endfor;
               ?>
@@ -102,8 +108,8 @@ get_header();
       </div>
 
       <div class="tri">
-        <span class="label">Tri :</span>
-        <label for="cc-order">
+        <span class="label categorie-filtre">Tri :</span>
+        <label role="button" tabindex="0" for="cc-order">
           <input class="actu-input"
             hidden
             type="checkbox"
@@ -114,7 +120,7 @@ get_header();
           <span>Croissant</span>
         </label>
 
-        <label class="actu-input" for="orderby-date">
+        <label role="button" tabindex="0" class="actu-input" for="orderby-date">
           <input
             hidden
             type="radio"
@@ -125,7 +131,7 @@ get_header();
           <span>Date</span>
         </label>
 
-        <label class="actu-input" for="orderby-title">
+        <label role="button" tabindex="0" class="actu-input" for="orderby-title">
           <input
             hidden
             type="radio"
@@ -135,28 +141,35 @@ get_header();
             <?php if ($paramsRequete['orderby'] == 'title') echo ('checked'); ?>>
           <span>Titre</span>
         </label>
-
-        <label class="actu-input" for="orderby-relevance">
-          <input
-            hidden
-            type="radio"
-            name="orderby"
-            id="orderby-relevance"
-            value="relevance"
-            <?php if ($paramsRequete['orderby'] == 'relevance') echo ('checked'); ?>>
-          <span>Pertinence</span>
-        </label>
       </div>
 
       <div class="autres-parametres">
-        <label for="nbPosts">
+        <span class="label categorie-filtre">Autres paramètres :</span>
+
+        <label role="button" tabindex="0" for="nbPosts">
           <span class="label">Nombre de résultats :</span>
           <input type="number" name="nbPosts" id="nbPosts" min="-1" value="<?= $paramsRequete['nbPosts']; ?>">
+        </label>
+
+        <label
+          class="actu-input"
+          role="button"
+          tabindex="0"
+          for="cc-onchange"
+          title="Activer pour rafraîchir la page à chaque changement"
+          onchange="this.form.submit()">
+          <input
+            hidden
+            type="checkbox"
+            name="onchange"
+            id="cc-onchange"
+            <?php if ($paramsRequete['onchange'] == 'on') echo ('checked'); ?>>
+          <span>Recherche automatique</span>
         </label>
       </div>
 
       <div class="submit">
-        <input type="submit" value="Filtrer et trier" class="bouton">
+        <input type="submit" value="Chercher une actualité" class="bouton">
       </div>
     </form>
   </section>
@@ -209,14 +222,14 @@ get_header();
         // var_dump($actuImgCouverture);
     ?>
         <article class="actu-item">
-          <a href="<?= (!empty($lien)) ? $lien : the_permalink(); ?>" target="_blank">
+          <a href="<?= (!empty($lien)) ? $lien : esc_url(the_permalink()); ?>" target="_blank">
             <figure>
               <?php if ($actuImgCouverture): ?>
                 <?= $actuImgCouverture; ?>
               <?php endif; ?>
               <figcaption>
-                <h2><?= wp_trim_words(the_title(display: false), 12); ?></h2>
-                <h4><?= get_the_date(); ?></h4>
+                <h2><?= wp_trim_words(esc_html(the_title(display: false)), 12); ?></h2>
+                <h3><?= get_the_date(); ?></h3>
               </figcaption>
             </figure>
           </a>

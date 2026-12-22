@@ -5,7 +5,7 @@
 
 main#page-actualites {
   width: 90vw;
-  margin: marges.$margeXXS auto 10vh;
+  // margin: 10vh auto;
   overflow: hidden;
 
   > h1 { margin-top: 0; }
@@ -17,7 +17,7 @@ main#page-actualites {
       margin: 3.75vh 0;
     }
 
-    @media only screen and (min-width:  marges.$breakpointDesktop) {
+    @media only screen and (min-width: marges.$breakpointDesktop) {
       margin: 2.5vh 0;
     }
   }
@@ -27,12 +27,13 @@ main#page-actualites {
     color: couleurs.$couleurTertiaire;
     border: couleurs.$couleurPrincipale solid 4px;
     transition-duration: .25s;
+    cursor: pointer;
 
-    @media only screen and (min-width:  marges.$breakpointTablette) {
+    @media only screen and (min-width: marges.$breakpointTablette) {
       padding: .5em;
     }
 
-    @media only screen and (min-width:  marges.$breakpointDesktop) {
+    @media only screen and (min-width: marges.$breakpointDesktop) {
       padding: 1em;
     }
 
@@ -47,40 +48,46 @@ main#page-actualites {
   & .label {
     font-size: polices.$policeH3TailleS;
 
-    @media only screen and (min-width:  marges.$breakpointTablette) {
+    @media only screen and (min-width: marges.$breakpointTablette) {
       font-size: polices.$policeH3TailleM;
     }
 
-    @media only screen and (min-width:  marges.$breakpointDesktop) {
+    @media only screen and (min-width: marges.$breakpointDesktop) {
       font-size: polices.$policeH3TailleL;
+    }
+
+    &.categorie-filtre {
+      font-weight: polices.$policeH1Weight;
     }
   }
 
   & section#form form {
+    &:has(div.autres-parametres input:checked)~div.submit {
+      max-width: 0;
+    }
+
     &>div {
+      display: flex;
+      flex-wrap: wrap;
       margin: marges.$margeXS 0;
       gap: marges.$margeXS;
 
-      @media only screen and (min-width:  marges.$breakpointTablette) {
+      @media only screen and (min-width: marges.$breakpointTablette) {
         margin: marges.$margeS 0;
         // gap: marges.$margeXS;
       }
 
-      @media only screen and (min-width:  marges.$breakpointDesktop) {
+      @media only screen and (min-width: marges.$breakpointDesktop) {
         margin: marges.$margeL 0;
         // gap: marges.$margeM;
+      }
+
+      &>span {
+        flex-basis: 100%;
       }
     }
 
     & div.filtre {
-      display: flex;
-      flex-wrap: wrap;
-
-      &>span {
-        flex-basis: 100%;
-        gap: 0;
-      }
-
       & label {
         // flex: 0 0 15%;
         flex: 0 0 auto;
@@ -97,11 +104,15 @@ main#page-actualites {
         & .filtre-item {
           padding: marges.$margeHalf;
           color: couleurs.$couleurTertiaire;
+          font-family: polices.$policeH3;
+          font-size: polices.$policeH3TailleS;
+          font-weight: polices.$policeH3Weight;
           border: couleurs.$couleurPrincipale solid 4px;
           transition-duration: .25s;
 
           @media only screen and (min-width: marges.$breakpointTablette) {
             padding: marges.$margeXXXS;
+            font-size: polices.$policeH3TailleM;
           }
 
           @media only screen and (min-width: marges.$breakpointDesktop) {
@@ -139,11 +150,11 @@ main#page-actualites {
 
           transition: transform 0.3s ease-in-out;
 
-          @media only screen and (min-width:  marges.$breakpointTablette) {
+          @media only screen and (min-width: marges.$breakpointTablette) {
             padding: marges.$margeXXXS;
           }
 
-          @media only screen and (min-width:  marges.$breakpointDesktop) {
+          @media only screen and (min-width: marges.$breakpointDesktop) {
             padding: marges.$margeXXS;
           }
 
@@ -170,15 +181,16 @@ main#page-actualites {
 
           transition: transform 0.3s ease-in-out;
 
-          @media only screen and (min-width:  marges.$breakpointTablette) {
+          @media only screen and (min-width: marges.$breakpointTablette) {
             padding: marges.$margeXXXS;
           }
 
-          @media only screen and (min-width:  marges.$breakpointDesktop) {
+          @media only screen and (min-width: marges.$breakpointDesktop) {
             padding: marges.$margeXXS;
           }
 
-          &:hover {
+          &:hover,
+          &:focus {
             transform: scale(1.02);
           }
         }
@@ -186,14 +198,6 @@ main#page-actualites {
     }
 
     & div.tri {
-      display: flex;
-      flex-wrap: wrap;
-      // gap: marges.$margeL;
-
-      &>span {
-        flex-basis: 100%;
-      }
-
       & label {
         flex: 0 0 auto;
         padding: marges.$margeHalf;
@@ -201,11 +205,11 @@ main#page-actualites {
         cursor: pointer;
         transition-duration: .25s;
 
-        @media only screen and (min-width:  marges.$breakpointTablette) {
+        @media only screen and (min-width: marges.$breakpointTablette) {
           padding: marges.$margeXXXS;
         }
 
-        @media only screen and (min-width:  marges.$breakpointDesktop) {
+        @media only screen and (min-width: marges.$breakpointDesktop) {
           padding: marges.$margeXXS;
         }
 
@@ -273,32 +277,49 @@ main#page-actualites {
       }
     }
 
-    & div.autres-parametres label {
-      & p {
-        margin-bottom: marges.$margeL;
+    & div.autres-parametres {
+      & label {
+        margin-right: 2em;
+
+        & span {
+          font-family: polices.$policeH3;
+          font-size: polices.$policeH3TailleM;
+          font-weight: polices.$policeH3Weight;
+        }
       }
 
-      & input {
-        padding: .5em;
-        font-family: polices.$policeP;
-        font-size: polices.$policeH3TailleS;
-        font-weight: polices.$policePWeight;
-
-        color: couleurs.$couleurTertiaire;
-        background-color: couleurs.$couleurSecondaireBlanc;
-        @include boxShadow.boxShadowNoire();
-        transition: .25s;
-
-        border: none;
-        border-radius: 0;
-        outline: none;
-
-        @media only screen and (min-width: marges.$breakpointTablette) {
-          font-size: polices.$policeH3TailleM;
+      & label[for="nbPosts"] {
+        & p {
+          margin-bottom: marges.$margeL;
         }
 
-        @media only screen and (min-width: marges.$breakpointDesktop) {
-          font-size: polices.$policeH3TailleL;
+        & input {
+          padding: .5em;
+          font-family: polices.$policeP;
+          font-size: polices.$policeH3TailleS;
+          font-weight: polices.$policePWeight;
+
+          color: couleurs.$couleurTertiaire;
+          background-color: couleurs.$couleurSecondaireBlanc;
+          @include boxShadow.boxShadowNoire();
+          transition: .25s;
+
+          border: none;
+          border-radius: 0;
+          outline: none;
+
+          @media only screen and (min-width: marges.$breakpointTablette) {
+            font-size: polices.$policeH3TailleM;
+          }
+
+          @media only screen and (min-width: marges.$breakpointDesktop) {
+            font-size: polices.$policeH3TailleL;
+          }
+
+          &:hover,
+          &:focus {
+            transform: scale(1.02);
+          }
         }
       }
     }
@@ -352,7 +373,7 @@ main#page-actualites {
       width: 100%;
       min-width: 0;
 
-      @media only screen and (min-width:  marges.$breakpointTablette) {
+      @media only screen and (min-width: marges.$breakpointTablette) {
         flex: 0 0 47.5%;
         // flex: 1 0 45%;
         // max-width: calc(50% - 2em);
@@ -421,7 +442,7 @@ main#page-actualites {
               overflow: hidden;
             }
 
-            & h4 {
+            & h3 {
               margin-top: auto;
               font-size: 0.875rem;
               line-height: 1.4;

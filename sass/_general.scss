@@ -21,7 +21,7 @@ body {
 }
 
 main {
-  margin: 10vh 0;
+  margin: 0 5vw 10vh;
   min-height: 50vh;
 }
 
@@ -36,9 +36,11 @@ h6,
 }
 
 p,
-span,
-.p {
+.p,
+li,
+span {
   font-family: $policeP;
+  margin: 0;
 }
 
 a {
@@ -60,8 +62,8 @@ a {
 
   &:hover {
     & .indice-lien-interne::after {
-      max-width: 1em;
-      padding-left: .5em;
+      // max-width: 1em;
+      padding-left: .5rem;
     }
   }
 
@@ -72,8 +74,8 @@ a {
       content: '>';
       display: inline-block;
 
-      max-width: 0;
-      padding-left: 0;
+      // max-width: 0;
+      padding-left: .25rem;
       transition-property: max-width, padding-left;
       transition-duration: .25s;
     }
