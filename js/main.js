@@ -13,6 +13,7 @@ import Carrousel from './modules/Carrousel.js';
 import { Partenaires } from './modules/Partenaires.js';
 import { ApparitionFooter } from './modules/ApparitionFooter.js';
 import Entete from './modules/Entete.js';
+import './modules/viesyndicale.js';
 
 new Test();
 new Accordeon();
@@ -20,18 +21,6 @@ new Carrousel();
 new Partenaires();
 new ApparitionFooter();
 new Entete();
-
-const elementsMembres = document.querySelectorAll('.vie-syndicale-item > *');
-if (elementsMembres.length && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    const observateur = new IntersectionObserver(entrees => {
-        for (const entree of entrees) {
-            if (!entree.isIntersecting) continue;
-            entree.target.classList.add('apparition-membre');
-            observateur.unobserve(entree.target);
-        }
-    });
-    elementsMembres.forEach(element => observateur.observe(element));
-}
 
 //new Test();
 
