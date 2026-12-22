@@ -107,7 +107,7 @@ get_header();
                         </a>
                     </div>
                 </div>
-            </div>>
+            </div>
         </article>
 
         <!-- Persona 5 -->
