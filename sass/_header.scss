@@ -312,7 +312,7 @@
     }
 
     // Ancienne proposition iPad
-    // @media (min-width: 768px) {
+    // @media (min-width: $breakpointTablette) {
     //     --espace-haut: 1.5rem;
     //     top: calc(var(--espace-haut) + var(--wp-admin--admin-bar--height, 0px));
     //     padding: 0 2rem 1.5rem;
@@ -549,7 +549,7 @@
         font: 800 clamp(2rem, 10vw, 3rem)/1.1 $policeH2;
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: marges.$breakpointTablette) {
         min-height: 22rem;
         padding: 3rem 2rem 7rem;
 
