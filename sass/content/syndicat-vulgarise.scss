@@ -47,7 +47,7 @@ main#syndicat-vulgarise {
   }
 
   /* Tablet: grid */
-  @media (min-width: 768px) {
+  @media (min-width: $breakpointTablette) {
     h2 {
       margin: $margeM;
     }
@@ -61,7 +61,7 @@ main#syndicat-vulgarise {
   }
 
   /* Desktop */
-  @media (min-width: 992px) {
+  @media (min-width: $breakpointDesktop) {
     .video-grid {
       gap: $margeS;
     }

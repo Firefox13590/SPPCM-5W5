@@ -12,7 +12,7 @@ get_header();
         <!-- Persona 1 -->
         <article class="personne-credits">
             <div class="credits-front">
-                <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/photos_credits/sara_credits.png')); ?>" alt="Photo de Sara Haimeur">
+                <img src="<?php echo esc_url(get_theme_file_uri('/images/assets_credits/photos_credits/sara_credits.jpg')); ?>" alt="Photo de Sara Haimeur">
 
                 <div class="credits-front-info">
                     <h3>Sara Haimeur</h3>

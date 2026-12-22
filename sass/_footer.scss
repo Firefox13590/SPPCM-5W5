@@ -98,7 +98,7 @@
   width: 75%;
   overflow: hidden;
 
-  @media screen and (min-width: 768px) {
+  @media screen and (min-width: $breakpointTablette) {
     width: 100%;
   }
 
@@ -226,7 +226,7 @@
 
 // }
 
-@media (min-width: 768px) {
+@media (min-width: $breakpointTablette) {
   .site-footer .footer-content {
     flex-direction: row;
     justify-content: space-between;
@@ -289,7 +289,7 @@
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: $breakpointDesktop) {
   .site-footer .footer-content {
     flex-direction: row;
     justify-content: space-between;

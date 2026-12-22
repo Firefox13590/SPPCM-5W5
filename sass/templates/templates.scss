@@ -5,139 +5,137 @@
 @use "../settings/navigation" as *;
 
 
-
-.entry-content .entete-site.entete-accueil::before {
-  background-image:
-    linear-gradient(rgba(255, 87, 51, 0.85),
-      rgba(255, 87, 51, 0.85)),
-    url("../images/hero_banner.png");
-  background-position: center;
-  background-size: 4000px 1660px;
-}
-
-.entry-content h1 {
-  font-size: $policeH1TailleS;
-  // padding-bottom: $margeXXXS;
-  font-weight: $policeH1Weight;
-
-}
-
-.entry-content h2 {
-  font-size: $policeH2TailleM;
-  padding-bottom: $margeXXXS;
-  font-weight: $policeH2Weight;
-}
-
-.entry-content h3 {
-  font-size: $policeH3TailleL;
-  // padding-bottom: $margeXXS;
-  font-weight: $policeH3Weight;
-  padding-top: $margeS;
-}
-
-// .entry-content h4{
-//   font-size: $policeH4TailleL;
-//   padding-bottom: $margeXXS;
-//   font-weight: $policeH4Weight;
-// }
-.entry-content p,
-li {
-  padding-top: $margeXXXS;
-  font-size: $policePTailleM;
+.entry-header,
+.entry-footer {
+  display: none;
 }
 
 .entry-content {
-  // margin: 0 10% 0 10% ;
-  margin: auto;
-  max-width: 85rem;
-  margin-bottom: 10rem;
-  overflow: hidden;
-}
+  & .entete-site.entete-accueil::before {
+    background-image:
+      linear-gradient(rgba(255, 87, 51, 0.85),
+        rgba(255, 87, 51, 0.85)),
+      url("../images/hero_banner.png");
+    background-position: center;
+    background-size: 4000px 1660px;
+  }
 
-.entry-content a {
-  color: $couleurPrincipale;
-  text-decoration: underline;
-}
-
-@media (min-width: 768px) {
-  .entry-content {
-
-    padding: 0 16px 0 16px;
+  & h1 {
+    font-size: $policeH1TailleS;
+    // padding-bottom: $margeXXXS;
+    font-weight: $policeH1Weight;
 
   }
 
-  .entry-content h1 {
-    font-size: $policeH1TailleL;
-
-
-  }
-
-  .entry-content h2 {
-    font-size: $policeH2TailleL;
+  & h2 {
+    font-size: $policeH2TailleM;
     padding-bottom: $margeXXXS;
     font-weight: $policeH2Weight;
   }
 
-  .entry-content h3 {
+  & h3 {
     font-size: $policeH3TailleL;
     // padding-bottom: $margeXXS;
     font-weight: $policeH3Weight;
     padding-top: $margeS;
   }
 
-  // .entry-content h4{
+  // & h4{
   //   font-size: $policeH4TailleL;
   //   padding-bottom: $margeXXS;
   //   font-weight: $policeH4Weight;
   // }
-  .entry-content p,
-  li {
+
+  & p,
+  & li {
     padding-top: $margeXXXS;
     font-size: $policePTailleM;
   }
 
+  & {
+    // margin: 0 10% 0 10% ;
+    margin: auto;
+    max-width: 85rem;
+    margin-bottom: 10rem;
+    overflow: hidden;
+  }
+
+  & a {
+    color: $couleurPrincipale;
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: $breakpointTablette) {
   .entry-content {
+    padding: 0 16px 0 16px;
     // margin: 0 10vw 0 10vw ;got 
     margin: auto;
     max-width: 85rem;
 
+    & h1 {
+      font-size: $policeH1TailleL;
+
+
+    }
+
+    & h2 {
+      font-size: $policeH2TailleL;
+      padding-bottom: $margeXXXS;
+      font-weight: $policeH2Weight;
+    }
+
+    & h3 {
+      font-size: $policeH3TailleL;
+      // padding-bottom: $margeXXS;
+      font-weight: $policeH3Weight;
+      padding-top: $margeS;
+    }
+
+    // & h4{
+    //   font-size: $policeH4TailleL;
+    //   padding-bottom: $margeXXS;
+    //   font-weight: $policeH4Weight;
+    // }
+
+    & p,
+    & li {
+      padding-top: $margeXXXS;
+      font-size: $policePTailleM;
+    }
   }
 }
 
-@media (min-width: 992px) {
+@media (min-width: $breakpointDesktop) {
   .entry-content {
-
     padding: 0 56px 0 56px;
-
-  }
-
-  .entry-content h2 {
-    font-size: $policeH2TailleXL;
-    padding-bottom: $margeXXS;
-    font-weight: $policeH2Weight;
-  }
-
-  .entry-content h3 {
-    font-size: $policeH3TailleXL;
-    // padding-bottom: $margeXXS;
-    font-weight: $policeH3Weight;
-    padding-top: $margeS;
-  }
-
-  // .entry-content h4{
-  //   font-size: $policeH4TailleL;
-  //   padding-bottom: $margeXXS;
-  //   font-weight: $policeH4Weight;
-  // }
-  .entry-content p,
-  li {
-    padding-top: $margeXXXS;
-    font-size: $policePTailleM;
-  }
-
-  .entry-content {
     // margin: 0 10% 0 10% ;
     margin: auto;
     max-width: 85rem;
+
+    & h2 {
+      font-size: $policeH2TailleXL;
+      padding-bottom: $margeXXS;
+      font-weight: $policeH2Weight;
+    }
+
+    & h3 {
+      font-size: $policeH3TailleXL;
+      // padding-bottom: $margeXXS;
+      font-weight: $policeH3Weight;
+      padding-top: $margeS;
+    }
+
+    // & h4{
+    //   font-size: $policeH4TailleL;
+    //   padding-bottom: $margeXXS;
+    //   font-weight: $policeH4Weight;
+    // }
+
+    & p,
+    & li {
+      padding-top: $margeXXXS;
+      font-size: $policePTailleM;
+    }
   }
 }
